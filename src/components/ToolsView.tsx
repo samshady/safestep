@@ -287,12 +287,12 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ bundle }) => {
                 </div>
               </div>
 
-              <div className="px-5 pb-5 pt-2 flex flex-wrap items-center gap-2">
+              <div className="px-5 pb-5 pt-2 flex flex-col gap-2">
                 <a
                   href={tool.buyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tactile-btn flex-1 px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border whitespace-nowrap"
+                  className="tactile-btn w-full px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border text-center leading-snug"
                   style={{
                     backgroundColor: 'var(--accent-teal)',
                     color: 'var(--bg-surface)',
@@ -309,7 +309,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ bundle }) => {
                     href={tool.secondaryBuyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="tactile-btn px-3 py-2.5 rounded-xl text-sm font-semibold gap-1 border whitespace-nowrap"
+                    className="tactile-btn w-full px-4 py-2.5 rounded-xl text-sm font-semibold gap-1.5 border text-center leading-snug"
                     style={{
                       backgroundColor: 'var(--bg-base)',
                       borderColor: 'var(--border-subtle)',

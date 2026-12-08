@@ -76,6 +76,28 @@ def assert_no_overflow(page, label: str) -> None:
     assert ratio <= 0.25, f"Sticky header too tall on {label}: {ratio:.0%} > 25%"
 
 
+def assert_no_button_clipping(page, label: str) -> None:
+    clipped = page.evaluate(
+        """() => {
+            const bad = [];
+            document.querySelectorAll('a.tactile-btn, button.tactile-btn').forEach(el => {
+                const r = el.getBoundingClientRect();
+                if (r.width === 0 || r.height === 0) return;
+                if (el.scrollWidth > el.clientWidth + 2) {
+                    bad.push({
+                        text: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 40),
+                        clientW: Math.round(el.clientWidth),
+                        scrollW: Math.round(el.scrollWidth),
+                        h: Math.round(r.height),
+                    });
+                }
+            });
+            return bad;
+        }"""
+    )
+    assert len(clipped) == 0, f"Clipped button text on {label}: {clipped}"
+
+
 def run_suite() -> None:
     assert DIST_DIR.exists(), f"Missing build directory {DIST_DIR}; run npm run build first"
     httpd, BASE_URL = start_static_server()
@@ -186,6 +208,8 @@ def run_suite() -> None:
             assert page.locator('a[href*="dm.de/p/d/2974352"]').is_visible(), "Direct dm buy link missing"
             assert page.locator('a[href*="amazon.de/dp/B0CRSDHQ9P"]').is_visible(), "Direct Amazon Vantamo buy link missing"
             assert page.locator('a[href*="resqme.com/products/whistles-for-life"]').is_visible(), "resqme whistle buy link missing"
+            assert page.locator('a[href*="wurkkos.com/products/wurkkos-fc11c"]').is_visible(), "Wurkkos FC11C buy link missing"
+            assert_no_button_clipping(page, "tools-en-1440")
             search = page.get_by_label("Filter gear, apps, and courses")
             search.fill("<script>alert(1)</script>")
             assert page.get_by_text("No items match those filters").is_visible()
@@ -207,20 +231,33 @@ def run_suite() -> None:
             assert_no_overflow(page, "desktop-law-dark")
             assert_axe_clean(page, "desktop-law-dark")
 
-            # 7b. German (DE) toggle, html[lang="de"], persistence, and axe-core
-            page.get_by_role("button", name="Switch language to German").click()
+            # 7b. German (DE) sliding switcher, URL ?lang=de sync, translate="no", Tools button clipping check in DE, and axe-core
+            assert page.locator("header").get_by_role("button", name="English").is_visible(), "EN segment must be visible"
+            assert page.locator("header").get_by_role("button", name="Deutsch").is_visible(), "DE segment must be visible"
+            assert page.locator('header [translate="no"]').count() >= 1, "Language switcher must set translate=no"
+            assert "(DE)" not in page.locator("header").inner_text(), "Header byline must not contain (DE)"
+            assert page.locator("header").get_by_role("button", name="Quick Exit").count() == 0, (
+                "Quick Exit button must be removed from header"
+            )
+            page.locator("header").get_by_role("button", name="Deutsch").click()
             page.wait_for_timeout(150)
             assert page.evaluate("document.documentElement.lang") == "de", "DE toggle must set html[lang='de']"
+            assert "lang=de" in page.url, f"DE toggle must sync ?lang=de in URL, got {page.url}"
             assert "Deutsches Recht" in page.locator("main").inner_text(), "DE Law view should render in German"
             assert_no_overflow(page, "desktop-law-de")
             assert_axe_clean(page, "desktop-law-de")
+            page.locator("header").get_by_role("button", name="Ausrüstung").click()
+            page.wait_for_timeout(150)
+            assert_no_button_clipping(page, "tools-de-1440")
             page.locator("header").get_by_role("button", name="Start", exact=True).click()
             page.wait_for_timeout(150)
             assert page.get_by_role("heading", name="Was Frauen in Deutschland tatsächlich sicherer macht.").is_visible()
-            # Switch back to EN cleanly
-            page.get_by_role("button", name="Switch language to English").click()
+            # Switch back to EN via Footer full-name switcher
+            page.locator("footer").get_by_role("button", name="English").click()
+            page.wait_for_timeout(120)
             assert page.evaluate("document.documentElement.lang") == "en"
-            print("✔ DE language toggle updates html[lang], content, layout, and passes axe-core")
+            assert "lang=de" not in page.url, f"Switching back to EN should clear ?lang=de, got {page.url}"
+            print("✔ EN/DE sliding switcher & footer selector update html[lang], URL, button layout, and pass axe-core")
 
             page.emulate_media(media="print")
             assert page.locator(".print-only").is_visible(), "Print pocket card must be visible in @media print"
@@ -231,17 +268,24 @@ def run_suite() -> None:
             ctx.close()
             print("✔ Night-vision dark mode passes axe-core and @media print renders pocket card")
 
-            # 8. Tablet 1024px & 768px regression checks (C1 Quick Exit visible + M2 Tools header layout)
+            # 8. Tablet 1024px & 768px regression checks (EN/DE toggle visible + Tools & Footer buttons clean)
             tctx = browser.new_context(viewport={"width": 1024, "height": 768})
             tpage = tctx.new_page()
             tpage.goto(BASE_URL, wait_until="networkidle")
             assert_no_overflow(tpage, "tablet-1024-overview")
-            exit_box = tpage.get_by_role("button", name="Quick exit to neutral weather site").bounding_box()
-            assert exit_box is not None and exit_box["x"] + exit_box["width"] <= 1024, (
-                f"Quick Exit button must remain fully inside 1024px viewport: {exit_box}"
+            de_box = tpage.locator("header").get_by_role("button", name="Deutsch").bounding_box()
+            assert de_box is not None and de_box["x"] + de_box["width"] <= 1024, (
+                f"DE toggle button must remain fully inside 1024px viewport: {de_box}"
             )
+            tpage.set_viewport_size({"width": 768, "height": 1024})
+            tpage.get_by_role("button", name="Gear", exact=True).click()
+            tpage.wait_for_timeout(150)
+            assert_no_button_clipping(tpage, "tools-en-768")
+            tpage.locator("header").get_by_role("button", name="Deutsch").click()
+            tpage.wait_for_timeout(150)
+            assert_no_button_clipping(tpage, "tools-de-768")
             tctx.close()
-            print("✔ Tablet 1024px keeps Quick Exit 100% visible with zero overflow")
+            print("✔ Tablet 1024px & 768px pass zero overflow and zero button clipping in EN & DE")
 
             # 9. Mobile 390x844 full tab sweep, all 5 tabs visible (no clipping), >=44px targets & table collapse
             mctx = browser.new_context(viewport={"width": 390, "height": 844})
@@ -279,10 +323,13 @@ def run_suite() -> None:
             assert tr_display == "block", f"Expected collapsed card tr display:block on mobile, got {tr_display}"
 
             # Also test DE mode on mobile 390px
-            mpage.get_by_role("button", name="Switch language to German").click()
+            mpage.locator("header").get_by_role("button", name="Deutsch").click()
             mpage.wait_for_timeout(150)
             assert_no_overflow(mpage, "mobile-law-de")
             assert_axe_clean(mpage, "mobile-law-de")
+            mpage.get_by_role("button", name="Tools", exact=True).click()
+            mpage.wait_for_timeout(150)
+            assert_no_button_clipping(mpage, "mobile-tools-de")
             mctx.close()
             browser.close()
             print("✔ Mobile 390px sweep passes zero overflow, collapsed table cards, DE mode, and axe-core across all 5 tabs")

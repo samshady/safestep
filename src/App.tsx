@@ -46,8 +46,12 @@ function getInitialLang(): Lang {
     if (paramLang === 'de' || paramLang === 'en') return paramLang;
     const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
     if (saved === 'de' || saved === 'en') return saved;
+    const browserLangs = navigator.languages?.length ? navigator.languages : [navigator.language];
+    if (browserLangs.some((l) => typeof l === 'string' && l.toLowerCase().startsWith('de'))) {
+      return 'de';
+    }
   } catch {
-    // Ignore storage restrictions
+    // Ignore storage or navigator restrictions
   }
   return 'en';
 }
@@ -108,7 +112,7 @@ export const App: React.FC = () => {
     }
   }, [isDark]);
 
-  // Apply language attribute, title & localStorage
+  // Apply language attribute, title, URL query sync & localStorage
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title =
@@ -117,8 +121,19 @@ export const App: React.FC = () => {
         : 'SafeStep: Practical Personal Safety Guide (Germany)';
     try {
       window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+      const url = new URL(window.location.href);
+      if (lang === 'de') {
+        url.searchParams.set('lang', 'de');
+      } else {
+        url.searchParams.delete('lang');
+      }
+      const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+      const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+      if (nextUrl !== currentUrl) {
+        window.history.replaceState(null, '', nextUrl);
+      }
     } catch {
-      // Ignore storage restrictions
+      // Ignore storage or history restrictions
     }
   }, [lang]);
 
@@ -215,9 +230,8 @@ export const App: React.FC = () => {
         isDark={isDark}
         onToggleTheme={() => setIsDark((prev) => !prev)}
         lang={lang}
-        onToggleLang={() => setLang((prev) => (prev === 'en' ? 'de' : 'en'))}
+        onSelectLang={setLang}
         onOpenEmergency={() => setEmergencyOpen(true)}
-        onQuickExit={handleQuickExit}
         completedCount={completedIds.length}
         totalChecklist={bundle.checklistItems.length}
         bundle={bundle}
@@ -259,7 +273,13 @@ export const App: React.FC = () => {
         {activeTab === 'law' && <LawAndMythsView bundle={bundle} />}
       </main>
 
-      <Footer onPrintPocketCard={handlePrintPocketCard} bundle={bundle} />
+      <Footer
+        onPrintPocketCard={handlePrintPocketCard}
+        lang={lang}
+        onSelectLang={setLang}
+        isDark={isDark}
+        bundle={bundle}
+      />
 
       <EmergencyDrawer
         open={emergencyOpen}

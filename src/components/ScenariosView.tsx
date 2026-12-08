@@ -267,7 +267,7 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
                   href={tool.buyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tactile-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-bold gap-1.5 border"
+                  className="tactile-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-bold gap-1.5 border text-center leading-snug"
                   style={{
                     backgroundColor: 'var(--accent-teal)',
                     color: 'var(--bg-surface)',

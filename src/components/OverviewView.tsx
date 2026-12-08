@@ -156,7 +156,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             <button
               type="button"
               onClick={onOpenEmergency}
-              className="tactile-btn w-full lg:w-auto px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border"
+              className="tactile-btn w-full lg:w-auto px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border whitespace-nowrap"
               style={{
                 backgroundColor: 'var(--accent-rose-bg)',
                 color: 'var(--accent-rose)',
@@ -246,16 +246,16 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   href={tool.buyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tactile-btn w-full px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border"
+                  className="tactile-btn w-full px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border text-center leading-snug"
                   style={{
                     backgroundColor: 'var(--accent-teal-bg)',
                     color: 'var(--accent-teal)',
                     borderColor: 'var(--accent-teal-border)',
                   }}
                 >
-                  <ShoppingBag className="w-4 h-4" />
+                  <ShoppingBag className="w-4 h-4 shrink-0" />
                   <span>{tool.buyLabel}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </a>
               </div>
             </article>
@@ -456,7 +456,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 type="button"
                 aria-pressed={activeFramework === 'esd'}
                 onClick={() => setActiveFramework('esd')}
-                className="tactile-btn px-3.5 py-2 rounded-lg text-sm font-bold"
+                className="tactile-btn px-3.5 py-2 rounded-lg text-sm font-bold whitespace-nowrap"
                 style={
                   activeFramework === 'esd'
                     ? { backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }
@@ -469,7 +469,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 type="button"
                 aria-pressed={activeFramework === '5ds'}
                 onClick={() => setActiveFramework('5ds')}
-                className="tactile-btn px-3.5 py-2 rounded-lg text-sm font-bold gap-1.5"
+                className="tactile-btn px-3.5 py-2 rounded-lg text-sm font-bold gap-1.5 whitespace-nowrap"
                 style={
                   activeFramework === '5ds'
                     ? { backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }

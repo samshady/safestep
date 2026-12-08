@@ -161,18 +161,18 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-2 pt-1">
                   {contact.telHref && (
                     <a
                       href={contact.telHref}
-                      className="tactile-btn flex-1 px-3 py-2 rounded-xl text-xs font-bold gap-1.5 border"
+                      className="tactile-btn flex-1 min-w-fit px-3 py-2 rounded-xl text-xs font-bold gap-1.5 border whitespace-nowrap"
                       style={{
                         backgroundColor: 'var(--bg-surface)',
                         borderColor: 'var(--border-strong)',
                         color: 'var(--text-primary)',
                       }}
                     >
-                      <Phone className="w-3.5 h-3.5" />
+                      <Phone className="w-3.5 h-3.5 shrink-0" />
                       <span>
                         {ui['em.call']} {contact.number}
                       </span>
@@ -183,7 +183,7 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
                       href={contact.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="tactile-btn px-3 py-2 rounded-xl text-xs font-semibold gap-1.5 border"
+                      className="tactile-btn px-3 py-2 rounded-xl text-xs font-semibold gap-1.5 border whitespace-nowrap shrink-0"
                       style={{
                         backgroundColor: 'var(--bg-surface)',
                         borderColor: 'var(--border-subtle)',
@@ -191,7 +191,7 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
                       }}
                     >
                       <span>{ui['em.web']}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                     </a>
                   )}
                 </div>

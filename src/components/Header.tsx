@@ -1,10 +1,8 @@
 import React from 'react';
 import {
-  ShieldCheck,
   PhoneCall,
   Sun,
   Moon,
-  LogOut,
   Compass,
   Map,
   CheckSquare,
@@ -12,6 +10,8 @@ import {
   Scale,
 } from 'lucide-react';
 import type { Lang, SiteBundle } from '../i18n';
+import { SafeStepLogo } from './SafeStepLogo';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 export type ActiveTab = 'overview' | 'scenarios' | 'checklist' | 'tools' | 'law';
 
@@ -21,9 +21,8 @@ interface HeaderProps {
   isDark: boolean;
   onToggleTheme: () => void;
   lang: Lang;
-  onToggleLang: () => void;
+  onSelectLang: (lang: Lang) => void;
   onOpenEmergency: () => void;
-  onQuickExit: () => void;
   completedCount: number;
   totalChecklist: number;
   bundle: SiteBundle;
@@ -35,9 +34,8 @@ export const Header: React.FC<HeaderProps> = ({
   isDark,
   onToggleTheme,
   lang,
-  onToggleLang,
+  onSelectLang,
   onOpenEmergency,
-  onQuickExit,
   completedCount,
   totalChecklist,
   bundle,
@@ -61,33 +59,29 @@ export const Header: React.FC<HeaderProps> = ({
       }}
     >
       <div className="max-w-6xl mx-auto px-3 sm:px-6">
-        <div className="flex items-center justify-between gap-1.5 sm:gap-2 py-2.5">
+        <div className="flex items-center justify-between gap-2 py-2.5">
+          {/* Brand Logo + Wordmark */}
           <button
             type="button"
             onClick={() => onSelectTab('overview')}
-            className="flex items-center gap-2 text-left rounded-xl pr-1 min-h-[44px] shrink-0"
+            className="flex items-center gap-2.5 sm:gap-3 text-left rounded-xl pr-1 min-h-[48px] shrink-0 group cursor-pointer"
           >
-            <span
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 border"
-              style={{
-                backgroundColor: 'var(--accent-teal-bg)',
-                borderColor: 'var(--accent-teal-border)',
-                color: 'var(--accent-teal)',
-              }}
-            >
-              <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
-            </span>
+            <SafeStepLogo
+              isDark={isDark}
+              className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 transition-transform duration-200 group-hover:scale-[1.04]"
+            />
             <span className="flex flex-col leading-tight">
-              <span className="font-display font-extrabold text-base sm:text-xl tracking-tight text-[var(--text-primary)] whitespace-nowrap">
-                SafeStep
+              <span className="font-display font-extrabold text-xl sm:text-2xl tracking-tight whitespace-nowrap">
+                <span className="text-[var(--text-primary)]">Safe</span>
+                <span className="text-[var(--accent-teal)]">Step</span>
               </span>
-              <span className="text-xs text-[var(--text-muted)] hidden xl:inline whitespace-nowrap">
+              <span className="text-xs font-medium text-[var(--text-muted)] hidden sm:inline whitespace-nowrap">
                 {ui['brand.subtitle']}
               </span>
             </span>
           </button>
 
-          {/* Desktop Navigation Inline (xl+ so 1024px-1279px never clips Quick Exit) */}
+          {/* Desktop Navigation Inline (xl+) */}
           <nav aria-label="Primary guide sections" className="hidden xl:flex items-center gap-1 shrink-0">
             {navItems.map((item) => {
               const isActive = activeTab === item.id;
@@ -97,7 +91,7 @@ export const Header: React.FC<HeaderProps> = ({
                   type="button"
                   onClick={() => onSelectTab(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className="tactile-btn px-3 py-2 rounded-xl text-sm font-semibold gap-1.5 border whitespace-nowrap shrink-0"
+                  className="tactile-btn px-3 py-2 rounded-xl text-sm font-semibold gap-1.5 border whitespace-nowrap shrink-0 cursor-pointer"
                   style={
                     isActive
                       ? {
@@ -133,12 +127,12 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </nav>
 
-          {/* Utility Buttons: Emergency, DE Language Toggle, Theme Toggle, Quick Exit */}
-          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          {/* Utility Controls: 110 / Help, EN | DE Segmented Toggle, Theme Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={onOpenEmergency}
-              className="tactile-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold gap-1.5 border whitespace-nowrap shrink-0"
+              className="tactile-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold gap-1.5 border whitespace-nowrap shrink-0 cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent-rose-bg)',
                 color: 'var(--accent-rose)',
@@ -150,36 +144,19 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="hidden sm:inline">{ui['hdr.help']}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={onToggleLang}
-              aria-pressed={lang === 'de'}
-              aria-label={ui['hdr.lang.switch']}
-              title={lang === 'de' ? 'Switch to English' : 'Auf Deutsch umstellen'}
-              className="tactile-btn w-11 h-11 rounded-xl border font-mono text-xs font-bold shrink-0"
-              style={
-                lang === 'de'
-                  ? {
-                      backgroundColor: 'var(--accent-teal)',
-                      color: isDark ? '#11111b' : '#ffffff',
-                      borderColor: 'var(--accent-teal)',
-                    }
-                  : {
-                      backgroundColor: 'var(--bg-sunken)',
-                      borderColor: 'var(--border-subtle)',
-                      color: 'var(--text-primary)',
-                    }
-              }
-            >
-              DE
-            </button>
+            <LanguageSwitcher
+              lang={lang}
+              onSelectLang={onSelectLang}
+              isDark={isDark}
+              variant="compact"
+            />
 
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={isDark ? ui['hdr.theme.toLight'] : ui['hdr.theme.toDark']}
               title={isDark ? ui['hdr.theme.toLight'] : ui['hdr.theme.toDark']}
-              className="tactile-btn relative w-11 h-11 rounded-xl border shrink-0"
+              className="tactile-btn relative w-11 h-11 rounded-xl border shrink-0 cursor-pointer"
               style={{
                 backgroundColor: 'var(--bg-sunken)',
                 borderColor: 'var(--border-subtle)',
@@ -197,23 +174,6 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
               />
             </button>
-
-            <button
-              type="button"
-              onClick={onQuickExit}
-              title="Quick Exit to wetter.de (Esc x2)"
-              aria-label="Quick exit to neutral weather site"
-              className="tactile-btn px-2 sm:px-3 py-2 rounded-xl text-xs font-semibold gap-1 border whitespace-nowrap shrink-0"
-              style={{
-                backgroundColor: 'var(--bg-sunken)',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--text-secondary)',
-              }}
-            >
-              <LogOut className="w-4 h-4 shrink-0" />
-              <span className="sm:hidden">{ui['hdr.exit.short']}</span>
-              <span className="hidden sm:inline">{ui['hdr.exit']}</span>
-            </button>
           </div>
         </div>
 
@@ -230,7 +190,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => onSelectTab(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className="tactile-btn flex-col sm:flex-row px-1 sm:px-3 py-1.5 rounded-xl text-xs font-semibold gap-0.5 sm:gap-1.5 border min-w-0"
+                className="tactile-btn flex-col sm:flex-row px-1 sm:px-3 py-1.5 rounded-xl text-xs font-semibold gap-0.5 sm:gap-1.5 border min-w-0 cursor-pointer"
                 style={
                   isActive
                     ? {
