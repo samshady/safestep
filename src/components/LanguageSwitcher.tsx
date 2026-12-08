@@ -6,7 +6,7 @@ interface LanguageSwitcherProps {
   lang: Lang;
   onSelectLang: (lang: Lang) => void;
   isDark?: boolean;
-  variant?: 'compact' | 'full';
+  variant?: 'compact' | 'footer';
 }
 
 export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
@@ -17,56 +17,44 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
 }) => {
   const isDe = lang === 'de';
 
-  if (variant === 'full') {
+  if (variant === 'footer') {
     return (
       <div
         role="group"
         aria-label={isDe ? 'Sprache wählen' : 'Choose language'}
         translate="no"
-        className="inline-flex items-center gap-1 p-1 rounded-xl border shrink-0"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-subtle)',
-        }}
+        className="inline-flex items-center gap-0.5 text-sm shrink-0"
       >
-        <Globe className="w-4 h-4 ml-2 mr-0.5 text-[var(--text-muted)] shrink-0" aria-hidden="true" />
+        <Globe
+          className="w-4 h-4 mr-1.5 text-[var(--text-muted)] shrink-0"
+          aria-hidden="true"
+        />
         <button
           type="button"
           lang="en"
           onClick={() => onSelectLang('en')}
           aria-pressed={!isDe}
-          className="min-h-[44px] px-3 rounded-lg text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
-          style={
+          className={`min-h-[44px] px-2 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
             !isDe
-              ? {
-                  backgroundColor: 'var(--accent-teal)',
-                  color: isDark ? '#11111b' : '#ffffff',
-                }
-              : {
-                  backgroundColor: 'transparent',
-                  color: 'var(--text-secondary)',
-                }
-          }
+              ? 'font-bold text-[var(--text-primary)] underline decoration-2 underline-offset-4 decoration-[var(--accent-teal)]'
+              : 'font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+          }`}
         >
           English
         </button>
+        <span aria-hidden="true" className="text-[var(--border-strong)] select-none px-0.5">
+          /
+        </span>
         <button
           type="button"
           lang="de"
           onClick={() => onSelectLang('de')}
           aria-pressed={isDe}
-          className="min-h-[44px] px-3 rounded-lg text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
-          style={
+          className={`min-h-[44px] px-2 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
             isDe
-              ? {
-                  backgroundColor: 'var(--accent-teal)',
-                  color: isDark ? '#11111b' : '#ffffff',
-                }
-              : {
-                  backgroundColor: 'transparent',
-                  color: 'var(--text-secondary)',
-                }
-          }
+              ? 'font-bold text-[var(--text-primary)] underline decoration-2 underline-offset-4 decoration-[var(--accent-teal)]'
+              : 'font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+          }`}
         >
           Deutsch
         </button>
