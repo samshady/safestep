@@ -172,25 +172,33 @@ def run_suite() -> None:
             page2.close()
             print("✔ Checklist persists across reload and resets cleanly")
 
-            # 6. Tools view artwork, direct buy links, German umlauts, XSS payload & empty-state recovery
-            page.get_by_role("button", name="Vetted Gear").click()
+            # 6. Tools view artwork, product images, direct buy links, German umlauts, XSS & empty-state recovery
+            page.locator("header").get_by_role("button", name="Vetted Gear").click()
+            page.wait_for_timeout(300)
             gear_img = page.evaluate("document.querySelector('img[src*=\"gear-everyday.webp\"]')?.naturalWidth || 0")
             assert gear_img > 400, f"Gear illustration failed to load: naturalWidth={gear_img}"
+            broken_products = page.evaluate(
+                """() => Array.from(document.querySelectorAll('article img'))
+                    .filter(img => img.complete && img.naturalWidth === 0)
+                    .map(img => img.getAttribute('src'))"""
+            )
+            assert len(broken_products) == 0, f"Broken product images: {broken_products}"
             assert page.locator('a[href*="dm.de/p/d/2974352"]').is_visible(), "Direct dm buy link missing"
             assert page.locator('a[href*="amazon.de/dp/B0CRSDHQ9P"]').is_visible(), "Direct Amazon Vantamo buy link missing"
+            assert page.locator('a[href*="resqme.com/products/whistles-for-life"]').is_visible(), "resqme whistle buy link missing"
             search = page.get_by_label("Filter gear, apps, and courses")
             search.fill("<script>alert(1)</script>")
             assert page.get_by_text("No items match those filters").is_visible()
             page.get_by_role("button", name="Reset Filters").click()
             search.fill("München")
-            assert page.get_by_text("WenDo Self-Defence & Assertiveness Course").is_visible()
+            assert page.get_by_text("WenDo Self-Defence Course").is_visible()
             search.fill("")
             page.get_by_role("button", name="Legal Everywhere & Flight-Safe").click()
             assert "Ballistol" not in page.locator("main").inner_text(), (
                 "Flight-safe filter must exclude pepper sprays"
             )
             assert_axe_clean(page, "tools-filtered-light")
-            print("✔ Tools search handles XSS, umlauts, empty state, and flight-safe filtering")
+            print("✔ Tools gallery loads all product photos, direct buy links, XSS/umlaut search, and filters")
 
             # 7. Dark Mode (Catppuccin Mocha) + Law & Myths + Print media check
             page.get_by_role("button", name="Switch to night-vision dark mode").click()

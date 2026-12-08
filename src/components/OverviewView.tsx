@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   ArrowUpRight,
+  ArrowRight,
   ChevronDown,
   ChevronUp,
   ExternalLink,
@@ -18,6 +19,7 @@ import {
   BYSTANDER_5DS,
 } from '../data/emergency';
 import { SCENARIOS } from '../data/scenarios';
+import { SAFETY_TOOLS } from '../data/tools';
 import type { ActiveTab } from './Header';
 
 interface OverviewViewProps {
@@ -28,6 +30,15 @@ interface OverviewViewProps {
   totalChecklist: number;
 }
 
+const FEATURED_TOOL_IDS = [
+  'wendo-course',
+  'nora-app',
+  'vantamo-alarm',
+  'tiiwee-door-wedge',
+  'ko-stop-scrunchie',
+  'resqme-whistle',
+];
+
 export const OverviewView: React.FC<OverviewViewProps> = ({
   onSelectTab,
   onJumpToScenario,
@@ -35,22 +46,25 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   completedCount,
   totalChecklist,
 }) => {
-  const [expandedRank, setExpandedRank] = useState<number | null>(1);
+  const [expandedRank, setExpandedRank] = useState<number | null>(null);
   const [activeFramework, setActiveFramework] = useState<'esd' | '5ds'>('esd');
 
   const quickNumbers = EMERGENCY_CONTACTS.slice(0, 4);
+  const featuredTools = FEATURED_TOOL_IDS.map((id) =>
+    SAFETY_TOOLS.find((t) => t.id === id)
+  ).filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   return (
     <div className="flex flex-col gap-16 sm:gap-20 pb-6">
-      {/* Asymmetric Editorial Hero (frameless typography + large twilight street plate) */}
+      {/* Asymmetric Editorial Hero */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-2 sm:pt-4">
-        <div className="lg:col-span-6 flex flex-col gap-6">
+        <div className="lg:col-span-6 flex flex-col gap-5">
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)]">
             What actually keeps women safer in Germany.
           </h1>
 
           <p className="text-lg sm:text-[1.15rem] text-[var(--text-secondary)] max-w-xl leading-relaxed">
-            A practical guide built from clinical trials, German police guidance, and December 2026 retail checks. Harm is always on the perpetrator; these are the habits, free phone tools, and legal gear that stack the odds in your favour.
+            Evidence-based habits, free German SOS tools, clear law, and vetted gear you can buy directly. Harm is always on the perpetrator; this guide just stacks the odds in your favour.
           </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
@@ -111,10 +125,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </figure>
       </section>
 
-      {/* Direct Emergency Numbers Strip (hairline architectural bar, zero heavy boxes) */}
+      {/* Direct Emergency Numbers Strip */}
       <section
         aria-label="Key German emergency numbers"
-        className="border-y border-[var(--border-subtle)] py-6"
+        className="border-y border-[var(--border-subtle)] py-5"
       >
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 items-center">
           {quickNumbers.map((item) => (
@@ -150,29 +164,122 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
       </section>
 
-      {/* Evidence Stack: Magazine Split (WenDo Illustration + Ranked 01-04 Editorial List) */}
+      {/* Visual Top Picks Shelf (Real Product Photos + Direct Buy Right on Home) */}
+      <section className="flex flex-col gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[var(--text-primary)]">
+              Top picks at a glance
+            </h2>
+            <p className="text-base text-[var(--text-secondary)] mt-1">
+              Legal across Germany and easy to use under pressure.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onSelectTab('tools')}
+            className="tactile-btn px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-primary)',
+            }}
+          >
+            <span>Browse all 18 items</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {featuredTools.map((tool) => (
+            <article
+              key={tool.id}
+              className="rounded-3xl border overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+              }}
+            >
+              <div>
+                <div
+                  className="h-44 w-full flex items-center justify-center overflow-hidden border-b"
+                  style={{
+                    backgroundColor: tool.imageFit === 'cover' ? 'var(--bg-sunken)' : '#ffffff',
+                    borderColor: 'var(--border-subtle)',
+                  }}
+                >
+                  <img
+                    src={tool.image}
+                    alt={tool.name}
+                    loading="lazy"
+                    className={
+                      tool.imageFit === 'cover'
+                        ? 'w-full h-full object-cover'
+                        : tool.isAppIcon
+                          ? 'w-24 h-24 object-contain rounded-[22px] shadow-md'
+                          : 'max-h-36 max-w-[78%] object-contain'
+                    }
+                  />
+                </div>
+                <div className="p-4 flex flex-col gap-1.5">
+                  <div className="flex flex-col gap-0.5">
+                    <h3 className="font-display font-bold text-lg text-[var(--text-primary)] leading-snug">
+                      {tool.name}
+                    </h3>
+                    <span className="font-mono font-bold text-sm text-[var(--accent-teal)]">
+                      {tool.priceDisplay}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[var(--text-secondary)] leading-snug">
+                    {tool.summary}
+                  </p>
+                </div>
+              </div>
+              <div className="px-4 pb-4 pt-1">
+                <a
+                  href={tool.buyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tactile-btn w-full px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border"
+                  style={{
+                    backgroundColor: 'var(--accent-teal-bg)',
+                    color: 'var(--accent-teal)',
+                    borderColor: 'var(--accent-teal-border)',
+                  }}
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>{tool.buyLabel}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Evidence Stack: Magazine Split */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <div className="lg:col-span-5 flex flex-col gap-5 lg:sticky lg:top-24">
+        <div className="lg:col-span-5 flex flex-col gap-4">
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-tight text-[var(--text-primary)]">
-            What works best, ranked by evidence
+            What works best, in order
           </h2>
-          <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-            Most safety lists start with gadgets. Clinical trials and German police prevention data put courses, free phone setup, and noise ahead of sprays.
+          <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+            Trials and German police data put courses, phone setup, and noise ahead of sprays. Tap any row to see the source study.
           </p>
 
           <figure className="m-0 pt-1">
             <div className="editorial-plate">
               <img
                 src="./images/evidence-training.webp"
-                alt="Editorial illustration of two women practising a confident boundary stance in a sunlit WenDo studio"
+                alt="Editorial illustration of two women practising a grounded boundary stance in a sunlit studio"
                 className="w-full h-auto block object-cover aspect-[4/3]"
                 loading="lazy"
               />
             </div>
-            <figcaption className="text-sm text-[var(--text-muted)] mt-3 leading-relaxed">
-              In an 893-student randomised trial (NEJM 2015), empowerment self-defence cut completed rape by{' '}
+            <figcaption className="text-sm text-[var(--text-muted)] mt-2.5">
+              893-student trial (NEJM 2015): empowerment self-defence cut completed rape by{' '}
               <strong className="text-[var(--text-primary)]">46%</strong> and attempts by{' '}
-              <strong className="text-[var(--text-primary)]">63%</strong> over one year.
+              <strong className="text-[var(--text-primary)]">63%</strong>.
             </figcaption>
           </figure>
         </div>
@@ -192,7 +299,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             return (
               <div
                 key={layer.rank}
-                className="editorial-row py-6 first:border-t-0 first:pt-0"
+                className="editorial-row py-5 first:border-t-0 first:pt-0"
               >
                 <button
                   type="button"
@@ -200,20 +307,20 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   aria-expanded={isOpen}
                   className="w-full text-left flex items-start justify-between gap-4 min-h-[48px]"
                 >
-                  <div className="flex items-start gap-4 sm:gap-5">
-                    <span className="font-mono font-bold text-2xl sm:text-3xl leading-none text-[var(--accent-teal)] pt-0.5 shrink-0">
+                  <div className="flex items-start gap-4">
+                    <span className="font-mono font-bold text-2xl leading-none text-[var(--accent-teal)] pt-0.5 shrink-0">
                       0{layer.rank}
                     </span>
-                    <div className="flex flex-col gap-2">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <h3 className="font-display font-bold text-xl sm:text-2xl text-[var(--text-primary)]">
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-display font-bold text-xl text-[var(--text-primary)]">
                           {layer.title}
                         </h3>
                         <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${badgeClass}`}>
                           {layer.verdict}
                         </span>
                       </div>
-                      <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+                      <p className="text-base text-[var(--text-secondary)] leading-snug">
                         {layer.summary}
                       </p>
                     </div>
@@ -225,9 +332,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 </button>
 
                 {isOpen && (
-                  <div className="pl-11 sm:pl-14 pt-4 flex flex-col gap-3">
-                    <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-                      <strong className="text-[var(--text-primary)]">Proof: </strong>
+                  <div className="pl-11 pt-3 flex flex-col gap-2">
+                    <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
                       {layer.evidence}
                     </p>
                     <a
@@ -236,7 +342,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent-teal)] hover:underline w-fit min-h-[44px]"
                     >
-                      <span>Read source: {layer.sourceLabel}</span>
+                      <span>Source: {layer.sourceLabel}</span>
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   </div>
@@ -247,9 +353,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
       </section>
 
-      {/* Full-Bleed Soft Editorial Feature Band: BKA Domestic & Partner Violence Reality */}
-      <section className="editorial-band p-6 sm:p-10 lg:p-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      {/* BKA Domestic & Partner Violence Band */}
+      <section className="editorial-band p-6 sm:p-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <figure className="lg:col-span-5 m-0">
             <div className="editorial-plate">
               <img
@@ -265,29 +371,29 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             <span className="text-xs font-mono font-bold px-3 py-1 rounded-full phase-badge-rose w-fit">
               BKA 2025 Germany data
             </span>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl leading-tight text-[var(--text-primary)]">
-              The main risk is often someone she already knows
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl leading-tight text-[var(--text-primary)]">
+              The biggest risk is often a partner or ex-partner
             </h2>
-            <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-              In 2025, <strong className="text-[var(--text-primary)]">142,830 women and girls</strong> in Germany were victims of partner or ex-partner violence, and <strong className="text-[var(--text-primary)]">130 of 209</strong> domestic homicide victims were killed by a partner or ex-partner. Stranger-attack gadgets do not touch this. Knowing <strong className="font-mono text-[var(--text-primary)] whitespace-nowrap">116&nbsp;016</strong> (which also advises friends) and having a trusted contact do.
+            <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+              In 2025, <strong className="text-[var(--text-primary)]">142,830 women and girls</strong> in Germany suffered partner violence, and <strong className="text-[var(--text-primary)]">130 of 209</strong> domestic homicide victims were killed by a partner or ex. Keychain gadgets do not fix that. Knowing <strong className="font-mono text-[var(--text-primary)] whitespace-nowrap">116&nbsp;016</strong> (which also advises friends) and having a trusted contact do.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => onJumpToScenario('relationship-stalking')}
-                className="tactile-btn px-5 py-3 rounded-2xl text-sm font-bold gap-2 border"
+                className="tactile-btn px-5 py-2.5 rounded-xl text-sm font-bold gap-2 border"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   color: 'var(--accent-rose)',
                   borderColor: 'var(--accent-rose-border)',
                 }}
               >
-                <span>Open anti-stalking &amp; exit guide</span>
+                <span>Anti-stalking &amp; exit guide</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
               <a
                 href="tel:116016"
-                className="tactile-btn px-5 py-3 rounded-2xl text-sm font-bold gap-2 border"
+                className="tactile-btn px-5 py-2.5 rounded-xl text-sm font-bold gap-2 border"
                 style={{
                   backgroundColor: 'var(--accent-rose-bg)',
                   color: 'var(--accent-rose)',
@@ -295,31 +401,29 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 }}
               >
                 <PhoneCall className="w-4 h-4" />
-                <span>Call 116&nbsp;016 (24/7, free)</span>
+                <span>Call 116&nbsp;016</span>
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Open Editorial 2-Column Split: Everyday Habits & Response Frameworks (Zero Nested Boxes) */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div className="lg:col-span-5 flex flex-col gap-6">
+      {/* Compact Habits & Response Models */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="lg:col-span-5 flex flex-col gap-4">
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)]">
-            Three habits worth keeping
+            Three daily habits
           </h2>
-
           <div className="flex flex-col">
             {CORE_HABITS.map((habit) => (
               <div
                 key={habit.title}
-                className="editorial-row py-5 first:border-t-0 first:pt-0"
+                className="editorial-row py-4 first:border-t-0 first:pt-0"
               >
                 <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
                   {habit.title}
                 </h3>
-                <p className="text-base text-[var(--text-secondary)] mt-1.5 leading-relaxed">
-                  <strong className="text-[var(--text-primary)]">{habit.lead} </strong>
+                <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-1 leading-snug">
                   {habit.detail}
                 </p>
               </div>
@@ -327,8 +431,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </div>
         </div>
 
-        <div className="lg:col-span-7 flex flex-col gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="lg:col-span-7 flex flex-col gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)]">
               In-the-moment steps
             </h2>
@@ -346,7 +450,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 type="button"
                 aria-pressed={activeFramework === 'esd'}
                 onClick={() => setActiveFramework('esd')}
-                className="tactile-btn px-4 py-2 rounded-lg text-sm font-bold"
+                className="tactile-btn px-3.5 py-2 rounded-lg text-sm font-bold"
                 style={
                   activeFramework === 'esd'
                     ? { backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }
@@ -359,7 +463,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 type="button"
                 aria-pressed={activeFramework === '5ds'}
                 onClick={() => setActiveFramework('5ds')}
-                className="tactile-btn px-4 py-2 rounded-lg text-sm font-bold gap-1.5"
+                className="tactile-btn px-3.5 py-2 rounded-lg text-sm font-bold gap-1.5"
                 style={
                   activeFramework === '5ds'
                     ? { backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }
@@ -376,13 +480,12 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             {(activeFramework === 'esd' ? ESD_PRINCIPLES : BYSTANDER_5DS).map((item) => (
               <div
                 key={item.title}
-                className="editorial-row py-4 first:border-t-0 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline"
+                className="editorial-row py-3.5 first:border-t-0 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline"
               >
                 <span className="sm:col-span-4 font-display font-bold text-base text-[var(--accent-teal)]">
                   {item.title}
                 </span>
-                <p className="sm:col-span-8 text-base text-[var(--text-secondary)] leading-relaxed">
-                  <strong className="text-[var(--text-primary)]">{item.lead} </strong>
+                <p className="sm:col-span-8 text-sm sm:text-base text-[var(--text-secondary)] leading-snug">
                   {item.detail}
                 </p>
               </div>
@@ -391,18 +494,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
       </section>
 
-      {/* Clean Editorial Directory Index for the 9 Situations (Hairline Rows, Zero Card Clutter) */}
-      <section className="flex flex-col gap-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[var(--text-primary)]">
-              Go straight to your situation
-            </h2>
-            <p className="text-base text-[var(--text-secondary)] mt-1">
-              Nine practical guides with steps and direct links to the tools that fit.
-            </p>
-          </div>
-        </div>
+      {/* Clean Situation Index */}
+      <section className="flex flex-col gap-5">
+        <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[var(--text-primary)]">
+          Pick your situation
+        </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8">
           {SCENARIOS.map((scenario) => (
@@ -410,15 +506,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               key={scenario.id}
               type="button"
               onClick={() => onJumpToScenario(scenario.id)}
-              className="editorial-row text-left py-5 px-2 flex flex-col gap-2 hover:bg-[var(--bg-sunken)]/50 rounded-xl transition-colors min-h-[108px]"
+              className="editorial-row text-left py-4 px-2 flex flex-col gap-1.5 hover:bg-[var(--bg-sunken)]/50 rounded-xl transition-colors min-h-[92px]"
             >
               <div className="flex items-center justify-between gap-3 w-full">
-                <h3 className="font-display font-bold text-lg sm:text-xl text-[var(--text-primary)]">
+                <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
                   {scenario.shortTitle}
                 </h3>
                 <ArrowUpRight className="w-5 h-5 text-[var(--accent-teal)] icon-arrow shrink-0" />
               </div>
-              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-sm text-[var(--text-secondary)] leading-snug">
                 {scenario.summary}
               </p>
             </button>

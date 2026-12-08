@@ -50,12 +50,12 @@ test('Every scenario provides complete Before, During, and If-Off guidance with 
   }
 });
 
-test('Every vetted tool carries a direct buy URL, honest limitation, verdict, and valid HTTPS source', () => {
+test('Every vetted tool carries a direct buy URL, local image, honest limitation, and valid HTTPS source', () => {
   const validCategories = new Set(TOOL_CATEGORIES.map((c) => c.id));
+  assert.ok(SAFETY_TOOLS.length >= 18, 'Expected at least 18 vetted items including resqme whistle');
   for (const tool of SAFETY_TOOLS) {
     assert.ok(validCategories.has(tool.category), `Unknown category "${tool.category}" on ${tool.id}`);
     assert.ok(tool.watchOutFor.trim().length > 15, `Tool ${tool.id} missing honest watchOutFor limitation`);
-    assert.ok(tool.verdict.trim().length > 10, `Tool ${tool.id} missing verdict`);
     assert.ok(tool.buyLabel.trim().length > 3, `Tool ${tool.id} missing buyLabel`);
     assert.ok(tool.buyUrl.startsWith('https://'), `Tool ${tool.id} buyUrl must be https://`);
     if (tool.secondaryBuyUrl) {
@@ -63,6 +63,10 @@ test('Every vetted tool carries a direct buy URL, honest limitation, verdict, an
     }
     assert.ok(tool.sourceUrl.startsWith('https://'), `Tool ${tool.id} sourceUrl must be https://`);
     assert.ok(['any', '14+', '18+'].includes(tool.ageRule), `Invalid ageRule on ${tool.id}`);
+    const relImg = tool.image.replace(/^\.\//, '');
+    const fullImg = path.resolve('public', relImg);
+    assert.ok(fs.existsSync(fullImg), `Missing local product image for ${tool.id}: ${fullImg}`);
+    assert.ok(fs.statSync(fullImg).size > 2000, `Product image for ${tool.id} looks too small/corrupt`);
   }
 });
 

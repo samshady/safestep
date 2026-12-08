@@ -329,7 +329,7 @@ export const SCENARIOS: ScenarioPlaybook[] = [
         detail: 'Step out of dense tree cover so the phone or inReach locks onto a satellite fast.',
       },
     ],
-    recommendedToolIds: ['resqme-car-tool', 'shokz-openrun', 'garmin-inreach', 'ballistol-jet'],
+    recommendedToolIds: ['resqme-car-tool', 'resqme-whistle', 'shokz-openrun', 'ballistol-jet'],
     germanNote: 'Look at the corner stamp on each car window: only "Tempered" / "ESG" glass breaks with a spring punch.',
   },
   {
@@ -431,7 +431,7 @@ export const SCENARIOS: ScenarioPlaybook[] = [
         detail: 'Frankfurt lets girls aged 14 and up use the €6 night taxi subsidy.',
       },
     ],
-    recommendedToolIds: ['wendo-course', 'vantamo-alarm', 'schallwerk-alarm', 'nora-app'],
+    recommendedToolIds: ['wendo-course', 'vantamo-alarm', 'resqme-whistle', 'nora-app'],
     germanNote: 'Statute check: several blogs state 18+ for PTB sprays, but § 3 Abs. 2 WaffG sets age 14. Police still recommend WenDo and a loud alarm over sprays.',
   },
   {

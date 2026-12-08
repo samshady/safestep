@@ -50,15 +50,15 @@ export const ToolsView: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col gap-10 pb-6">
-      {/* Editorial Split Header + Flat-Lay Gear Illustration */}
+    <div className="flex flex-col gap-8 pb-6">
+      {/* Compact Visual Header */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
-        <div className="lg:col-span-7 flex flex-col gap-4">
-          <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.08] tracking-tight text-[var(--text-primary)]">
+        <div className="lg:col-span-7 flex flex-col gap-3">
+          <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.06] tracking-tight text-[var(--text-primary)]">
             Vetted gear, apps, and courses
           </h1>
-          <p className="text-lg text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-            Most "self-defence" gadgets online are junk or illegal in Germany. These 17 tools, free apps, and WenDo courses were checked against German law and December 2026 German retail prices, with direct buy links below.
+          <p className="text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed">
+            18 legal picks checked against German law and December 2026 shop prices. Every item shows what it is, the catch, and where to buy.
           </p>
         </div>
 
@@ -66,15 +66,15 @@ export const ToolsView: React.FC = () => {
           <div className="editorial-plate">
             <img
               src="./images/gear-everyday.webp"
-              alt="Flat-lay editorial illustration of a keychain personal alarm, compact flashlight, phone map route, drink-cover scrunchie, and door wedge"
+              alt="Flat-lay illustration of everyday personal safety items"
               className="w-full h-auto block object-cover aspect-[16/10]"
             />
           </div>
         </figure>
       </section>
 
-      {/* Clean Open Filter Bar (No Boxed Container Clutter) */}
-      <section className="border-y border-[var(--border-subtle)] py-5 flex flex-col gap-4">
+      {/* Clean Filter Strip */}
+      <section className="border-y border-[var(--border-subtle)] py-4 flex flex-col gap-3.5">
         <div className="flex flex-wrap gap-2">
           {TOOL_CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.id;
@@ -166,13 +166,13 @@ export const ToolsView: React.FC = () => {
             </label>
           </div>
 
-          <div className="relative w-full md:w-72">
+          <div className="relative w-full md:w-64">
             <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter gear, apps, courses..."
+              placeholder="Search gear or apps..."
               aria-label="Filter gear, apps, and courses"
               className="w-full min-h-[44px] rounded-xl border pl-10 pr-11 py-2 text-sm bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
@@ -191,7 +191,7 @@ export const ToolsView: React.FC = () => {
       </section>
 
       {/* Results Count */}
-      <div className="flex items-center justify-between text-sm text-[var(--text-muted)] -mt-4">
+      <div className="flex items-center justify-between text-sm text-[var(--text-muted)] -mt-3">
         <span className="font-mono">
           Showing {filteredTools.length} of {SAFETY_TOOLS.length} vetted items
         </span>
@@ -206,80 +206,103 @@ export const ToolsView: React.FC = () => {
         )}
       </div>
 
-      {/* Spacious Editorial Shoppable Directory (Hairline Dividers, Prominent Buy Buttons) */}
+      {/* Visual-First 3-Column Product Gallery */}
       {filteredTools.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTools.map((tool) => (
             <article
               key={tool.id}
-              className="editorial-row py-7 flex flex-col justify-between gap-5"
+              className="rounded-3xl border overflow-hidden flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-subtle)',
+              }}
             >
-              <div className="flex flex-col gap-3">
-                <div className="flex flex-wrap items-center gap-2">
-                  {tool.topPick && (
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full phase-badge-teal">
-                      Top Pick
-                    </span>
-                  )}
-                  <span
-                    className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
-                      tool.legalEverywhere ? 'phase-badge-sage' : 'phase-badge-amber'
-                    }`}
-                  >
-                    {tool.legalBadge}
-                  </span>
-                  {!tool.flightSafe && (
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full phase-badge-rose">
-                      No flights
-                    </span>
-                  )}
-                </div>
+              <div>
+                {/* Crisp Product Photo Stage */}
+                <div
+                  className="relative h-52 w-full flex items-center justify-center overflow-hidden border-b"
+                  style={{
+                    backgroundColor: tool.imageFit === 'cover' ? 'var(--bg-sunken)' : '#ffffff',
+                    borderColor: 'var(--border-subtle)',
+                  }}
+                >
+                  <img
+                    src={tool.image}
+                    alt={tool.name}
+                    loading="lazy"
+                    className={
+                      tool.imageFit === 'cover'
+                        ? 'w-full h-full object-cover'
+                        : tool.isAppIcon
+                          ? 'w-28 h-28 object-contain rounded-[24px] shadow-md'
+                          : 'max-h-44 max-w-[82%] object-contain'
+                    }
+                  />
 
-                <div>
-                  <h2 className="font-display font-bold text-xl sm:text-2xl text-[var(--text-primary)] leading-snug">
-                    {tool.name}
-                  </h2>
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1">
-                    <span className="font-mono font-bold text-lg text-[var(--accent-teal)]">
-                      {tool.priceDisplay}
-                    </span>
-                    <span className="text-sm text-[var(--text-muted)]">
-                      {tool.shopOrProvider}
-                    </span>
+                  <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                    {tool.topPick && (
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#0b5d63] text-white shadow-xs">
+                        Top Pick
+                      </span>
+                    )}
+                    {!tool.flightSafe && (
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#9b0f2f] text-white shadow-xs">
+                        No flights
+                      </span>
+                    )}
                   </div>
                 </div>
 
-                <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-                  {tool.summary}
-                </p>
+                {/* Tight Scannable Copy */}
+                <div className="p-5 flex flex-col gap-2">
+                  <div className="flex flex-col gap-0.5">
+                    <h2 className="font-display font-bold text-lg text-[var(--text-primary)] leading-snug">
+                      {tool.name}
+                    </h2>
+                    <span className="font-mono font-bold text-base text-[var(--accent-teal)]">
+                      {tool.priceDisplay}
+                    </span>
+                  </div>
 
-                <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-                  <strong className="text-[var(--accent-amber)]">Catch: </strong>
-                  {tool.watchOutFor}
-                </p>
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span
+                      className={`font-semibold px-2.5 py-0.5 rounded-full ${
+                        tool.legalEverywhere ? 'phase-badge-sage' : 'phase-badge-amber'
+                      }`}
+                    >
+                      {tool.legalBadge}
+                    </span>
+                    <span className="text-[var(--text-muted)]">{tool.shopOrProvider}</span>
+                  </div>
 
-                <p className="text-sm sm:text-base text-[var(--text-primary)] leading-relaxed">
-                  <strong>Verdict: </strong>
-                  {tool.verdict}
-                </p>
+                  <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-snug pt-0.5">
+                    {tool.summary}
+                  </p>
+
+                  <p className="text-sm text-[var(--text-muted)] leading-snug">
+                    <strong className="text-[var(--accent-amber)]">Catch: </strong>
+                    {tool.watchOutFor}
+                  </p>
+                </div>
               </div>
 
-              {/* Direct Purchase & Evidence Actions */}
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              {/* Prominent Direct Buy Footer */}
+              <div className="px-5 pb-5 pt-2 flex flex-wrap items-center gap-2">
                 <a
                   href={tool.buyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tactile-btn px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border"
+                  className="tactile-btn flex-1 px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border whitespace-nowrap"
                   style={{
                     backgroundColor: 'var(--accent-teal)',
                     color: 'var(--bg-surface)',
                     borderColor: 'var(--accent-teal)',
                   }}
                 >
-                  <ShoppingBag className="w-4 h-4" />
+                  <ShoppingBag className="w-4 h-4 shrink-0" />
                   <span>{tool.buyLabel}</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </a>
 
                 {tool.secondaryBuyUrl && tool.secondaryBuyLabel && (
@@ -287,27 +310,15 @@ export const ToolsView: React.FC = () => {
                     href={tool.secondaryBuyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="tactile-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold gap-1.5 border"
+                    className="tactile-btn px-3 py-2.5 rounded-xl text-sm font-semibold gap-1 border whitespace-nowrap"
                     style={{
-                      backgroundColor: 'var(--bg-surface)',
+                      backgroundColor: 'var(--bg-base)',
                       borderColor: 'var(--border-subtle)',
                       color: 'var(--text-primary)',
                     }}
                   >
                     <span>{tool.secondaryBuyLabel}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-
-                {tool.sourceUrl !== tool.buyUrl && (
-                  <a
-                    href={tool.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--accent-teal)] hover:underline min-h-[44px] px-2"
-                  >
-                    <span>Test / info</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
                 )}
               </div>
@@ -318,9 +329,6 @@ export const ToolsView: React.FC = () => {
         <div className="editorial-band p-10 text-center flex flex-col items-center gap-4">
           <p className="font-display font-bold text-xl text-[var(--text-primary)]">
             No items match those filters
-          </p>
-          <p className="text-base text-[var(--text-secondary)]">
-            Clear your search or toggles to see all 17 vetted items.
           </p>
           <button
             type="button"
