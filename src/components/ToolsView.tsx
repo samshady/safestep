@@ -6,10 +6,16 @@ import {
   ShoppingBag,
   X,
 } from 'lucide-react';
-import { SAFETY_TOOLS, TOOL_CATEGORIES } from '../data/tools';
 import type { ToolCategory, AgeRule } from '../data/tools';
+import { formatUi } from '../i18n';
+import type { SiteBundle } from '../i18n';
 
-export const ToolsView: React.FC = () => {
+interface ToolsViewProps {
+  bundle: SiteBundle;
+}
+
+export const ToolsView: React.FC<ToolsViewProps> = ({ bundle }) => {
+  const { ui, tools, toolCategories } = bundle;
   const [activeCategory, setActiveCategory] = useState<'all' | 'top' | ToolCategory>('all');
   const [flightSafeOnly, setFlightSafeOnly] = useState(false);
   const [under20Only, setUnder20Only] = useState(false);
@@ -17,7 +23,7 @@ export const ToolsView: React.FC = () => {
   const [query, setQuery] = useState('');
 
   const filteredTools = useMemo(() => {
-    return SAFETY_TOOLS.filter((tool) => {
+    return tools.filter((tool) => {
       if (activeCategory === 'top' && !tool.topPick) return false;
       if (activeCategory !== 'all' && activeCategory !== 'top' && tool.category !== activeCategory) {
         return false;
@@ -39,7 +45,7 @@ export const ToolsView: React.FC = () => {
       }
       return true;
     });
-  }, [activeCategory, flightSafeOnly, under20Only, ageFilter, query]);
+  }, [tools, activeCategory, flightSafeOnly, under20Only, ageFilter, query]);
 
   const resetFilters = () => {
     setActiveCategory('all');
@@ -51,14 +57,13 @@ export const ToolsView: React.FC = () => {
 
   return (
     <div className="flex flex-col gap-8 pb-6">
-      {/* Compact Visual Header */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
         <div className="lg:col-span-7 flex flex-col gap-3">
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.06] tracking-tight text-[var(--text-primary)]">
-            Vetted gear, apps, and courses
+            {ui['tl.h1']}
           </h1>
           <p className="text-lg text-[var(--text-secondary)] max-w-xl leading-relaxed">
-            18 legal picks checked against German law and December 2026 shop prices. Every item shows what it is, the catch, and where to buy.
+            {ui['tl.lead']}
           </p>
         </div>
 
@@ -73,10 +78,9 @@ export const ToolsView: React.FC = () => {
         </figure>
       </section>
 
-      {/* Clean Filter Strip */}
       <section className="border-y border-[var(--border-subtle)] py-4 flex flex-col gap-3.5">
         <div className="flex flex-wrap gap-2">
-          {TOOL_CATEGORIES.map((cat) => {
+          {toolCategories.map((cat) => {
             const isActive = activeCategory === cat.id;
             return (
               <button
@@ -126,7 +130,7 @@ export const ToolsView: React.FC = () => {
               }
             >
               <Plane className="w-4 h-4" />
-              <span>Legal Everywhere &amp; Flight-Safe</span>
+              <span>{ui['tl.flightSafe']}</span>
             </button>
 
             <button
@@ -148,20 +152,20 @@ export const ToolsView: React.FC = () => {
                     }
               }
             >
-              Free or Under €20
+              {ui['tl.under20']}
             </button>
 
             <label className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)] pl-1">
-              <span>Age:</span>
+              <span>{ui['tl.age']}</span>
               <select
                 value={ageFilter}
                 onChange={(e) => setAgeFilter(e.target.value as 'all' | AgeRule)}
                 className="min-h-[44px] rounded-xl border px-3 py-1.5 text-sm font-semibold bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-primary)]"
               >
-                <option value="all">All ages</option>
-                <option value="any">No age limit</option>
-                <option value="14+">14+ (PTB sprays)</option>
-                <option value="18+">18+ only</option>
+                <option value="all">{ui['tl.age.all']}</option>
+                <option value="any">{ui['tl.age.any']}</option>
+                <option value="14+">{ui['tl.age.14']}</option>
+                <option value="18+">{ui['tl.age.18']}</option>
               </select>
             </label>
           </div>
@@ -172,7 +176,7 @@ export const ToolsView: React.FC = () => {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search gear or apps..."
+              placeholder={ui['tl.search.placeholder']}
               aria-label="Filter gear, apps, and courses"
               className="w-full min-h-[44px] rounded-xl border pl-10 pr-11 py-2 text-sm bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
@@ -190,10 +194,9 @@ export const ToolsView: React.FC = () => {
         </div>
       </section>
 
-      {/* Results Count */}
       <div className="flex items-center justify-between text-sm text-[var(--text-muted)] -mt-3">
         <span className="font-mono">
-          Showing {filteredTools.length} of {SAFETY_TOOLS.length} vetted items
+          {formatUi(ui['tl.showing'], { n: filteredTools.length, total: tools.length })}
         </span>
         {(activeCategory !== 'all' || flightSafeOnly || under20Only || ageFilter !== 'all' || query) && (
           <button
@@ -201,12 +204,11 @@ export const ToolsView: React.FC = () => {
             onClick={resetFilters}
             className="text-sm font-semibold text-[var(--accent-teal)] hover:underline min-h-[44px] px-2.5 inline-flex items-center"
           >
-            Reset all filters
+            {ui['tl.reset']}
           </button>
         )}
       </div>
 
-      {/* Visual-First 3-Column Product Gallery */}
       {filteredTools.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTools.map((tool) => (
@@ -219,7 +221,6 @@ export const ToolsView: React.FC = () => {
               }}
             >
               <div>
-                {/* Crisp Product Photo Stage */}
                 <div
                   className="relative h-52 w-full flex items-center justify-center overflow-hidden border-b"
                   style={{
@@ -243,18 +244,17 @@ export const ToolsView: React.FC = () => {
                   <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                     {tool.topPick && (
                       <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#0b5d63] text-white shadow-xs">
-                        Top Pick
+                        {ui['tl.topPick']}
                       </span>
                     )}
                     {!tool.flightSafe && (
                       <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#9b0f2f] text-white shadow-xs">
-                        No flights
+                        {ui['tl.noFlights']}
                       </span>
                     )}
                   </div>
                 </div>
 
-                {/* Tight Scannable Copy */}
                 <div className="p-5 flex flex-col gap-2">
                   <div className="flex flex-col gap-0.5">
                     <h2 className="font-display font-bold text-lg text-[var(--text-primary)] leading-snug">
@@ -281,13 +281,12 @@ export const ToolsView: React.FC = () => {
                   </p>
 
                   <p className="text-sm text-[var(--text-muted)] leading-snug">
-                    <strong className="text-[var(--accent-amber)]">Catch: </strong>
+                    <strong className="text-[var(--accent-amber)]">{ui['tl.catch']} </strong>
                     {tool.watchOutFor}
                   </p>
                 </div>
               </div>
 
-              {/* Prominent Direct Buy Footer */}
               <div className="px-5 pb-5 pt-2 flex flex-wrap items-center gap-2">
                 <a
                   href={tool.buyUrl}
@@ -328,7 +327,7 @@ export const ToolsView: React.FC = () => {
       ) : (
         <div className="editorial-band p-10 text-center flex flex-col items-center gap-4">
           <p className="font-display font-bold text-xl text-[var(--text-primary)]">
-            No items match those filters
+            {ui['tl.empty.title']}
           </p>
           <button
             type="button"
@@ -340,7 +339,7 @@ export const ToolsView: React.FC = () => {
               borderColor: 'var(--accent-teal)',
             }}
           >
-            Reset Filters
+            {ui['tl.empty.btn']}
           </button>
         </div>
       )}

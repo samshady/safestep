@@ -11,16 +11,8 @@ import {
   CheckSquare,
   Users,
 } from 'lucide-react';
-import {
-  EMERGENCY_CONTACTS,
-  EVIDENCE_LAYERS,
-  CORE_HABITS,
-  ESD_PRINCIPLES,
-  BYSTANDER_5DS,
-} from '../data/emergency';
-import { SCENARIOS } from '../data/scenarios';
-import { SAFETY_TOOLS } from '../data/tools';
 import type { ActiveTab } from './Header';
+import type { SiteBundle } from '../i18n';
 
 interface OverviewViewProps {
   onSelectTab: (tab: ActiveTab) => void;
@@ -28,6 +20,7 @@ interface OverviewViewProps {
   onOpenEmergency: () => void;
   completedCount: number;
   totalChecklist: number;
+  bundle: SiteBundle;
 }
 
 const FEATURED_TOOL_IDS = [
@@ -45,13 +38,25 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   onOpenEmergency,
   completedCount,
   totalChecklist,
+  bundle,
 }) => {
   const [expandedRank, setExpandedRank] = useState<number | null>(null);
   const [activeFramework, setActiveFramework] = useState<'esd' | '5ds'>('esd');
 
-  const quickNumbers = EMERGENCY_CONTACTS.slice(0, 4);
+  const {
+    ui,
+    emergencyContacts,
+    evidenceLayers,
+    coreHabits,
+    esdPrinciples,
+    bystander5ds,
+    scenarios,
+    tools,
+  } = bundle;
+
+  const quickNumbers = emergencyContacts.slice(0, 4);
   const featuredTools = FEATURED_TOOL_IDS.map((id) =>
-    SAFETY_TOOLS.find((t) => t.id === id)
+    tools.find((t) => t.id === id)
   ).filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   return (
@@ -60,11 +65,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-2 sm:pt-4">
         <div className="lg:col-span-6 flex flex-col gap-5">
           <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)]">
-            What actually keeps women safer in Germany.
+            {ui['ov.h1']}
           </h1>
 
           <p className="text-lg sm:text-[1.15rem] text-[var(--text-secondary)] max-w-xl leading-relaxed">
-            Evidence-based habits, free German SOS tools, clear law, and vetted gear you can buy directly. Harm is always on the perpetrator; this guide just stacks the odds in your favour.
+            {ui['ov.lead']}
           </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
@@ -79,7 +84,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               }}
             >
               <Map className="w-4 h-4" />
-              <span>Pick a situation</span>
+              <span>{ui['ov.cta.situation']}</span>
             </button>
 
             <button
@@ -93,7 +98,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               }}
             >
               <ShoppingBag className="w-4 h-4 text-[var(--accent-teal)]" />
-              <span>Shop vetted gear</span>
+              <span>{ui['ov.cta.gear']}</span>
             </button>
 
             <button
@@ -108,7 +113,8 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             >
               <CheckSquare className="w-4 h-4" />
               <span>
-                5-min setup{completedCount > 0 ? ` (${completedCount}/${totalChecklist})` : ''}
+                {ui['ov.cta.setup']}
+                {completedCount > 0 ? ` (${completedCount}/${totalChecklist})` : ''}
               </span>
             </button>
           </div>
@@ -158,21 +164,21 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               }}
             >
               <PhoneCall className="w-4 h-4 shrink-0" />
-              <span>All numbers &amp; nora</span>
+              <span>{ui['ov.allNumbers']}</span>
             </button>
           </div>
         </div>
       </section>
 
-      {/* Visual Top Picks Shelf (Real Product Photos + Direct Buy Right on Home) */}
+      {/* Visual Top Picks Shelf */}
       <section className="flex flex-col gap-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[var(--text-primary)]">
-              Top picks at a glance
+              {ui['ov.topPicks.h2']}
             </h2>
             <p className="text-base text-[var(--text-secondary)] mt-1">
-              Legal across Germany and easy to use under pressure.
+              {ui['ov.topPicks.sub']}
             </p>
           </div>
           <button
@@ -185,7 +191,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               color: 'var(--text-primary)',
             }}
           >
-            <span>Browse all 18 items</span>
+            <span>{ui['ov.topPicks.all']}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -257,14 +263,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
       </section>
 
-      {/* Evidence Stack: Magazine Split */}
+      {/* Evidence Stack */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div className="lg:col-span-5 flex flex-col gap-4">
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-tight text-[var(--text-primary)]">
-            What works best, in order
+            {ui['ov.evidence.h2']}
           </h2>
           <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-            Trials and German police data put courses, phone setup, and noise ahead of sprays. Tap any row to see the source study.
+            {ui['ov.evidence.sub']}
           </p>
 
           <figure className="m-0 pt-1">
@@ -277,15 +283,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               />
             </div>
             <figcaption className="text-sm text-[var(--text-muted)] mt-2.5">
-              893-student trial (NEJM 2015): empowerment self-defence cut completed rape by{' '}
-              <strong className="text-[var(--text-primary)]">46%</strong> and attempts by{' '}
-              <strong className="text-[var(--text-primary)]">63%</strong>.
+              {ui['ov.evidence.cap']}
             </figcaption>
           </figure>
         </div>
 
         <div className="lg:col-span-7 flex flex-col">
-          {EVIDENCE_LAYERS.map((layer) => {
+          {evidenceLayers.map((layer) => {
             const isOpen = expandedRank === layer.rank;
             const badgeClass =
               layer.phase === 'teal'
@@ -342,7 +346,9 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent-teal)] hover:underline w-fit min-h-[44px]"
                     >
-                      <span>Source: {layer.sourceLabel}</span>
+                      <span>
+                        {ui['ov.source']} {layer.sourceLabel}
+                      </span>
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   </div>
@@ -369,13 +375,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
 
           <div className="lg:col-span-7 flex flex-col gap-4">
             <span className="text-xs font-mono font-bold px-3 py-1 rounded-full phase-badge-rose w-fit">
-              BKA 2025 Germany data
+              {ui['ov.bka.badge']}
             </span>
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl leading-tight text-[var(--text-primary)]">
-              The biggest risk is often a partner or ex-partner
+              {ui['ov.bka.h2']}
             </h2>
             <p className="text-base text-[var(--text-secondary)] leading-relaxed">
-              In 2025, <strong className="text-[var(--text-primary)]">142,830 women and girls</strong> in Germany suffered partner violence, and <strong className="text-[var(--text-primary)]">130 of 209</strong> domestic homicide victims were killed by a partner or ex. Keychain gadgets do not fix that. Knowing <strong className="font-mono text-[var(--text-primary)] whitespace-nowrap">116&nbsp;016</strong> (which also advises friends) and having a trusted contact do.
+              {ui['ov.bka.body']}
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <button
@@ -388,7 +394,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   borderColor: 'var(--accent-rose-border)',
                 }}
               >
-                <span>Anti-stalking &amp; exit guide</span>
+                <span>{ui['ov.bka.guide']}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
               <a
@@ -401,7 +407,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 }}
               >
                 <PhoneCall className="w-4 h-4" />
-                <span>Call 116&nbsp;016</span>
+                <span>{ui['ov.bka.call']}</span>
               </a>
             </div>
           </div>
@@ -412,10 +418,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-5 flex flex-col gap-4">
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)]">
-            Three daily habits
+            {ui['ov.habits.h2']}
           </h2>
           <div className="flex flex-col">
-            {CORE_HABITS.map((habit) => (
+            {coreHabits.map((habit) => (
               <div
                 key={habit.title}
                 className="editorial-row py-4 first:border-t-0 first:pt-0"
@@ -434,7 +440,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         <div className="lg:col-span-7 flex flex-col gap-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)]">
-              In-the-moment steps
+              {ui['ov.steps.h2']}
             </h2>
 
             <div
@@ -457,7 +463,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                     : { color: 'var(--text-muted)' }
                 }
               >
-                For yourself (ESD)
+                {ui['ov.steps.esd']}
               </button>
               <button
                 type="button"
@@ -471,13 +477,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 }
               >
                 <Users className="w-4 h-4" />
-                <span>Helping others (5Ds)</span>
+                <span>{ui['ov.steps.5ds']}</span>
               </button>
             </div>
           </div>
 
           <div className="flex flex-col">
-            {(activeFramework === 'esd' ? ESD_PRINCIPLES : BYSTANDER_5DS).map((item) => (
+            {(activeFramework === 'esd' ? esdPrinciples : bystander5ds).map((item) => (
               <div
                 key={item.title}
                 className="editorial-row py-3.5 first:border-t-0 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline"
@@ -497,11 +503,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       {/* Clean Situation Index */}
       <section className="flex flex-col gap-5">
         <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[var(--text-primary)]">
-          Pick your situation
+          {ui['ov.situations.h2']}
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8">
-          {SCENARIOS.map((scenario) => (
+          {scenarios.map((scenario) => (
             <button
               key={scenario.id}
               type="button"

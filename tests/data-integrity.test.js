@@ -14,6 +14,8 @@ const { CHECKLIST_GROUPS, CHECKLIST_ITEMS } = await import('../src/data/checklis
 const { GERMAN_LAW_ROWS, TRAVEL_AND_PRIVACY_RULES, DO_NOT_BUY_ITEMS, MYTH_FACT_CHECKS } = await import(
   '../src/data/lawAndMyths.ts'
 );
+const { EN_BUNDLE } = await import('../src/i18n/en.ts');
+const { DE_BUNDLE } = await import('../src/i18n/de.ts');
 
 test('Zero duplicate IDs across scenarios, tools, checklist items, and emergency contacts', () => {
   const assertUnique = (arr, label) => {
@@ -137,4 +139,16 @@ test('Cloudflare static headers enforce security and noindex rules', () => {
   assert.ok(headers.includes('X-Robots-Tag: noindex, nofollow'));
   assert.ok(headers.includes('X-Frame-Options: DENY'));
   assert.ok(headers.includes('Content-Security-Policy:'));
+});
+
+test('EN and DE i18n bundles have matching UI keys and identical dataset counts', () => {
+  const enUiKeys = Object.keys(EN_BUNDLE.ui).sort();
+  const deUiKeys = Object.keys(DE_BUNDLE.ui).sort();
+  assert.deepStrictEqual(deUiKeys, enUiKeys, 'DE ui keys must match EN ui keys');
+  assert.strictEqual(DE_BUNDLE.tools.length, EN_BUNDLE.tools.length);
+  assert.strictEqual(DE_BUNDLE.scenarios.length, EN_BUNDLE.scenarios.length);
+  assert.strictEqual(DE_BUNDLE.checklistItems.length, EN_BUNDLE.checklistItems.length);
+  assert.strictEqual(DE_BUNDLE.lawRows.length, EN_BUNDLE.lawRows.length);
+  assert.strictEqual(DE_BUNDLE.myths.length, EN_BUNDLE.myths.length);
+  assert.strictEqual(DE_BUNDLE.doNotBuy.length, EN_BUNDLE.doNotBuy.length);
 });

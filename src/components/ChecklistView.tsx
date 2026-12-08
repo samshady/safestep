@@ -1,12 +1,14 @@
 import React from 'react';
 import { Check, Lock, Printer, RotateCcw, Clock } from 'lucide-react';
-import { CHECKLIST_GROUPS, CHECKLIST_ITEMS } from '../data/checklist';
+import { formatUi } from '../i18n';
+import type { SiteBundle } from '../i18n';
 
 interface ChecklistViewProps {
   completedIds: string[];
   onToggleItem: (id: string) => void;
   onResetChecklist: () => void;
   onPrintPocketCard: () => void;
+  bundle: SiteBundle;
 }
 
 export const ChecklistView: React.FC<ChecklistViewProps> = ({
@@ -14,22 +16,23 @@ export const ChecklistView: React.FC<ChecklistViewProps> = ({
   onToggleItem,
   onResetChecklist,
   onPrintPocketCard,
+  bundle,
 }) => {
-  const total = CHECKLIST_ITEMS.length;
+  const { ui, checklistGroups, checklistItems } = bundle;
+  const total = checklistItems.length;
   const doneCount = completedIds.length;
   const percent = Math.round((doneCount / total) * 100);
 
   return (
     <div className="flex flex-col gap-12 pb-6">
-      {/* Open Editorial Header & Progress */}
       <section className="flex flex-col gap-6 pt-2">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="flex flex-col gap-3">
             <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.08] tracking-tight text-[var(--text-primary)]">
-              5-minute setup checklist
+              {ui['ch.h1']}
             </h1>
             <p className="text-lg text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-              The fastest free changes on your phone and keyring. Tick off what fits your routine; everything stays on this device.
+              {ui['ch.lead']}
             </p>
           </div>
 
@@ -45,7 +48,7 @@ export const ChecklistView: React.FC<ChecklistViewProps> = ({
               }}
             >
               <Printer className="w-4 h-4" />
-              <span>Print 1-Page Pocket Card</span>
+              <span>{ui['ch.print']}</span>
             </button>
 
             {doneCount > 0 && (
@@ -60,21 +63,20 @@ export const ChecklistView: React.FC<ChecklistViewProps> = ({
                 }}
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Clear All</span>
+                <span>{ui['ch.clear']}</span>
               </button>
             )}
           </div>
         </div>
 
-        {/* Progress Bar & Device-Only Privacy Note */}
         <div className="flex flex-col gap-2.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 text-sm">
             <span className="font-mono font-bold text-[var(--text-primary)] whitespace-nowrap">
-              {doneCount} of {total} completed ({percent}%)
+              {formatUi(ui['ch.progress'], { done: doneCount, total, pct: percent })}
             </span>
             <span className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)]">
               <Lock className="w-4 h-4 text-[var(--accent-teal)] shrink-0" />
-              <span>Saved only on this device. Nothing leaves your browser.</span>
+              <span>{ui['ch.privacy']}</span>
             </span>
           </div>
 
@@ -98,10 +100,9 @@ export const ChecklistView: React.FC<ChecklistViewProps> = ({
         </div>
       </section>
 
-      {/* Open 2-Column Editorial Checklist Groups (Hairline Rows, Comfortable 16px Copy) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-12">
-        {CHECKLIST_GROUPS.map((group) => {
-          const items = CHECKLIST_ITEMS.filter((i) => i.group === group.id);
+        {checklistGroups.map((group) => {
+          const items = checklistItems.filter((i) => i.group === group.id);
           const groupDone = items.filter((i) => completedIds.includes(i.id)).length;
 
           return (

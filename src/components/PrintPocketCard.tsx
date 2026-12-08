@@ -1,7 +1,13 @@
 import React from 'react';
-import { EMERGENCY_CONTACTS, ESD_PRINCIPLES, BYSTANDER_5DS } from '../data/emergency';
+import type { SiteBundle } from '../i18n';
 
-export const PrintPocketCard: React.FC = () => {
+interface PrintPocketCardProps {
+  bundle: SiteBundle;
+}
+
+export const PrintPocketCard: React.FC<PrintPocketCardProps> = ({ bundle }) => {
+  const { ui, emergencyContacts, esdPrinciples, bystander5ds } = bundle;
+
   return (
     <section className="print-only" aria-label="Printable one-page safety pocket card">
       <div style={{ border: '2px solid #1e1e2e', borderRadius: '10px', padding: '16px' }}>
@@ -15,14 +21,14 @@ export const PrintPocketCard: React.FC = () => {
             marginBottom: '12px',
           }}
         >
-          <h1 style={{ fontSize: '18pt', margin: 0, fontWeight: 800 }}>
-            SafeStep: Personal Safety Pocket Reference (Germany)
+          <h1 style={{ fontSize: '17pt', margin: 0, fontWeight: 800 }}>
+            {ui['pr.title']}
           </h1>
           <span style={{ fontSize: '9pt', fontFamily: 'monospace' }}>safety.samshady.dev</span>
         </div>
 
         <h2 style={{ fontSize: '12pt', margin: '0 0 6px 0', fontWeight: 700 }}>
-          1. Essential Numbers & Silent Help
+          {ui['pr.s1']}
         </h2>
         <div
           style={{
@@ -32,7 +38,7 @@ export const PrintPocketCard: React.FC = () => {
             marginBottom: '12px',
           }}
         >
-          {EMERGENCY_CONTACTS.map((c) => (
+          {emergencyContacts.map((c) => (
             <div
               key={c.id}
               style={{
@@ -60,10 +66,10 @@ export const PrintPocketCard: React.FC = () => {
         >
           <div>
             <h2 style={{ fontSize: '11.5pt', margin: '0 0 6px 0', fontWeight: 700 }}>
-              2. In-the-Moment Principles (ESD)
+              {ui['pr.s2']}
             </h2>
             <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '9pt' }}>
-              {ESD_PRINCIPLES.map((item) => (
+              {esdPrinciples.map((item) => (
                 <li key={item.title} style={{ marginBottom: '4px' }}>
                   <strong>{item.title}:</strong> {item.lead} {item.detail}
                 </li>
@@ -73,10 +79,10 @@ export const PrintPocketCard: React.FC = () => {
 
           <div>
             <h2 style={{ fontSize: '11.5pt', margin: '0 0 6px 0', fontWeight: 700 }}>
-              3. Helping Someone Else (The 5Ds)
+              {ui['pr.s3']}
             </h2>
             <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '9pt' }}>
-              {BYSTANDER_5DS.map((item) => (
+              {bystander5ds.map((item) => (
                 <li key={item.title} style={{ marginBottom: '4px' }}>
                   <strong>{item.title}:</strong> {item.detail}
                 </li>
@@ -96,17 +102,14 @@ export const PrintPocketCard: React.FC = () => {
           }}
         >
           <div>
-            <strong>My Trusted Contacts (fill in by hand):</strong>
-            <div style={{ marginTop: '6px' }}>1. Name / Phone: ________________________________</div>
-            <div style={{ marginTop: '6px' }}>2. Name / Phone: ________________________________</div>
-            <div style={{ marginTop: '6px' }}>Code word ("call me with an excuse"): ______________</div>
+            <strong>{ui['pr.contacts']}</strong>
+            <div style={{ marginTop: '6px' }}>1. {ui['pr.contactLine']} _______________________</div>
+            <div style={{ marginTop: '6px' }}>2. {ui['pr.contactLine']} _______________________</div>
+            <div style={{ marginTop: '6px' }}>{ui['pr.codeLine']} ______________</div>
           </div>
           <div>
-            <strong>Quick German Travel & Law Reminder:</strong>
-            <div style={{ marginTop: '4px' }}>
-              Personal alarms, torches, and door wedges are legal across Europe and on flights.
-              Pepper / animal-defence sprays are banned on Lufthansa flights and illegal in NL, BE, UK, and DK.
-            </div>
+            <strong>{ui['pr.travelTitle']}</strong>
+            <div style={{ marginTop: '4px' }}>{ui['pr.travelBody']}</div>
           </div>
         </div>
       </div>

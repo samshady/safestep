@@ -1,11 +1,15 @@
 import React from 'react';
 import { ExternalLink, Printer, Shield } from 'lucide-react';
+import type { SiteBundle } from '../i18n';
 
 interface FooterProps {
   onPrintPocketCard: () => void;
+  bundle: SiteBundle;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onPrintPocketCard }) => {
+export const Footer: React.FC<FooterProps> = ({ onPrintPocketCard, bundle }) => {
+  const { ui } = bundle;
+
   return (
     <footer
       className="screen-only mt-16 border-t py-10 px-4 sm:px-6"
@@ -20,11 +24,11 @@ export const Footer: React.FC<FooterProps> = ({ onPrintPocketCard }) => {
             <Shield className="w-5 h-5 text-[var(--accent-teal)]" />
             <span>SafeStep</span>
             <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
-              Checked Dec 2026
+              {ui['ft.badge']}
             </span>
           </div>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-            General information compiled from German statutes, police prevention guidance, published studies, and December 2026 German shop checks. Not legal advice. No accounts, cookies, or tracking.
+            {ui['ft.note']}
           </p>
         </div>
 
@@ -40,7 +44,7 @@ export const Footer: React.FC<FooterProps> = ({ onPrintPocketCard }) => {
             }}
           >
             <Printer className="w-4 h-4" />
-            <span>Print Pocket Card</span>
+            <span>{ui['ft.print']}</span>
           </button>
 
           <a

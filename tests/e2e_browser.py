@@ -207,6 +207,21 @@ def run_suite() -> None:
             assert_no_overflow(page, "desktop-law-dark")
             assert_axe_clean(page, "desktop-law-dark")
 
+            # 7b. German (DE) toggle, html[lang="de"], persistence, and axe-core
+            page.get_by_role("button", name="Switch language to German").click()
+            page.wait_for_timeout(150)
+            assert page.evaluate("document.documentElement.lang") == "de", "DE toggle must set html[lang='de']"
+            assert "Deutsches Recht" in page.locator("main").inner_text(), "DE Law view should render in German"
+            assert_no_overflow(page, "desktop-law-de")
+            assert_axe_clean(page, "desktop-law-de")
+            page.locator("header").get_by_role("button", name="Start", exact=True).click()
+            page.wait_for_timeout(150)
+            assert page.get_by_role("heading", name="Was Frauen in Deutschland tatsächlich sicherer macht.").is_visible()
+            # Switch back to EN cleanly
+            page.get_by_role("button", name="Switch language to English").click()
+            assert page.evaluate("document.documentElement.lang") == "en"
+            print("✔ DE language toggle updates html[lang], content, layout, and passes axe-core")
+
             page.emulate_media(media="print")
             assert page.locator(".print-only").is_visible(), "Print pocket card must be visible in @media print"
             assert not page.locator("header").is_visible(), "Screen chrome must hide in @media print"
@@ -262,9 +277,15 @@ def run_suite() -> None:
                 "getComputedStyle(document.querySelector('.responsive-table tbody tr')).display"
             )
             assert tr_display == "block", f"Expected collapsed card tr display:block on mobile, got {tr_display}"
+
+            # Also test DE mode on mobile 390px
+            mpage.get_by_role("button", name="Switch language to German").click()
+            mpage.wait_for_timeout(150)
+            assert_no_overflow(mpage, "mobile-law-de")
+            assert_axe_clean(mpage, "mobile-law-de")
             mctx.close()
             browser.close()
-            print("✔ Mobile 390px sweep passes zero overflow, collapsed table cards, and axe-core across all 5 tabs")
+            print("✔ Mobile 390px sweep passes zero overflow, collapsed table cards, DE mode, and axe-core across all 5 tabs")
 
         assert len(console_errors) == 0, f"Console errors: {console_errors}"
         assert len(page_errors) == 0, f"Page errors: {page_errors}"

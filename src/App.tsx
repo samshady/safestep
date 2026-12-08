@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Header } from './components/Header';
 import type { ActiveTab } from './components/Header';
 import { OverviewView } from './components/OverviewView';
@@ -9,11 +9,13 @@ import { LawAndMythsView } from './components/LawAndMythsView';
 import { EmergencyDrawer } from './components/EmergencyDrawer';
 import { PrintPocketCard } from './components/PrintPocketCard';
 import { Footer } from './components/Footer';
-import { CHECKLIST_ITEMS } from './data/checklist';
 import { SCENARIOS } from './data/scenarios';
+import { getBundle } from './i18n';
+import type { Lang } from './i18n';
 
 const CHECKLIST_STORAGE_KEY = 'safestep-checklist-v1';
 const THEME_STORAGE_KEY = 'safestep-theme-v1';
+const LANG_STORAGE_KEY = 'safestep-lang-v1';
 const VALID_TABS: ActiveTab[] = ['overview', 'scenarios', 'checklist', 'tools', 'law'];
 const VALID_SCENARIO_IDS = new Set(SCENARIOS.map((s) => s.id));
 
@@ -37,6 +39,19 @@ function buildHash(tab: ActiveTab, scenarioId: string): string {
   return `#${tab}`;
 }
 
+function getInitialLang(): Lang {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get('lang');
+    if (paramLang === 'de' || paramLang === 'en') return paramLang;
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved === 'de' || saved === 'en') return saved;
+  } catch {
+    // Ignore storage restrictions
+  }
+  return 'en';
+}
+
 export const App: React.FC = () => {
   const initialRoute = parseHashRoute(window.location.hash);
   const [activeTab, setActiveTab] = useState<ActiveTab>(initialRoute.tab);
@@ -44,6 +59,9 @@ export const App: React.FC = () => {
     initialRoute.scenarioId ?? 'walking-night'
   );
   const [emergencyOpen, setEmergencyOpen] = useState<boolean>(false);
+  const [lang, setLang] = useState<Lang>(getInitialLang);
+
+  const bundle = useMemo(() => getBundle(lang), [lang]);
 
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
@@ -53,7 +71,7 @@ export const App: React.FC = () => {
     } catch {
       // Ignore storage restrictions
     }
-    return false; // Default to Daylight Catppuccin Latte for outdoor/transit readability
+    return false;
   });
 
   const [completedIds, setCompletedIds] = useState<string[]>(() => {
@@ -86,9 +104,23 @@ export const App: React.FC = () => {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', isDark ? '#181825' : '#eff1f5');
+      metaTheme.setAttribute('content', isDark ? '#181825' : '#f7f4ee');
     }
   }, [isDark]);
+
+  // Apply language attribute, title & localStorage
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title =
+      lang === 'de'
+        ? 'SafeStep: Leitfaden für persönliche Sicherheit (Deutschland)'
+        : 'SafeStep: Practical Personal Safety Guide (Germany)';
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [lang]);
 
   // Persist checklist locally only
   useEffect(() => {
@@ -146,7 +178,6 @@ export const App: React.FC = () => {
 
   const handleSelectScenario = (scenarioId: string) => {
     setSelectedScenarioId(scenarioId);
-    // Use replaceState on sensitive stalking view so Back does not leave a history trail
     updateRoute('scenarios', scenarioId, scenarioId === 'relationship-stalking');
   };
 
@@ -183,10 +214,13 @@ export const App: React.FC = () => {
         onSelectTab={handleSelectTab}
         isDark={isDark}
         onToggleTheme={() => setIsDark((prev) => !prev)}
+        lang={lang}
+        onToggleLang={() => setLang((prev) => (prev === 'en' ? 'de' : 'en'))}
         onOpenEmergency={() => setEmergencyOpen(true)}
         onQuickExit={handleQuickExit}
         completedCount={completedIds.length}
-        totalChecklist={CHECKLIST_ITEMS.length}
+        totalChecklist={bundle.checklistItems.length}
+        bundle={bundle}
       />
 
       <main className="screen-only flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
@@ -196,7 +230,8 @@ export const App: React.FC = () => {
             onJumpToScenario={handleJumpToScenario}
             onOpenEmergency={() => setEmergencyOpen(true)}
             completedCount={completedIds.length}
-            totalChecklist={CHECKLIST_ITEMS.length}
+            totalChecklist={bundle.checklistItems.length}
+            bundle={bundle}
           />
         )}
 
@@ -205,6 +240,7 @@ export const App: React.FC = () => {
             selectedScenarioId={selectedScenarioId}
             onSelectScenario={handleSelectScenario}
             onJumpToTools={() => handleSelectTab('tools')}
+            bundle={bundle}
           />
         )}
 
@@ -214,23 +250,25 @@ export const App: React.FC = () => {
             onToggleItem={handleToggleChecklistItem}
             onResetChecklist={handleResetChecklist}
             onPrintPocketCard={handlePrintPocketCard}
+            bundle={bundle}
           />
         )}
 
-        {activeTab === 'tools' && <ToolsView />}
+        {activeTab === 'tools' && <ToolsView bundle={bundle} />}
 
-        {activeTab === 'law' && <LawAndMythsView />}
+        {activeTab === 'law' && <LawAndMythsView bundle={bundle} />}
       </main>
 
-      <Footer onPrintPocketCard={handlePrintPocketCard} />
+      <Footer onPrintPocketCard={handlePrintPocketCard} bundle={bundle} />
 
       <EmergencyDrawer
         open={emergencyOpen}
         onClose={() => setEmergencyOpen(false)}
         onPrintPocketCard={handlePrintPocketCard}
+        bundle={bundle}
       />
 
-      <PrintPocketCard />
+      <PrintPocketCard bundle={bundle} />
     </div>
   );
 };

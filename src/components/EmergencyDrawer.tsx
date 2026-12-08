@@ -1,11 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { X, Phone, ExternalLink, Printer, ShieldAlert } from 'lucide-react';
-import { EMERGENCY_CONTACTS } from '../data/emergency';
+import type { SiteBundle } from '../i18n';
 
 interface EmergencyDrawerProps {
   open: boolean;
   onClose: () => void;
   onPrintPocketCard: () => void;
+  bundle: SiteBundle;
 }
 
 const FOCUSABLE_SELECTOR =
@@ -15,7 +16,9 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
   open,
   onClose,
   onPrintPocketCard,
+  bundle,
 }) => {
+  const { ui, emergencyContacts } = bundle;
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
@@ -26,7 +29,6 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Move focus immediately into the dialog
     closeBtnRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
@@ -98,10 +100,10 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
                 id="emergency-drawer-title"
                 className="font-display font-bold text-xl sm:text-2xl text-[var(--text-primary)]"
               >
-                Germany Emergency & Support Numbers
+                {ui['em.title']}
               </h2>
               <p className="text-sm text-[var(--text-muted)]">
-                Direct dial links and silent options. Save these in your phone favourites today.
+                {ui['em.sub']}
               </p>
             </div>
           </div>
@@ -123,7 +125,7 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 py-5">
-          {EMERGENCY_CONTACTS.map((contact) => {
+          {emergencyContacts.map((contact) => {
             const badgeClass =
               contact.accent === 'rose'
                 ? 'phase-badge-rose'
@@ -143,11 +145,9 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
                 }}
               >
                 <div className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display font-bold text-base text-[var(--text-primary)]">
-                      {contact.name}
-                    </h3>
-                  </div>
+                  <h3 className="font-display font-bold text-base text-[var(--text-primary)]">
+                    {contact.name}
+                  </h3>
                   <span
                     className={`font-mono font-bold text-sm px-2.5 py-1 rounded-lg w-fit ${badgeClass}`}
                   >
@@ -173,7 +173,9 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
                       }}
                     >
                       <Phone className="w-3.5 h-3.5" />
-                      <span>Call {contact.number}</span>
+                      <span>
+                        {ui['em.call']} {contact.number}
+                      </span>
                     </a>
                   )}
                   {contact.url && (
@@ -188,7 +190,7 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
                         color: 'var(--text-secondary)',
                       }}
                     >
-                      <span>Website</span>
+                      <span>{ui['em.web']}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
@@ -199,9 +201,7 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[var(--border-subtle)]">
-          <p className="text-xs text-[var(--text-muted)]">
-            Tip: Tap <strong>Exit</strong> in the header or press <kbd className="font-mono px-1.5 py-0.5 rounded bg-[var(--bg-sunken)] border border-[var(--border-subtle)]">Esc</kbd> twice outside this dialog to leave the site instantly.
-          </p>
+          <p className="text-xs text-[var(--text-muted)]">{ui['em.tip']}</p>
           <button
             type="button"
             onClick={() => {
@@ -216,7 +216,7 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
             }}
           >
             <Printer className="w-4 h-4" />
-            <span>Print 1-Page Pocket Card</span>
+            <span>{ui['ch.print']}</span>
           </button>
         </div>
       </div>

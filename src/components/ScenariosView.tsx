@@ -17,14 +17,14 @@ import {
   ShoppingBag,
   ArrowRight,
 } from 'lucide-react';
-import { SCENARIOS } from '../data/scenarios';
 import type { ScenarioPlaybook } from '../data/scenarios';
-import { SAFETY_TOOLS } from '../data/tools';
+import type { SiteBundle } from '../i18n';
 
 interface ScenariosViewProps {
   selectedScenarioId: string;
   onSelectScenario: (id: string) => void;
   onJumpToTools: () => void;
+  bundle: SiteBundle;
 }
 
 const getScenarioIcon = (icon: ScenarioPlaybook['icon']) => {
@@ -55,17 +55,18 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
   selectedScenarioId,
   onSelectScenario,
   onJumpToTools,
+  bundle,
 }) => {
+  const { ui, scenarios, tools } = bundle;
   const activeScenario =
-    SCENARIOS.find((s) => s.id === selectedScenarioId) ?? SCENARIOS[0];
+    scenarios.find((s) => s.id === selectedScenarioId) ?? scenarios[0];
 
   const matchedTools = activeScenario.recommendedToolIds
-    .map((id) => SAFETY_TOOLS.find((t) => t.id === id))
+    .map((id) => tools.find((t) => t.id === id))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   return (
     <div className="flex flex-col gap-10 pb-6">
-      {/* Editorial Split Header + Illustration */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
         <div className="lg:col-span-7 flex flex-col gap-4">
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.06] tracking-tight text-[var(--text-primary)]">
@@ -75,13 +76,12 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
             {activeScenario.summary}
           </p>
 
-          {/* Situation Switcher Pills */}
           <div
             className="flex flex-wrap gap-2 pt-1"
             role="group"
             aria-label="Safety situations"
           >
-            {SCENARIOS.map((scenario) => {
+            {scenarios.map((scenario) => {
               const isActive = scenario.id === activeScenario.id;
               return (
                 <button
@@ -129,12 +129,11 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
         </figure>
       </section>
 
-      {/* Open 3-Column Editorial Triage */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-8 border-t border-[var(--border-subtle)] pt-8">
         <div className="flex flex-col gap-4">
           <span className="px-3 py-1 rounded-full text-sm font-bold phase-badge-teal inline-flex items-center gap-1.5 w-fit">
             <CheckCircle2 className="w-4 h-4" />
-            <span>Before</span>
+            <span>{ui['sc.before']}</span>
           </span>
           <ul className="flex flex-col gap-4">
             {activeScenario.before.map((step) => (
@@ -151,7 +150,7 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
         <div className="flex flex-col gap-4 lg:border-l lg:border-[var(--border-subtle)] lg:pl-8">
           <span className="px-3 py-1 rounded-full text-sm font-bold phase-badge-amber inline-flex items-center gap-1.5 w-fit">
             <Eye className="w-4 h-4" />
-            <span>During</span>
+            <span>{ui['sc.during']}</span>
           </span>
           <ul className="flex flex-col gap-4">
             {activeScenario.during.map((step) => (
@@ -168,7 +167,7 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
         <div className="flex flex-col gap-4 lg:border-l lg:border-[var(--border-subtle)] lg:pl-8">
           <span className="px-3 py-1 rounded-full text-sm font-bold phase-badge-rose inline-flex items-center gap-1.5 w-fit">
             <AlertTriangle className="w-4 h-4" />
-            <span>If something feels off</span>
+            <span>{ui['sc.ifOff']}</span>
           </span>
           <ul className="flex flex-col gap-4">
             {activeScenario.ifOff.map((step) => (
@@ -183,7 +182,6 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
         </div>
       </section>
 
-      {/* Germany-Specific Note */}
       {activeScenario.germanNote && (
         <div
           className="rounded-2xl border p-4 sm:p-5 flex items-start gap-3"
@@ -194,17 +192,16 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
         >
           <Info className="w-5 h-5 text-[var(--accent-sky)] shrink-0 mt-0.5" />
           <p className="text-sm sm:text-base text-[var(--text-primary)] leading-snug">
-            <strong>Germany note: </strong>
+            <strong>{ui['sc.deNote']} </strong>
             {activeScenario.germanNote}
           </p>
         </div>
       )}
 
-      {/* Visual Shoppable Gear Strip With Real Product Photos */}
       <section className="flex flex-col gap-5 border-t border-[var(--border-subtle)] pt-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)]">
-            What fits this situation
+            {ui['sc.fits']}
           </h2>
           <button
             type="button"
@@ -216,7 +213,7 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
               color: 'var(--text-primary)',
             }}
           >
-            <span>See all 18 items</span>
+            <span>{ui['sc.seeAll']}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -253,11 +250,9 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
                   />
                 </div>
                 <div className="p-4 flex flex-col gap-1.5">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-display font-bold text-base text-[var(--text-primary)] leading-snug">
-                      {tool.name}
-                    </h3>
-                  </div>
+                  <h3 className="font-display font-bold text-base text-[var(--text-primary)] leading-snug">
+                    {tool.name}
+                  </h3>
                   <span className="font-mono font-bold text-sm text-[var(--accent-teal)]">
                     {tool.priceDisplay}
                   </span>
