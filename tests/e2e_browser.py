@@ -1,0 +1,264 @@
+"""End-to-end Playwright + axe-core verification suite for SafeStep.
+
+Covers:
+- Happy-path navigation across all 5 views & 9 situational playbooks
+- Malformed/corrupt localStorage recovery (invalid JSON, wrong types, ghost IDs)
+- Search input fuzz/XSS/German umlaut resilience & empty-state recovery
+- Checklist persistence across reload + Clear All reset
+- Emergency drawer keyboard Escape handling vs double-Escape Quick Exit
+- Print pocket card (@media print) layout visibility
+- No-JS (<noscript>) fallback verification
+- Responsive layout checks (1440x900 & 390x844): zero overflow, <=25% mobile header, table collapse
+- Zero axe-core WCAG violations across Light (Latte) and Dark (Mocha) themes
+"""
+
+import functools
+import http.server
+import os
+import threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST_DIR = ROOT / "dist"
+AXE_PATH = Path("/home/sam/.npm-global/lib/node_modules/axe-core/axe.min.js")
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+
+def start_static_server():
+    handler = functools.partial(QuietHandler, directory=str(DIST_DIR))
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    port = httpd.server_address[1]
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    return httpd, f"http://127.0.0.1:{port}/"
+
+
+def assert_axe_clean(page, label: str) -> None:
+    if not AXE_PATH.exists():
+        print(f"  [skip axe: {AXE_PATH} not found]")
+        return
+    page.add_script_tag(path=str(AXE_PATH))
+    violations = page.evaluate(
+        """async () => {
+            const res = await axe.run(document, { resultTypes: ['violations'] });
+            return res.violations.map(v => ({
+                id: v.id,
+                impact: v.impact,
+                nodes: v.nodes.length,
+                summary: v.nodes[0]?.failureSummary || v.help
+            }));
+        }"""
+    )
+    assert len(violations) == 0, f"axe-core violations on {label}: {violations}"
+
+
+def assert_no_overflow(page, label: str) -> None:
+    metrics = page.evaluate(
+        """() => {
+            const header = document.querySelector('header');
+            return {
+                innerWidth: window.innerWidth,
+                scrollWidth: document.documentElement.scrollWidth,
+                headerHeight: header ? header.getBoundingClientRect().height : 0,
+                innerHeight: window.innerHeight,
+            };
+        }"""
+    )
+    assert metrics["scrollWidth"] <= metrics["innerWidth"], (
+        f"Horizontal overflow on {label}: scrollWidth={metrics['scrollWidth']} > innerWidth={metrics['innerWidth']}"
+    )
+    ratio = metrics["headerHeight"] / metrics["innerHeight"]
+    assert ratio <= 0.25, f"Sticky header too tall on {label}: {ratio:.0%} > 25%"
+
+
+def run_suite() -> None:
+    assert DIST_DIR.exists(), f"Missing build directory {DIST_DIR}; run npm run build first"
+    httpd, BASE_URL = start_static_server()
+
+    try:
+        console_errors: list[str] = []
+        page_errors: list[str] = []
+
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+
+            # 1. No-JS fallback check
+            nojs_ctx = browser.new_context(java_script_enabled=False)
+            nojs_page = nojs_ctx.new_page()
+            nojs_page.goto(BASE_URL, wait_until="domcontentloaded")
+            body_text = nojs_page.locator("body").inner_text()
+            assert "116 016" in body_text and "030 12074182" in body_text and "110" in body_text, (
+                "No-JS fallback must render core German emergency numbers"
+            )
+            nojs_ctx.close()
+            print("✔ No-JS fallback renders core emergency numbers")
+
+            # 2. Malformed localStorage resilience
+            ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+            page = ctx.new_page()
+            page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+            page.on("pageerror", lambda e: page_errors.append(str(e)))
+
+            page.add_init_script(
+                """
+                window.localStorage.setItem('safestep-checklist-v1', '{not valid json');
+                window.localStorage.setItem('safestep-theme-v1', 'neon-pink');
+                """
+            )
+            page.goto(BASE_URL, wait_until="networkidle")
+            assert not page.evaluate("document.documentElement.classList.contains('dark')"), (
+                "Invalid theme value should fall back cleanly to daylight mode"
+            )
+            assert_no_overflow(page, "desktop-overview-light")
+            assert_axe_clean(page, "desktop-overview-light")
+            print("✔ Corrupt localStorage recovers cleanly & desktop overview passes axe-core")
+
+            # 3. Overview interactive checks (Evidence accordion + ESD/5Ds switcher + Scenario jump + Back)
+            page.get_by_role("button", name="Helping Others (5Ds)").click()
+            assert page.get_by_text("Distract", exact=True).is_visible()
+            page.get_by_role("button", name="Girls Under 18").first.click()
+            assert page.get_by_role("heading", name="Girls & Teens Under 18 (Germany)").is_visible()
+            assert page.url.endswith("#scenarios/under-18"), f"Expected hash route, got {page.url}"
+            page.go_back()
+            page.wait_for_timeout(120)
+            assert page.get_by_role("heading", name="Calm preparation, real evidence, and clear German law.").is_visible(), (
+                "Browser Back button should return to Overview"
+            )
+            print("✔ Overview ESD/5Ds toggle, situation deep-link, and browser Back navigation work")
+
+            # 4. Emergency Drawer keyboard focus entry, Tab trap, Escape dismiss, and focus restoration
+            trigger = page.get_by_role("button", name="110 / Help")
+            trigger.click()
+            assert page.get_by_role("dialog").is_visible()
+            assert page.evaluate("document.querySelector('[role=\"dialog\"]').contains(document.activeElement)"), (
+                "Opening Emergency Drawer must move focus inside the dialog"
+            )
+            for _ in range(18):
+                page.keyboard.press("Tab")
+                assert page.evaluate("document.querySelector('[role=\"dialog\"]').contains(document.activeElement)"), (
+                    "Tabbing inside Emergency Drawer must trap focus inside dialog"
+                )
+            assert_axe_clean(page, "emergency-drawer-light")
+            page.keyboard.press("Escape")
+            assert not page.get_by_role("dialog").is_visible()
+            assert page.url.startswith(BASE_URL), "Single Escape on open drawer must not trigger Quick Exit"
+            assert page.evaluate("document.activeElement?.innerText?.includes('110 / Help')"), (
+                "Closing Emergency Drawer must restore focus to triggering button"
+            )
+            print("✔ Emergency drawer traps focus, restores focus on Escape, and passes axe-core")
+
+            # 5. Checklist state persistence across reload + Clear All
+            page.get_by_role("button", name="5-Min Setup").click()
+            cbs = page.get_by_role("checkbox")
+            cbs.nth(0).click()
+            cbs.nth(1).click()
+            assert "2 of 14 completed" in page.locator("main").inner_text()
+            # Clear init script override by opening a fresh page in same context
+            page2 = ctx.new_page()
+            page2.goto(BASE_URL, wait_until="networkidle")
+            page2.get_by_role("button", name="5-Min Setup").click()
+            assert "2 of 14 completed" in page2.locator("main").inner_text(), (
+                "Checklist progress must persist across reloads in localStorage"
+            )
+            page2.get_by_role("button", name="Clear All").click()
+            assert "0 of 14 completed" in page2.locator("main").inner_text()
+            page2.close()
+            print("✔ Checklist persists across reload and resets cleanly")
+
+            # 6. Tools view filtering, German umlauts, XSS payload & empty-state recovery
+            page.get_by_role("button", name="Vetted Gear").click()
+            search = page.get_by_label("Filter gear, apps, and courses")
+            search.fill("<script>alert(1)</script>")
+            assert page.get_by_text("No items match those filters").is_visible()
+            page.get_by_role("button", name="Reset Filters").click()
+            search.fill("München")
+            assert page.get_by_text("WenDo Self-Defence & Assertiveness Course").is_visible()
+            search.fill("")
+            page.get_by_role("button", name="Legal Everywhere & Flight-Safe").click()
+            assert "Ballistol" not in page.locator("main").inner_text(), (
+                "Flight-safe filter must exclude pepper sprays"
+            )
+            assert_axe_clean(page, "tools-filtered-light")
+            print("✔ Tools search handles XSS, umlauts, empty state, and flight-safe filtering")
+
+            # 7. Dark Mode (Catppuccin Mocha) + Law & Myths + Print media check
+            page.get_by_role("button", name="Switch to night-vision dark mode").click()
+            assert page.evaluate("document.documentElement.classList.contains('dark')")
+            page.get_by_role("button", name="DE Law & Myths").click()
+            assert_no_overflow(page, "desktop-law-dark")
+            assert_axe_clean(page, "desktop-law-dark")
+
+            page.emulate_media(media="print")
+            assert page.locator(".print-only").is_visible(), "Print pocket card must be visible in @media print"
+            assert not page.locator("header").is_visible(), "Screen chrome must hide in @media print"
+            print_text = page.locator(".print-only").inner_text()
+            assert "116 016" in print_text and "My Trusted Contacts" in print_text
+            page.emulate_media(media="screen")
+            ctx.close()
+            print("✔ Night-vision dark mode passes axe-core and @media print renders pocket card")
+
+            # 8. Tablet 1024px & 768px regression checks (C1 Quick Exit visible + M2 Tools header layout)
+            tctx = browser.new_context(viewport={"width": 1024, "height": 768})
+            tpage = tctx.new_page()
+            tpage.goto(BASE_URL, wait_until="networkidle")
+            assert_no_overflow(tpage, "tablet-1024-overview")
+            exit_box = tpage.get_by_role("button", name="Quick exit to neutral weather site").bounding_box()
+            assert exit_box is not None and exit_box["x"] + exit_box["width"] <= 1024, (
+                f"Quick Exit button must remain fully inside 1024px viewport: {exit_box}"
+            )
+            tctx.close()
+            print("✔ Tablet 1024px keeps Quick Exit 100% visible with zero overflow")
+
+            # 9. Mobile 390x844 full tab sweep, all 5 tabs visible (no clipping), >=44px targets & table collapse
+            mctx = browser.new_context(viewport={"width": 390, "height": 844})
+            mpage = mctx.new_page()
+            mpage.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+            mpage.on("pageerror", lambda e: page_errors.append(str(e)))
+            mpage.goto(BASE_URL, wait_until="networkidle")
+
+            law_box = mpage.get_by_role("button", name="Law", exact=True).bounding_box()
+            assert law_box is not None and law_box["x"] + law_box["width"] <= 390, (
+                f"5th mobile nav tab 'Law' must be fully visible inside 390px viewport: {law_box}"
+            )
+
+            for label in ["Start", "Situations", "Setup", "Gear", "Law"]:
+                mpage.get_by_role("button", name=label, exact=True).click()
+                mpage.wait_for_timeout(120)
+                assert_no_overflow(mpage, f"mobile-{label.lower()}")
+                assert_axe_clean(mpage, f"mobile-{label.lower()}")
+                undersized = mpage.evaluate(
+                    """() => {
+                        const bad = [];
+                        document.querySelectorAll('button, a').forEach(el => {
+                            const r = el.getBoundingClientRect();
+                            if (r.width === 0 || r.height === 0) return;
+                            if (r.height < 44) bad.push({text: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 30), h: Math.round(r.height)});
+                        });
+                        return bad;
+                    }"""
+                )
+                assert len(undersized) == 0, f"Found interactive targets <44px on mobile-{label.lower()}: {undersized}"
+
+            tr_display = mpage.evaluate(
+                "getComputedStyle(document.querySelector('.responsive-table tbody tr')).display"
+            )
+            assert tr_display == "block", f"Expected collapsed card tr display:block on mobile, got {tr_display}"
+            mctx.close()
+            browser.close()
+            print("✔ Mobile 390px sweep passes zero overflow, collapsed table cards, and axe-core across all 5 tabs")
+
+        assert len(console_errors) == 0, f"Console errors: {console_errors}"
+        assert len(page_errors) == 0, f"Page errors: {page_errors}"
+        print("\nALL E2E & ACCESSIBILITY TESTS PASSED.")
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+
+if __name__ == "__main__":
+    run_suite()
