@@ -252,12 +252,15 @@ def run_suite() -> None:
             page.locator("header").get_by_role("button", name="Start", exact=True).click()
             page.wait_for_timeout(150)
             assert page.get_by_role("heading", name="Was Frauen in Deutschland tatsächlich sicherer macht.").is_visible()
-            # Switch back to EN via Footer full-name switcher
-            page.locator("footer").get_by_role("button", name="English").click()
+            # Confirm single language switcher (header only, zero duplicate in footer)
+            assert page.locator('footer [translate="no"]').count() == 0, (
+                "Footer must not duplicate the sticky header language switcher"
+            )
+            page.locator("header").get_by_role("button", name="English").click()
             page.wait_for_timeout(120)
             assert page.evaluate("document.documentElement.lang") == "en"
             assert "lang=de" not in page.url, f"Switching back to EN should clear ?lang=de, got {page.url}"
-            print("✔ EN/DE sliding switcher & footer selector update html[lang], URL, button layout, and pass axe-core")
+            print("✔ Single sticky-header EN/DE switcher updates html[lang], URL, button layout, and passes axe-core")
 
             page.emulate_media(media="print")
             assert page.locator(".print-only").is_visible(), "Print pocket card must be visible in @media print"

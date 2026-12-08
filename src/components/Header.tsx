@@ -144,12 +144,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="hidden sm:inline">{ui['hdr.help']}</span>
             </button>
 
-            <LanguageSwitcher
-              lang={lang}
-              onSelectLang={onSelectLang}
-              isDark={isDark}
-              variant="compact"
-            />
+            <LanguageSwitcher lang={lang} onSelectLang={onSelectLang} />
 
             <button
               type="button"

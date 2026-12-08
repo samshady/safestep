@@ -72,46 +72,45 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             {ui['ov.lead']}
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <button
               type="button"
               onClick={() => onSelectTab('scenarios')}
-              className="tactile-btn px-6 py-3.5 rounded-2xl text-base font-bold gap-2 border"
+              className="tactile-btn px-4 py-2.5 rounded-2xl text-sm font-bold gap-2 border whitespace-nowrap cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent-teal)',
                 color: 'var(--bg-surface)',
                 borderColor: 'var(--accent-teal)',
               }}
             >
-              <Map className="w-4 h-4" />
+              <Map className="w-4 h-4 shrink-0" />
               <span>{ui['ov.cta.situation']}</span>
             </button>
 
             <button
               type="button"
               onClick={() => onSelectTab('tools')}
-              className="tactile-btn px-6 py-3.5 rounded-2xl text-base font-semibold gap-2 border"
+              className="tactile-btn px-4 py-2.5 rounded-2xl text-sm font-semibold gap-2 border whitespace-nowrap cursor-pointer"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 color: 'var(--text-primary)',
                 borderColor: 'var(--border-subtle)',
               }}
             >
-              <ShoppingBag className="w-4 h-4 text-[var(--accent-teal)]" />
+              <ShoppingBag className="w-4 h-4 text-[var(--accent-teal)] shrink-0" />
               <span>{ui['ov.cta.gear']}</span>
             </button>
 
             <button
               type="button"
               onClick={() => onSelectTab('checklist')}
-              className="tactile-btn px-5 py-3.5 rounded-2xl text-base font-semibold gap-2 border"
+              className="tactile-btn px-3.5 py-2.5 rounded-2xl text-sm font-semibold gap-2 border border-transparent hover:border-[var(--border-subtle)] whitespace-nowrap cursor-pointer"
               style={{
                 backgroundColor: 'transparent',
                 color: 'var(--text-secondary)',
-                borderColor: 'var(--border-subtle)',
               }}
             >
-              <CheckSquare className="w-4 h-4" />
+              <CheckSquare className="w-4 h-4 shrink-0" />
               <span>
                 {ui['ov.cta.setup']}
                 {completedCount > 0 ? ` (${completedCount}/${totalChecklist})` : ''}

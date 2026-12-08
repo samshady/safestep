@@ -275,8 +275,6 @@ export const App: React.FC = () => {
 
       <Footer
         onPrintPocketCard={handlePrintPocketCard}
-        lang={lang}
-        onSelectLang={setLang}
         isDark={isDark}
         bundle={bundle}
       />
