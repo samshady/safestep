@@ -3,8 +3,7 @@ import {
   Search,
   Plane,
   ExternalLink,
-  AlertCircle,
-  CheckCircle2,
+  ShoppingBag,
   X,
 } from 'lucide-react';
 import { SAFETY_TOOLS, TOOL_CATEGORIES } from '../data/tools';
@@ -51,19 +50,31 @@ export const ToolsView: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)]">
-          Vetted Gear, Courses &amp; Free Digital Tools
-        </h1>
-        <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-3xl">
-          Every recommendation includes live December 2026 German retail pricing and an honest limitation check. Prices drift over time, so verify on the retailer page before ordering.
-        </p>
-      </div>
+    <div className="flex flex-col gap-10 pb-6">
+      {/* Editorial Split Header + Flat-Lay Gear Illustration */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+        <div className="lg:col-span-7 flex flex-col gap-4">
+          <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.08] tracking-tight text-[var(--text-primary)]">
+            Vetted gear, apps, and courses
+          </h1>
+          <p className="text-lg text-[var(--text-secondary)] max-w-2xl leading-relaxed">
+            Most "self-defence" gadgets online are junk or illegal in Germany. These 17 tools, free apps, and WenDo courses were checked against German law and December 2026 German retail prices, with direct buy links below.
+          </p>
+        </div>
 
-      {/* Clean Filter Surface */}
-      <section className="surface-card p-4 sm:p-5 flex flex-col gap-4">
-        {/* Category Pills */}
+        <figure className="lg:col-span-5 m-0">
+          <div className="editorial-plate">
+            <img
+              src="./images/gear-everyday.webp"
+              alt="Flat-lay editorial illustration of a keychain personal alarm, compact flashlight, phone map route, drink-cover scrunchie, and door wedge"
+              className="w-full h-auto block object-cover aspect-[16/10]"
+            />
+          </div>
+        </figure>
+      </section>
+
+      {/* Clean Open Filter Bar (No Boxed Container Clutter) */}
+      <section className="border-y border-[var(--border-subtle)] py-5 flex flex-col gap-4">
         <div className="flex flex-wrap gap-2">
           {TOOL_CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.id;
@@ -72,7 +83,7 @@ export const ToolsView: React.FC = () => {
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className="tactile-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border"
+                className="tactile-btn px-3.5 py-2 rounded-xl text-sm font-semibold border"
                 style={
                   isActive
                     ? {
@@ -81,7 +92,7 @@ export const ToolsView: React.FC = () => {
                         borderColor: 'var(--accent-teal)',
                       }
                     : {
-                        backgroundColor: 'var(--bg-base)',
+                        backgroundColor: 'var(--bg-surface)',
                         color: 'var(--text-secondary)',
                         borderColor: 'var(--border-subtle)',
                       }
@@ -93,14 +104,13 @@ export const ToolsView: React.FC = () => {
           })}
         </div>
 
-        {/* Practical Toggles & Search */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-[var(--border-subtle)]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               aria-pressed={flightSafeOnly}
               onClick={() => setFlightSafeOnly((v) => !v)}
-              className="tactile-btn px-3.5 py-2 rounded-xl text-xs font-semibold gap-1.5 border"
+              className="tactile-btn px-3.5 py-2 rounded-xl text-sm font-semibold gap-2 border"
               style={
                 flightSafeOnly
                   ? {
@@ -109,13 +119,13 @@ export const ToolsView: React.FC = () => {
                       borderColor: 'var(--accent-sage-border)',
                     }
                   : {
-                      backgroundColor: 'var(--bg-base)',
+                      backgroundColor: 'var(--bg-surface)',
                       color: 'var(--text-secondary)',
                       borderColor: 'var(--border-subtle)',
                     }
               }
             >
-              <Plane className="w-3.5 h-3.5" />
+              <Plane className="w-4 h-4" />
               <span>Legal Everywhere &amp; Flight-Safe</span>
             </button>
 
@@ -123,7 +133,7 @@ export const ToolsView: React.FC = () => {
               type="button"
               aria-pressed={under20Only}
               onClick={() => setUnder20Only((v) => !v)}
-              className="tactile-btn px-3.5 py-2 rounded-xl text-xs font-semibold border"
+              className="tactile-btn px-3.5 py-2 rounded-xl text-sm font-semibold border"
               style={
                 under20Only
                   ? {
@@ -132,7 +142,7 @@ export const ToolsView: React.FC = () => {
                       borderColor: 'var(--accent-sky-border)',
                     }
                   : {
-                      backgroundColor: 'var(--bg-base)',
+                      backgroundColor: 'var(--bg-surface)',
                       color: 'var(--text-secondary)',
                       borderColor: 'var(--border-subtle)',
                     }
@@ -141,12 +151,12 @@ export const ToolsView: React.FC = () => {
               Free or Under €20
             </button>
 
-            <label className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--text-secondary)] pl-1">
+            <label className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)] pl-1">
               <span>Age:</span>
               <select
                 value={ageFilter}
                 onChange={(e) => setAgeFilter(e.target.value as 'all' | AgeRule)}
-                className="min-h-[44px] rounded-xl border px-3 py-1.5 text-xs font-semibold bg-[var(--bg-base)] border-[var(--border-subtle)] text-[var(--text-primary)]"
+                className="min-h-[44px] rounded-xl border px-3 py-1.5 text-sm font-semibold bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-primary)]"
               >
                 <option value="all">All ages</option>
                 <option value="any">No age limit</option>
@@ -156,7 +166,7 @@ export const ToolsView: React.FC = () => {
             </label>
           </div>
 
-          <div className="relative w-full md:w-64">
+          <div className="relative w-full md:w-72">
             <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
@@ -164,7 +174,7 @@ export const ToolsView: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter gear, apps, courses..."
               aria-label="Filter gear, apps, and courses"
-              className="w-full min-h-[44px] rounded-xl border pl-10 pr-11 py-2 text-sm bg-[var(--bg-base)] border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              className="w-full min-h-[44px] rounded-xl border pl-10 pr-11 py-2 text-sm bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
             />
             {query && (
               <button
@@ -181,7 +191,7 @@ export const ToolsView: React.FC = () => {
       </section>
 
       {/* Results Count */}
-      <div className="flex items-center justify-between text-xs sm:text-sm text-[var(--text-muted)]">
+      <div className="flex items-center justify-between text-sm text-[var(--text-muted)] -mt-4">
         <span className="font-mono">
           Showing {filteredTools.length} of {SAFETY_TOOLS.length} vetted items
         </span>
@@ -189,75 +199,28 @@ export const ToolsView: React.FC = () => {
           <button
             type="button"
             onClick={resetFilters}
-            className="text-xs font-semibold text-[var(--accent-teal)] hover:underline min-h-[44px] px-2.5 inline-flex items-center"
+            className="text-sm font-semibold text-[var(--accent-teal)] hover:underline min-h-[44px] px-2.5 inline-flex items-center"
           >
             Reset all filters
           </button>
         )}
       </div>
 
-      {/* Vetted Recommendation Cards */}
+      {/* Spacious Editorial Shoppable Directory (Hairline Dividers, Prominent Buy Buttons) */}
       {filteredTools.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2">
           {filteredTools.map((tool) => (
             <article
               key={tool.id}
-              className="surface-card p-5 flex flex-col justify-between gap-4"
+              className="editorial-row py-7 flex flex-col justify-between gap-5"
             >
               <div className="flex flex-col gap-3">
-                <div className="flex flex-col gap-2">
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="font-display font-bold text-lg text-[var(--text-primary)]">
-                        {tool.name}
-                      </h2>
-                      {tool.topPick && (
-                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full phase-badge-teal shrink-0">
-                          Top Pick
-                        </span>
-                      )}
-                    </div>
-                    <span className="text-xs text-[var(--text-muted)]">
-                      {tool.shopOrProvider}
+                <div className="flex flex-wrap items-center gap-2">
+                  {tool.topPick && (
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full phase-badge-teal">
+                      Top Pick
                     </span>
-                  </div>
-
-                  <span className="font-mono font-bold text-xs sm:text-sm px-3 py-1.5 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] text-[var(--text-primary)] w-fit max-w-full">
-                    {tool.priceDisplay}
-                  </span>
-                </div>
-
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {tool.summary}
-                </p>
-
-                {/* Honest Limitation Callout */}
-                <div
-                  className="rounded-xl border p-3.5 flex items-start gap-2.5"
-                  style={{
-                    backgroundColor: 'var(--bg-base)',
-                    borderColor: 'var(--border-subtle)',
-                  }}
-                >
-                  <AlertCircle className="w-4 h-4 text-[var(--accent-amber)] shrink-0 mt-0.5" />
-                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                    <strong className="text-[var(--text-primary)]">Watch out for: </strong>
-                    {tool.watchOutFor}
-                  </p>
-                </div>
-
-                {/* Clear Verdict */}
-                <div className="flex items-start gap-2 text-xs sm:text-sm text-[var(--text-primary)]">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--accent-sage)] shrink-0 mt-0.5" />
-                  <span>
-                    <strong>Verdict: </strong>
-                    {tool.verdict}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border-subtle)]">
-                <div className="flex flex-wrap items-center gap-1.5">
+                  )}
                   <span
                     className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
                       tool.legalEverywhere ? 'phase-badge-sage' : 'phase-badge-amber'
@@ -265,47 +228,104 @@ export const ToolsView: React.FC = () => {
                   >
                     {tool.legalBadge}
                   </span>
-                  {tool.flightSafe ? (
-                    <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--bg-sunken)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
-                      Flight-safe
-                    </span>
-                  ) : (
-                    <span className="text-xs font-medium px-2.5 py-0.5 rounded-full phase-badge-rose">
-                      Not for cabin/flights
+                  {!tool.flightSafe && (
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full phase-badge-rose">
+                      No flights
                     </span>
                   )}
                 </div>
 
+                <div>
+                  <h2 className="font-display font-bold text-xl sm:text-2xl text-[var(--text-primary)] leading-snug">
+                    {tool.name}
+                  </h2>
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-1">
+                    <span className="font-mono font-bold text-lg text-[var(--accent-teal)]">
+                      {tool.priceDisplay}
+                    </span>
+                    <span className="text-sm text-[var(--text-muted)]">
+                      {tool.shopOrProvider}
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+                  {tool.summary}
+                </p>
+
+                <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                  <strong className="text-[var(--accent-amber)]">Catch: </strong>
+                  {tool.watchOutFor}
+                </p>
+
+                <p className="text-sm sm:text-base text-[var(--text-primary)] leading-relaxed">
+                  <strong>Verdict: </strong>
+                  {tool.verdict}
+                </p>
+              </div>
+
+              {/* Direct Purchase & Evidence Actions */}
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
-                  href={tool.sourceUrl}
+                  href={tool.buyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tactile-btn px-3 py-1.5 rounded-xl text-xs font-semibold gap-1.5 border"
+                  className="tactile-btn px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border"
                   style={{
-                    backgroundColor: 'var(--bg-base)',
-                    borderColor: 'var(--border-subtle)',
-                    color: 'var(--text-primary)',
+                    backgroundColor: 'var(--accent-teal)',
+                    color: 'var(--bg-surface)',
+                    borderColor: 'var(--accent-teal)',
                   }}
                 >
-                  <span>Verify ({tool.checkedDate})</span>
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>{tool.buyLabel}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
+
+                {tool.secondaryBuyUrl && tool.secondaryBuyLabel && (
+                  <a
+                    href={tool.secondaryBuyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tactile-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold gap-1.5 border"
+                    style={{
+                      backgroundColor: 'var(--bg-surface)',
+                      borderColor: 'var(--border-subtle)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    <span>{tool.secondaryBuyLabel}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+
+                {tool.sourceUrl !== tool.buyUrl && (
+                  <a
+                    href={tool.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--text-muted)] hover:text-[var(--accent-teal)] hover:underline min-h-[44px] px-2"
+                  >
+                    <span>Test / info</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
               </div>
             </article>
           ))}
         </div>
       ) : (
-        <div className="surface-card p-10 text-center flex flex-col items-center gap-3">
-          <p className="font-display font-bold text-lg text-[var(--text-primary)]">
+        <div className="editorial-band p-10 text-center flex flex-col items-center gap-4">
+          <p className="font-display font-bold text-xl text-[var(--text-primary)]">
             No items match those filters
           </p>
-          <p className="text-sm text-[var(--text-secondary)]">
-            Try clearing the price, age, or search filter to see all vetted recommendations.
+          <p className="text-base text-[var(--text-secondary)]">
+            Clear your search or toggles to see all 17 vetted items.
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="tactile-btn px-4 py-2 rounded-xl text-sm font-bold border"
+            className="tactile-btn px-5 py-2.5 rounded-xl text-sm font-bold border"
             style={{
               backgroundColor: 'var(--accent-teal)',
               color: 'var(--bg-surface)',

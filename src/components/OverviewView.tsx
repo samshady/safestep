@@ -4,14 +4,14 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
-  HeartHandshake,
   PhoneCall,
-  CheckSquare,
+  ShoppingBag,
   Map,
-  Package,
+  CheckSquare,
   Users,
 } from 'lucide-react';
 import {
+  EMERGENCY_CONTACTS,
   EVIDENCE_LAYERS,
   CORE_HABITS,
   ESD_PRINCIPLES,
@@ -38,110 +38,105 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   const [expandedRank, setExpandedRank] = useState<number | null>(1);
   const [activeFramework, setActiveFramework] = useState<'esd' | '5ds'>('esd');
 
+  const quickNumbers = EMERGENCY_CONTACTS.slice(0, 4);
+
   return (
-    <div className="flex flex-col gap-10">
-      {/* Hero & Calm Triage Opening */}
-      <section className="surface-card p-6 sm:p-8 lg:p-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 flex flex-col gap-4">
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.12] tracking-tight text-[var(--text-primary)]">
-              Calm preparation, real evidence, and clear German law.
-            </h1>
+    <div className="flex flex-col gap-16 sm:gap-20 pb-6">
+      {/* Asymmetric Editorial Hero (frameless typography + large twilight street plate) */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-2 sm:pt-4">
+        <div className="lg:col-span-6 flex flex-col gap-6">
+          <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)]">
+            What actually keeps women safer in Germany.
+          </h1>
 
-            <p className="text-base sm:text-lg text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-              Practical personal safety options for women and girls in Germany. No fearmongering, no pink-washed gadgets, and zero victim-blaming: perpetrators cause harm, never your route, clothing, or choices. This guide simply helps stack the odds in your favour.
-            </p>
+          <p className="text-lg sm:text-[1.15rem] text-[var(--text-secondary)] max-w-xl leading-relaxed">
+            A practical guide built from clinical trials, German police guidance, and December 2026 retail checks. Harm is always on the perpetrator; these are the habits, free phone tools, and legal gear that stack the odds in your favour.
+          </p>
 
-            <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => onSelectTab('scenarios')}
-                className="tactile-btn px-5 py-3 rounded-2xl text-sm font-bold gap-2 border"
-                style={{
-                  backgroundColor: 'var(--accent-teal)',
-                  color: 'var(--bg-surface)',
-                  borderColor: 'var(--accent-teal)',
-                }}
-              >
-                <Map className="w-4 h-4" />
-                <span>Pick Your Situation</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onSelectTab('checklist')}
-                className="tactile-btn px-5 py-3 rounded-2xl text-sm font-semibold gap-2 border"
-                style={{
-                  backgroundColor: 'var(--bg-sunken)',
-                  color: 'var(--text-primary)',
-                  borderColor: 'var(--border-subtle)',
-                }}
-              >
-                <CheckSquare className="w-4 h-4 text-[var(--accent-teal)]" />
-                <span>
-                  5-Min Phone Setup{' '}
-                  {completedCount > 0 ? `(${completedCount}/${totalChecklist})` : ''}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onSelectTab('tools')}
-                className="tactile-btn px-4 py-3 rounded-2xl text-sm font-semibold gap-2 border"
-                style={{
-                  backgroundColor: 'transparent',
-                  color: 'var(--text-secondary)',
-                  borderColor: 'var(--border-subtle)',
-                }}
-              >
-                <Package className="w-4 h-4" />
-                <span>Vetted Gear & Courses</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Right Panel: Bottom-Line Quick Answer & Instant Helpline Strip */}
-          <div
-            className="lg:col-span-5 rounded-2xl border p-5 flex flex-col gap-4"
-            style={{
-              backgroundColor: 'var(--bg-base)',
-              borderColor: 'var(--border-subtle)',
-            }}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display font-bold text-lg text-[var(--text-primary)]">
-                The 30-second bottom line
-              </h2>
-              <span className="font-mono text-xs px-2.5 py-1 rounded-full phase-badge-teal font-semibold whitespace-nowrap shrink-0">
-                Germany 2026
-              </span>
-            </div>
-
-            <ul className="flex flex-col gap-2.5 text-sm text-[var(--text-secondary)]">
-              <li className="flex gap-2.5">
-                <span className="font-mono font-bold text-[var(--accent-teal)] shrink-0">01</span>
-                <span>
-                  <strong className="text-[var(--text-primary)]">Best impact:</strong> a WenDo assertiveness &amp; self-defence course (€25 to €98) plus free phone tools (<strong className="text-[var(--text-primary)]">nora</strong>, <strong className="text-[var(--text-primary)]">Heimwegtelefon</strong>, <strong className="text-[var(--text-primary)]">116 016</strong>).
-                </span>
-              </li>
-              <li className="flex gap-2.5">
-                <span className="font-mono font-bold text-[var(--accent-teal)] shrink-0">02</span>
-                <span>
-                  <strong className="text-[var(--text-primary)]">Best everyday carry:</strong> a loud personal alarm clipped outside your bag (€18 to €25) and a compact visibility torch.
-                </span>
-              </li>
-              <li className="flex gap-2.5">
-                <span className="font-mono font-bold text-[var(--accent-amber)] shrink-0">03</span>
-                <span>
-                  <strong className="text-[var(--text-primary)]">Why police advise against sprays:</strong> pepper spray increases user injury risk (wind blowback, close struggle) and is illegal on flights and in NL, BE, UK, and DK.
-                </span>
-              </li>
-            </ul>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <button
+              type="button"
+              onClick={() => onSelectTab('scenarios')}
+              className="tactile-btn px-6 py-3.5 rounded-2xl text-base font-bold gap-2 border"
+              style={{
+                backgroundColor: 'var(--accent-teal)',
+                color: 'var(--bg-surface)',
+                borderColor: 'var(--accent-teal)',
+              }}
+            >
+              <Map className="w-4 h-4" />
+              <span>Pick a situation</span>
+            </button>
 
             <button
               type="button"
+              onClick={() => onSelectTab('tools')}
+              className="tactile-btn px-6 py-3.5 rounded-2xl text-base font-semibold gap-2 border"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                color: 'var(--text-primary)',
+                borderColor: 'var(--border-subtle)',
+              }}
+            >
+              <ShoppingBag className="w-4 h-4 text-[var(--accent-teal)]" />
+              <span>Shop vetted gear</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onSelectTab('checklist')}
+              className="tactile-btn px-5 py-3.5 rounded-2xl text-base font-semibold gap-2 border"
+              style={{
+                backgroundColor: 'transparent',
+                color: 'var(--text-secondary)',
+                borderColor: 'var(--border-subtle)',
+              }}
+            >
+              <CheckSquare className="w-4 h-4" />
+              <span>
+                5-min setup{completedCount > 0 ? ` (${completedCount}/${totalChecklist})` : ''}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <figure className="lg:col-span-6 m-0">
+          <div className="editorial-plate">
+            <img
+              src="./images/hero-walk.webp"
+              alt="Editorial illustration of a woman walking calmly along a softly lit European street at twilight"
+              className="w-full h-auto block object-cover aspect-[16/10]"
+            />
+          </div>
+        </figure>
+      </section>
+
+      {/* Direct Emergency Numbers Strip (hairline architectural bar, zero heavy boxes) */}
+      <section
+        aria-label="Key German emergency numbers"
+        className="border-y border-[var(--border-subtle)] py-6"
+      >
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 items-center">
+          {quickNumbers.map((item) => (
+            <a
+              key={item.id}
+              href={item.telHref}
+              className="group flex flex-col gap-0.5 min-h-[44px] justify-center"
+            >
+              <span className="font-mono font-bold text-xl sm:text-2xl text-[var(--text-primary)] group-hover:text-[var(--accent-teal)] transition-colors whitespace-nowrap">
+                {item.number}
+              </span>
+              <span className="text-sm font-semibold text-[var(--text-secondary)]">
+                {item.name}
+              </span>
+            </a>
+          ))}
+
+          <div className="col-span-2 lg:col-span-1 flex lg:justify-end">
+            <button
+              type="button"
               onClick={onOpenEmergency}
-              className="tactile-btn w-full px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border"
+              className="tactile-btn w-full lg:w-auto px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border"
               style={{
                 backgroundColor: 'var(--accent-rose-bg)',
                 color: 'var(--accent-rose)',
@@ -149,26 +144,40 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               }}
             >
               <PhoneCall className="w-4 h-4 shrink-0" />
-              <span>Emergency Numbers: 110 · 112 · 116 016</span>
+              <span>All numbers &amp; nora</span>
             </button>
           </div>
         </div>
       </section>
 
-      {/* Evidence Stack: Ranked 1 to 4 with Expandable Proof */}
-      <section className="flex flex-col gap-4">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--text-primary)]">
-              What actually reduces risk, in order
-            </h2>
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-1">
-              Most gadget lists start with weapons. Clinical trials and German police data put habits, training, and human support first.
-            </p>
-          </div>
+      {/* Evidence Stack: Magazine Split (WenDo Illustration + Ranked 01-04 Editorial List) */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="lg:col-span-5 flex flex-col gap-5 lg:sticky lg:top-24">
+          <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-tight text-[var(--text-primary)]">
+            What works best, ranked by evidence
+          </h2>
+          <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+            Most safety lists start with gadgets. Clinical trials and German police prevention data put courses, free phone setup, and noise ahead of sprays.
+          </p>
+
+          <figure className="m-0 pt-1">
+            <div className="editorial-plate">
+              <img
+                src="./images/evidence-training.webp"
+                alt="Editorial illustration of two women practising a confident boundary stance in a sunlit WenDo studio"
+                className="w-full h-auto block object-cover aspect-[4/3]"
+                loading="lazy"
+              />
+            </div>
+            <figcaption className="text-sm text-[var(--text-muted)] mt-3 leading-relaxed">
+              In an 893-student randomised trial (NEJM 2015), empowerment self-defence cut completed rape by{' '}
+              <strong className="text-[var(--text-primary)]">46%</strong> and attempts by{' '}
+              <strong className="text-[var(--text-primary)]">63%</strong> over one year.
+            </figcaption>
+          </figure>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="lg:col-span-7 flex flex-col">
           {EVIDENCE_LAYERS.map((layer) => {
             const isOpen = expandedRank === layer.rank;
             const badgeClass =
@@ -181,64 +190,54 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                     : 'phase-badge-rose';
 
             return (
-              <div key={layer.rank} className="surface-card overflow-hidden">
+              <div
+                key={layer.rank}
+                className="editorial-row py-6 first:border-t-0 first:pt-0"
+              >
                 <button
                   type="button"
                   onClick={() => setExpandedRank(isOpen ? null : layer.rank)}
                   aria-expanded={isOpen}
-                  className="w-full text-left p-4 sm:p-5 flex items-start sm:items-center justify-between gap-4 min-h-[56px]"
+                  className="w-full text-left flex items-start justify-between gap-4 min-h-[48px]"
                 >
-                  <div className="flex items-start sm:items-center gap-3.5 sm:gap-4">
-                    <span
-                      className={`font-mono font-bold text-sm w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${badgeClass}`}
-                    >
+                  <div className="flex items-start gap-4 sm:gap-5">
+                    <span className="font-mono font-bold text-2xl sm:text-3xl leading-none text-[var(--accent-teal)] pt-0.5 shrink-0">
                       0{layer.rank}
                     </span>
-                    <div className="flex flex-col gap-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
+                    <div className="flex flex-col gap-2">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <h3 className="font-display font-bold text-xl sm:text-2xl text-[var(--text-primary)]">
                           {layer.title}
                         </h3>
-                        <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${badgeClass}`}>
+                        <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${badgeClass}`}>
                           {layer.verdict}
                         </span>
                       </div>
-                      <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                      <p className="text-base text-[var(--text-secondary)] leading-relaxed">
                         {layer.summary}
                       </p>
                     </div>
                   </div>
 
-                  <span className="w-9 h-9 rounded-xl flex items-center justify-center bg-[var(--bg-sunken)] text-[var(--text-muted)] shrink-0 mt-0.5 sm:mt-0">
+                  <span className="w-11 h-11 rounded-full flex items-center justify-center bg-[var(--bg-sunken)] text-[var(--text-primary)] shrink-0">
                     {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div
-                    className="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                    style={{
-                      backgroundColor: 'var(--bg-base)',
-                      borderColor: 'var(--border-subtle)',
-                    }}
-                  >
-                    <p className="text-sm text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-                      <strong className="text-[var(--text-primary)]">Evidence: </strong>
+                  <div className="pl-11 sm:pl-14 pt-4 flex flex-col gap-3">
+                    <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+                      <strong className="text-[var(--text-primary)]">Proof: </strong>
                       {layer.evidence}
                     </p>
                     <a
                       href={layer.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="tactile-btn px-3.5 py-2 rounded-xl text-xs font-semibold gap-1.5 border shrink-0 self-start sm:self-center"
-                      style={{
-                        backgroundColor: 'var(--bg-surface)',
-                        borderColor: 'var(--border-subtle)',
-                        color: 'var(--text-primary)',
-                      }}
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--accent-teal)] hover:underline w-fit min-h-[44px]"
                     >
-                      <span>{layer.sourceLabel}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Read source: {layer.sourceLabel}</span>
+                      <ExternalLink className="w-4 h-4" />
                     </a>
                   </div>
                 )}
@@ -248,70 +247,78 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
       </section>
 
-      {/* Honest Reality Callout: BKA 2025 Partner & Domestic Violence */}
-      <section
-        className="rounded-2xl border p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5"
-        style={{
-          backgroundColor: 'var(--accent-rose-bg)',
-          borderColor: 'var(--accent-rose-border)',
-        }}
-      >
-        <div className="flex items-start gap-3.5 max-w-3xl">
-          <span
-            className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--accent-rose-border)',
-              color: 'var(--accent-rose)',
-            }}
-          >
-            <HeartHandshake className="w-5 h-5" />
-          </span>
-          <div className="flex flex-col gap-1">
-            <h2 className="font-display font-bold text-lg sm:text-xl text-[var(--text-primary)]">
-              The biggest risk is often not a stranger in an alley
+      {/* Full-Bleed Soft Editorial Feature Band: BKA Domestic & Partner Violence Reality */}
+      <section className="editorial-band p-6 sm:p-10 lg:p-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <figure className="lg:col-span-5 m-0">
+            <div className="editorial-plate">
+              <img
+                src="./images/support-network.webp"
+                alt="Editorial illustration of two friends talking over tea at a warmly lit kitchen table"
+                className="w-full h-auto block object-cover aspect-[16/10]"
+                loading="lazy"
+              />
+            </div>
+          </figure>
+
+          <div className="lg:col-span-7 flex flex-col gap-4">
+            <span className="text-xs font-mono font-bold px-3 py-1 rounded-full phase-badge-rose w-fit">
+              BKA 2025 Germany data
+            </span>
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl leading-tight text-[var(--text-primary)]">
+              The main risk is often someone she already knows
             </h2>
-            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-              In 2025 BKA data for Germany, <strong className="text-[var(--text-primary)]">142,830 women and girls</strong> experienced violence by a partner or ex-partner, and <strong className="text-[var(--text-primary)]">130 of 209</strong> domestic homicide victims were killed by a partner or ex-partner. Keychain alarms do not solve this. Knowing <strong className="font-mono text-[var(--text-primary)]">116 016</strong> (which also advises friends) and having a trusted contact do.
+            <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+              In 2025, <strong className="text-[var(--text-primary)]">142,830 women and girls</strong> in Germany were victims of partner or ex-partner violence, and <strong className="text-[var(--text-primary)]">130 of 209</strong> domestic homicide victims were killed by a partner or ex-partner. Stranger-attack gadgets do not touch this. Knowing <strong className="font-mono text-[var(--text-primary)] whitespace-nowrap">116&nbsp;016</strong> (which also advises friends) and having a trusted contact do.
             </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => onJumpToScenario('relationship-stalking')}
+                className="tactile-btn px-5 py-3 rounded-2xl text-sm font-bold gap-2 border"
+                style={{
+                  backgroundColor: 'var(--bg-surface)',
+                  color: 'var(--accent-rose)',
+                  borderColor: 'var(--accent-rose-border)',
+                }}
+              >
+                <span>Open anti-stalking &amp; exit guide</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+              <a
+                href="tel:116016"
+                className="tactile-btn px-5 py-3 rounded-2xl text-sm font-bold gap-2 border"
+                style={{
+                  backgroundColor: 'var(--accent-rose-bg)',
+                  color: 'var(--accent-rose)',
+                  borderColor: 'var(--accent-rose-border)',
+                }}
+              >
+                <PhoneCall className="w-4 h-4" />
+                <span>Call 116&nbsp;016 (24/7, free)</span>
+              </a>
+            </div>
           </div>
         </div>
-
-        <button
-          type="button"
-          onClick={() => onJumpToScenario('relationship-stalking')}
-          className="tactile-btn px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border shrink-0"
-          style={{
-            backgroundColor: 'var(--bg-surface)',
-            borderColor: 'var(--accent-rose-border)',
-            color: 'var(--accent-rose)',
-          }}
-        >
-          <span>Anti-Stalking &amp; Support Plan</span>
-          <ArrowUpRight className="w-4 h-4" />
-        </button>
       </section>
 
-      {/* Core Habits + Interactive ESD / 5Ds Switcher */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-5 surface-card p-5 sm:p-6 flex flex-col gap-4">
-          <h2 className="font-display font-bold text-xl sm:text-2xl text-[var(--text-primary)]">
-            Three habits, not three hundred rules
+      {/* Open Editorial 2-Column Split: Everyday Habits & Response Frameworks (Zero Nested Boxes) */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="lg:col-span-5 flex flex-col gap-6">
+          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)]">
+            Three habits worth keeping
           </h2>
-          <div className="flex flex-col gap-4">
+
+          <div className="flex flex-col">
             {CORE_HABITS.map((habit) => (
               <div
                 key={habit.title}
-                className="rounded-xl border p-4"
-                style={{
-                  backgroundColor: 'var(--bg-base)',
-                  borderColor: 'var(--border-subtle)',
-                }}
+                className="editorial-row py-5 first:border-t-0 first:pt-0"
               >
-                <h3 className="font-display font-bold text-base text-[var(--text-primary)]">
+                <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
                   {habit.title}
                 </h3>
-                <p className="text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
+                <p className="text-base text-[var(--text-secondary)] mt-1.5 leading-relaxed">
                   <strong className="text-[var(--text-primary)]">{habit.lead} </strong>
                   {habit.detail}
                 </p>
@@ -320,11 +327,12 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </div>
         </div>
 
-        <div className="lg:col-span-7 surface-card p-5 sm:p-6 flex flex-col gap-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-[var(--text-primary)]">
-              In-the-moment response models
+        <div className="lg:col-span-7 flex flex-col gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)]">
+              In-the-moment steps
             </h2>
+
             <div
               className="inline-flex p-1 rounded-xl border w-fit"
               style={{
@@ -338,52 +346,42 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 type="button"
                 aria-pressed={activeFramework === 'esd'}
                 onClick={() => setActiveFramework('esd')}
-                className="tactile-btn px-3.5 py-1.5 rounded-lg text-xs font-bold"
+                className="tactile-btn px-4 py-2 rounded-lg text-sm font-bold"
                 style={
                   activeFramework === 'esd'
                     ? { backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }
                     : { color: 'var(--text-muted)' }
                 }
               >
-                For Yourself (ESD 5)
+                For yourself (ESD)
               </button>
               <button
                 type="button"
                 aria-pressed={activeFramework === '5ds'}
                 onClick={() => setActiveFramework('5ds')}
-                className="tactile-btn px-3.5 py-1.5 rounded-lg text-xs font-bold gap-1.5"
+                className="tactile-btn px-4 py-2 rounded-lg text-sm font-bold gap-1.5"
                 style={
                   activeFramework === '5ds'
                     ? { backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }
                     : { color: 'var(--text-muted)' }
                 }
               >
-                <Users className="w-3.5 h-3.5" />
-                <span>Helping Others (5Ds)</span>
+                <Users className="w-4 h-4" />
+                <span>Helping others (5Ds)</span>
               </button>
             </div>
           </div>
 
-          <p className="text-sm text-[var(--text-secondary)]">
-            {activeFramework === 'esd'
-              ? 'Empowerment Self-Defence (ESD) gives a simple ladder under stress, from early boundary setting to getting help.'
-              : 'Right To Be\'s 5Ds give safe, practical ways to interrupt street harassment without escalating physical danger.'}
-          </p>
-
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col">
             {(activeFramework === 'esd' ? ESD_PRINCIPLES : BYSTANDER_5DS).map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border p-3.5 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3"
-                style={{
-                  backgroundColor: 'var(--bg-base)',
-                  borderColor: 'var(--border-subtle)',
-                }}
+                className="editorial-row py-4 first:border-t-0 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline"
               >
-                <span className="font-display font-bold text-sm text-[var(--accent-teal)] sm:w-40 shrink-0">
+                <span className="sm:col-span-4 font-display font-bold text-base text-[var(--accent-teal)]">
                   {item.title}
                 </span>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                <p className="sm:col-span-8 text-base text-[var(--text-secondary)] leading-relaxed">
                   <strong className="text-[var(--text-primary)]">{item.lead} </strong>
                   {item.detail}
                 </p>
@@ -393,32 +391,34 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
       </section>
 
-      {/* Fast Entry Grid: Jump Straight to a Situation */}
-      <section className="flex flex-col gap-4">
-        <div>
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-[var(--text-primary)]">
-            Jump straight to your situation
-          </h2>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-1">
-            Each playbook strips away everything irrelevant and shows only Before, During, If Something Feels Off, and the 2 to 4 tools that fit.
-          </p>
+      {/* Clean Editorial Directory Index for the 9 Situations (Hairline Rows, Zero Card Clutter) */}
+      <section className="flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[var(--text-primary)]">
+              Go straight to your situation
+            </h2>
+            <p className="text-base text-[var(--text-secondary)] mt-1">
+              Nine practical guides with steps and direct links to the tools that fit.
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8">
           {SCENARIOS.map((scenario) => (
             <button
               key={scenario.id}
               type="button"
               onClick={() => onJumpToScenario(scenario.id)}
-              className="surface-card interactive-card text-left p-5 flex flex-col justify-between gap-3 min-h-[120px]"
+              className="editorial-row text-left py-5 px-2 flex flex-col gap-2 hover:bg-[var(--bg-sunken)]/50 rounded-xl transition-colors min-h-[108px]"
             >
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
+              <div className="flex items-center justify-between gap-3 w-full">
+                <h3 className="font-display font-bold text-lg sm:text-xl text-[var(--text-primary)]">
                   {scenario.shortTitle}
                 </h3>
-                <ArrowUpRight className="w-4 h-4 text-[var(--accent-teal)] icon-arrow shrink-0 mt-1" />
+                <ArrowUpRight className="w-5 h-5 text-[var(--accent-teal)] icon-arrow shrink-0" />
               </div>
-              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
                 {scenario.summary}
               </p>
             </button>

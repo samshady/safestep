@@ -118,18 +118,20 @@ def run_suite() -> None:
             assert_axe_clean(page, "desktop-overview-light")
             print("✔ Corrupt localStorage recovers cleanly & desktop overview passes axe-core")
 
-            # 3. Overview interactive checks (Evidence accordion + ESD/5Ds switcher + Scenario jump + Back)
-            page.get_by_role("button", name="Helping Others (5Ds)").click()
+            # 3. Overview interactive checks (Artwork load + ESD/5Ds toggle + Scenario jump + Back)
+            loaded_hero = page.evaluate("document.querySelector('img[src*=\"hero-walk.webp\"]')?.naturalWidth || 0")
+            assert loaded_hero > 400, f"Hero illustration failed to load: naturalWidth={loaded_hero}"
+            page.get_by_role("button", name="Helping others (5Ds)").click()
             assert page.get_by_text("Distract", exact=True).is_visible()
             page.get_by_role("button", name="Girls Under 18").first.click()
-            assert page.get_by_role("heading", name="Girls & Teens Under 18 (Germany)").is_visible()
+            assert page.get_by_role("heading", name="Girls and teens under 18").is_visible()
             assert page.url.endswith("#scenarios/under-18"), f"Expected hash route, got {page.url}"
             page.go_back()
             page.wait_for_timeout(120)
-            assert page.get_by_role("heading", name="Calm preparation, real evidence, and clear German law.").is_visible(), (
+            assert page.get_by_role("heading", name="What actually keeps women safer in Germany.").is_visible(), (
                 "Browser Back button should return to Overview"
             )
-            print("✔ Overview ESD/5Ds toggle, situation deep-link, and browser Back navigation work")
+            print("✔ Hero artwork loads, ESD/5Ds toggle, situation deep-link, and browser Back navigation work")
 
             # 4. Emergency Drawer keyboard focus entry, Tab trap, Escape dismiss, and focus restoration
             trigger = page.get_by_role("button", name="110 / Help")
@@ -153,7 +155,7 @@ def run_suite() -> None:
             print("✔ Emergency drawer traps focus, restores focus on Escape, and passes axe-core")
 
             # 5. Checklist state persistence across reload + Clear All
-            page.get_by_role("button", name="5-Min Setup").click()
+            page.get_by_role("button", name="5-Min Setup", exact=True).click()
             cbs = page.get_by_role("checkbox")
             cbs.nth(0).click()
             cbs.nth(1).click()
@@ -161,7 +163,7 @@ def run_suite() -> None:
             # Clear init script override by opening a fresh page in same context
             page2 = ctx.new_page()
             page2.goto(BASE_URL, wait_until="networkidle")
-            page2.get_by_role("button", name="5-Min Setup").click()
+            page2.locator("header").get_by_role("button", name="5-Min Setup").click()
             assert "2 of 14 completed" in page2.locator("main").inner_text(), (
                 "Checklist progress must persist across reloads in localStorage"
             )
@@ -170,8 +172,12 @@ def run_suite() -> None:
             page2.close()
             print("✔ Checklist persists across reload and resets cleanly")
 
-            # 6. Tools view filtering, German umlauts, XSS payload & empty-state recovery
+            # 6. Tools view artwork, direct buy links, German umlauts, XSS payload & empty-state recovery
             page.get_by_role("button", name="Vetted Gear").click()
+            gear_img = page.evaluate("document.querySelector('img[src*=\"gear-everyday.webp\"]')?.naturalWidth || 0")
+            assert gear_img > 400, f"Gear illustration failed to load: naturalWidth={gear_img}"
+            assert page.locator('a[href*="dm.de/p/d/2974352"]').is_visible(), "Direct dm buy link missing"
+            assert page.locator('a[href*="amazon.de/dp/B0CRSDHQ9P"]').is_visible(), "Direct Amazon Vantamo buy link missing"
             search = page.get_by_label("Filter gear, apps, and courses")
             search.fill("<script>alert(1)</script>")
             assert page.get_by_text("No items match those filters").is_visible()

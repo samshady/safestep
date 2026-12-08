@@ -3,39 +3,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
-  /* Daylight default: Catppuccin Latte tuned for high outdoor/transit contrast */
+  /* Daylight default: Warm editorial sandstone paper matching the gouache artwork */
   :root {
-    --bg-base: #eff1f5;
+    --bg-base: #f7f4ee;
     --bg-surface: #ffffff;
-    --bg-sunken: #e6e9ef;
-    --bg-elevated: #dce0e8;
-    --border-subtle: #ccd0da;
-    --border-strong: #9ca0b0;
+    --bg-sunken: #ede8df;
+    --bg-elevated: #e3dcd0;
+    --border-subtle: #ded7ca;
+    --border-strong: #b6aea0;
 
-    --text-primary: #292c3c;
-    --text-secondary: #4c4f69;
-    --text-muted: #5c5f77;
+    --text-primary: #1f2430;
+    --text-secondary: #3f4556;
+    --text-muted: #595f70;
 
     /* Semantic safety phases: Calm Teal (Prepare), Warm Amber (Alert), Controlled Crimson (Exit/SOS) */
-    --accent-teal: #0c6268;
-    --accent-teal-bg: #dff2f3;
-    --accent-teal-border: #9bd3d6;
+    --accent-teal: #0b5d63;
+    --accent-teal-bg: #dff1f1;
+    --accent-teal-border: #96cdcf;
 
     --accent-sage: #1d6315;
-    --accent-sage-bg: #e4f3e2;
-    --accent-sage-border: #a6d79f;
+    --accent-sage-bg: #e3f2e1;
+    --accent-sage-border: #a2d49b;
 
     --accent-amber: #8a4f00;
-    --accent-amber-bg: #fdf1dc;
-    --accent-amber-border: #e9c484;
+    --accent-amber-bg: #fcedd6;
+    --accent-amber-border: #e6be7d;
 
-    --accent-rose: #9e0e2e;
-    --accent-rose-bg: #fce6ec;
-    --accent-rose-border: #eab0bf;
+    --accent-rose: #9b0f2f;
+    --accent-rose-bg: #fbe5ea;
+    --accent-rose-border: #e6abb9;
 
     --accent-sky: #1649a8;
-    --accent-sky-bg: #e4edfc;
-    --accent-sky-border: #abc3f2;
+    --accent-sky-bg: #e3ecfb;
+    --accent-sky-border: #a5bfef;
 
     --font-heading: 'Bricolage Grotesque', system-ui, sans-serif;
     --font-sans: 'Inter', system-ui, sans-serif;
@@ -58,23 +58,23 @@
     --text-muted: #a6adc8;
 
     --accent-teal: #94e2d5;
-    --accent-teal-bg: rgba(148, 226, 213, 0.12);
+    --accent-teal-bg: rgba(148, 226, 213, 0.13);
     --accent-teal-border: rgba(148, 226, 213, 0.34);
 
     --accent-sage: #a6e3a1;
-    --accent-sage-bg: rgba(166, 227, 161, 0.12);
+    --accent-sage-bg: rgba(166, 227, 161, 0.13);
     --accent-sage-border: rgba(166, 227, 161, 0.34);
 
     --accent-amber: #f9e2af;
-    --accent-amber-bg: rgba(249, 226, 175, 0.12);
+    --accent-amber-bg: rgba(249, 226, 175, 0.13);
     --accent-amber-border: rgba(249, 226, 175, 0.34);
 
     --accent-rose: #f38ba8;
-    --accent-rose-bg: rgba(243, 139, 168, 0.13);
+    --accent-rose-bg: rgba(243, 139, 168, 0.14);
     --accent-rose-border: rgba(243, 139, 168, 0.36);
 
     --accent-sky: #89b4fa;
-    --accent-sky-bg: rgba(137, 180, 250, 0.12);
+    --accent-sky-bg: rgba(137, 180, 250, 0.13);
     --accent-sky-border: rgba(137, 180, 250, 0.34);
 
     color-scheme: dark;
@@ -89,8 +89,8 @@
     background-color: var(--bg-base);
     color: var(--text-primary);
     overflow-x: hidden;
-    line-height: 1.6;
-    font-size: 15px;
+    line-height: 1.65;
+    font-size: 16px;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
@@ -142,26 +142,30 @@
   transform: scale(0.97);
 }
 
-.surface-card {
-  background-color: var(--bg-surface);
+/* Editorial illustration framing */
+.editorial-plate {
+  border-radius: 22px;
+  overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: 18px;
-  box-shadow: 0 2px 10px rgba(17, 17, 27, 0.05);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  box-shadow: 0 14px 36px rgba(31, 36, 48, 0.1);
 }
 
-.dark .surface-card {
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+.dark .editorial-plate {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
 }
 
-.interactive-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
+/* Open editorial band (replaces heavy nested card boxes) */
+.editorial-band {
+  background-color: var(--bg-sunken);
+  border-radius: 28px;
 }
 
-.interactive-card:hover .icon-arrow {
+.editorial-row {
+  border-top: 1px solid var(--border-subtle);
+  transition: background-color 0.16s ease;
+}
+
+.editorial-row:hover .icon-arrow {
   transform: translate(2px, -2px);
 }
 
@@ -228,16 +232,16 @@
   .responsive-table tr {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 12px;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
   }
 
   .responsive-table td {
     display: grid;
     grid-template-columns: minmax(96px, 34%) 1fr;
-    gap: 8px;
-    padding: 6px 0;
+    gap: 10px;
+    padding: 8px 0;
     border-bottom: 1px solid var(--border-subtle);
     align-items: start;
   }
@@ -272,15 +276,6 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--border-strong);
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
 
 /* Accessible reduced-motion guard */

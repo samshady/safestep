@@ -14,6 +14,7 @@ import {
   AlertTriangle,
   ExternalLink,
   Info,
+  ShoppingBag,
   ArrowRight,
 } from 'lucide-react';
 import { SCENARIOS } from '../data/scenarios';
@@ -63,227 +64,241 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
-        <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)]">
-          Situational Playbooks
-        </h1>
-        <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl">
-          Pick one context to see only the relevant steps, local German schemes, and vetted tools. Every playbook follows the same three-phase rhythm so it stays easy to scan under pressure.
-        </p>
-      </div>
-
-      {/* Situation Pill Switcher */}
-      <div
-        className="flex flex-wrap gap-2"
-        role="group"
-        aria-label="Safety situations"
-      >
-        {SCENARIOS.map((scenario) => {
-          const isActive = scenario.id === activeScenario.id;
-          return (
-            <button
-              key={scenario.id}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => onSelectScenario(scenario.id)}
-              className="tactile-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold gap-2 border"
-              style={
-                isActive
-                  ? {
-                      backgroundColor: 'var(--accent-teal)',
-                      color: 'var(--bg-surface)',
-                      borderColor: 'var(--accent-teal)',
-                    }
-                  : {
-                      backgroundColor: 'var(--bg-surface)',
-                      color: 'var(--text-secondary)',
-                      borderColor: 'var(--border-subtle)',
-                    }
-              }
-            >
-              {getScenarioIcon(scenario.icon)}
-              <span>{scenario.shortTitle}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Active Playbook Panel */}
-      <article className="surface-card p-5 sm:p-7 flex flex-col gap-6">
-        <div className="flex flex-col gap-2 pb-4 border-b border-[var(--border-subtle)]">
-          <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)]">
+    <div className="flex flex-col gap-12 pb-6">
+      {/* Editorial Split Header + Illustration */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pt-2">
+        <div className="lg:col-span-7 flex flex-col gap-5">
+          <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.08] tracking-tight text-[var(--text-primary)]">
             {activeScenario.title}
-          </h2>
-          <p className="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+          </h1>
+          <p className="text-lg text-[var(--text-secondary)] max-w-2xl leading-relaxed">
             {activeScenario.summary}
           </p>
-        </div>
 
-        {/* Predictable 3-Phase Triage Columns: Before (Teal) -> During (Amber) -> If Off (Rose) */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {/* Phase 1: Before */}
+          {/* Situation Switcher Pills */}
           <div
-            className="rounded-2xl border p-4 sm:p-5 flex flex-col gap-3.5"
-            style={{
-              backgroundColor: 'var(--bg-base)',
-              borderColor: 'var(--accent-teal-border)',
-            }}
+            className="flex flex-wrap gap-2 pt-1"
+            role="group"
+            aria-label="Safety situations"
           >
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-lg text-xs font-bold phase-badge-teal inline-flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Before: Prepare</span>
-              </span>
-            </div>
-            <ul className="flex flex-col gap-3">
-              {activeScenario.before.map((step) => (
-                <li key={step.lead} className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  <strong className="text-[var(--text-primary)] block mb-0.5">{step.lead}</strong>
-                  {step.detail}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Phase 2: During */}
-          <div
-            className="rounded-2xl border p-4 sm:p-5 flex flex-col gap-3.5"
-            style={{
-              backgroundColor: 'var(--bg-base)',
-              borderColor: 'var(--accent-amber-border)',
-            }}
-          >
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-lg text-xs font-bold phase-badge-amber inline-flex items-center gap-1.5">
-                <Eye className="w-3.5 h-3.5" />
-                <span>During: Notice &amp; Act</span>
-              </span>
-            </div>
-            <ul className="flex flex-col gap-3">
-              {activeScenario.during.map((step) => (
-                <li key={step.lead} className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  <strong className="text-[var(--text-primary)] block mb-0.5">{step.lead}</strong>
-                  {step.detail}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Phase 3: If Something Feels Off */}
-          <div
-            className="rounded-2xl border p-4 sm:p-5 flex flex-col gap-3.5"
-            style={{
-              backgroundColor: 'var(--bg-base)',
-              borderColor: 'var(--accent-rose-border)',
-            }}
-          >
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-lg text-xs font-bold phase-badge-rose inline-flex items-center gap-1.5">
-                <AlertTriangle className="w-3.5 h-3.5" />
-                <span>If Something Feels Off</span>
-              </span>
-            </div>
-            <ul className="flex flex-col gap-3">
-              {activeScenario.ifOff.map((step) => (
-                <li key={step.lead} className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  <strong className="text-[var(--text-primary)] block mb-0.5">{step.lead}</strong>
-                  {step.detail}
-                </li>
-              ))}
-            </ul>
+            {SCENARIOS.map((scenario) => {
+              const isActive = scenario.id === activeScenario.id;
+              return (
+                <button
+                  key={scenario.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => onSelectScenario(scenario.id)}
+                  className="tactile-btn px-3.5 py-2 rounded-xl text-sm font-semibold gap-2 border"
+                  style={
+                    isActive
+                      ? {
+                          backgroundColor: 'var(--accent-teal)',
+                          color: 'var(--bg-surface)',
+                          borderColor: 'var(--accent-teal)',
+                        }
+                      : {
+                          backgroundColor: 'var(--bg-surface)',
+                          color: 'var(--text-secondary)',
+                          borderColor: 'var(--border-subtle)',
+                        }
+                  }
+                >
+                  {getScenarioIcon(scenario.icon)}
+                  <span>{scenario.shortTitle}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Germany-Specific Local Note */}
-        {activeScenario.germanNote && (
-          <div
-            className="rounded-2xl border p-4 flex items-start gap-3"
-            style={{
-              backgroundColor: 'var(--accent-sky-bg)',
-              borderColor: 'var(--accent-sky-border)',
-            }}
-          >
-            <Info className="w-5 h-5 text-[var(--accent-sky)] shrink-0 mt-0.5" />
-            <p className="text-sm text-[var(--text-primary)] leading-relaxed">
-              <strong>Germany note: </strong>
-              {activeScenario.germanNote}
+        <figure className="lg:col-span-5 m-0">
+          <div className="editorial-plate">
+            <img
+              src={
+                activeScenario.id === 'relationship-stalking' || activeScenario.id === 'giving-gift'
+                  ? './images/support-network.webp'
+                  : activeScenario.id === 'walking-night'
+                    ? './images/hero-walk.webp'
+                    : './images/travel-transit.webp'
+              }
+              alt="Editorial safety scene illustration"
+              className="w-full h-auto block object-cover aspect-[16/10]"
+            />
+          </div>
+        </figure>
+      </section>
+
+      {/* Open 3-Column Editorial Triage Columns (Separated by Hairlines, Comfortable 16px Prose) */}
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-10 border-t border-[var(--border-subtle)] pt-10">
+        {/* Phase 1: Before */}
+        <div className="flex flex-col gap-5">
+          <span className="px-3 py-1 rounded-full text-sm font-bold phase-badge-teal inline-flex items-center gap-1.5 w-fit">
+            <CheckCircle2 className="w-4 h-4" />
+            <span>Before</span>
+          </span>
+          <ul className="flex flex-col gap-5">
+            {activeScenario.before.map((step) => (
+              <li key={step.lead} className="text-base text-[var(--text-secondary)] leading-relaxed">
+                <strong className="text-[var(--text-primary)] block mb-1 font-display text-lg">
+                  {step.lead}
+                </strong>
+                {step.detail}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Phase 2: During */}
+        <div className="flex flex-col gap-5 lg:border-l lg:border-[var(--border-subtle)] lg:pl-8">
+          <span className="px-3 py-1 rounded-full text-sm font-bold phase-badge-amber inline-flex items-center gap-1.5 w-fit">
+            <Eye className="w-4 h-4" />
+            <span>During</span>
+          </span>
+          <ul className="flex flex-col gap-5">
+            {activeScenario.during.map((step) => (
+              <li key={step.lead} className="text-base text-[var(--text-secondary)] leading-relaxed">
+                <strong className="text-[var(--text-primary)] block mb-1 font-display text-lg">
+                  {step.lead}
+                </strong>
+                {step.detail}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Phase 3: If Something Feels Off */}
+        <div className="flex flex-col gap-5 lg:border-l lg:border-[var(--border-subtle)] lg:pl-8">
+          <span className="px-3 py-1 rounded-full text-sm font-bold phase-badge-rose inline-flex items-center gap-1.5 w-fit">
+            <AlertTriangle className="w-4 h-4" />
+            <span>If something feels off</span>
+          </span>
+          <ul className="flex flex-col gap-5">
+            {activeScenario.ifOff.map((step) => (
+              <li key={step.lead} className="text-base text-[var(--text-secondary)] leading-relaxed">
+                <strong className="text-[var(--text-primary)] block mb-1 font-display text-lg">
+                  {step.lead}
+                </strong>
+                {step.detail}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Germany-Specific Note */}
+      {activeScenario.germanNote && (
+        <div
+          className="rounded-2xl border p-5 flex items-start gap-3.5"
+          style={{
+            backgroundColor: 'var(--accent-sky-bg)',
+            borderColor: 'var(--accent-sky-border)',
+          }}
+        >
+          <Info className="w-5 h-5 text-[var(--accent-sky)] shrink-0 mt-0.5" />
+          <p className="text-base text-[var(--text-primary)] leading-relaxed">
+            <strong>Germany note: </strong>
+            {activeScenario.germanNote}
+          </p>
+        </div>
+      )}
+
+      {/* Shoppable Matched Gear Section */}
+      <section className="flex flex-col gap-6 border-t border-[var(--border-subtle)] pt-10">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[var(--text-primary)]">
+              Gear &amp; apps that fit this situation
+            </h2>
+            <p className="text-base text-[var(--text-secondary)] mt-1">
+              Direct links to German shops and official providers (checked December 2026).
             </p>
           </div>
-        )}
+          <button
+            type="button"
+            onClick={onJumpToTools}
+            className="tactile-btn px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-primary)',
+            }}
+          >
+            <span>See all 17 vetted items</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
 
-        {/* Only the 2 to 5 Relevant Tools for This Context */}
-        <div className="flex flex-col gap-3 pt-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display font-bold text-lg sm:text-xl text-[var(--text-primary)]">
-              Tools that actually fit this situation
-            </h3>
-            <button
-              type="button"
-              onClick={onJumpToTools}
-              className="tactile-btn px-3 py-1.5 rounded-xl text-xs font-semibold gap-1.5 border"
-              style={{
-                backgroundColor: 'var(--bg-sunken)',
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--text-secondary)',
-              }}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-2">
+          {matchedTools.map((tool) => (
+            <article
+              key={tool.id}
+              className="editorial-row py-6 flex flex-col justify-between gap-4"
             >
-              <span>Browse all vetted gear</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {matchedTools.map((tool) => (
-              <div
-                key={tool.id}
-                className="rounded-2xl border p-4 flex flex-col justify-between gap-3"
-                style={{
-                  backgroundColor: 'var(--bg-base)',
-                  borderColor: 'var(--border-subtle)',
-                }}
-              >
-                <div className="flex flex-col gap-1.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h4 className="font-display font-bold text-base text-[var(--text-primary)]">
-                      {tool.name}
-                    </h4>
-                    <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)]">
-                      {tool.priceDisplay}
-                    </span>
-                  </div>
-                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                    {tool.summary}
-                  </p>
-                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                    <strong className="text-[var(--accent-amber)]">Watch out for: </strong>
-                    {tool.watchOutFor}
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">
-                  <span
-                    className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
-                      tool.legalEverywhere ? 'phase-badge-sage' : 'phase-badge-amber'
-                    }`}
-                  >
-                    {tool.legalBadge}
+              <div className="flex flex-col gap-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-display font-bold text-xl text-[var(--text-primary)]">
+                    {tool.name}
+                  </h3>
+                  <span className="font-mono font-bold text-base text-[var(--accent-teal)]">
+                    {tool.priceDisplay}
                   </span>
+                </div>
+                <p className="text-base text-[var(--text-secondary)] leading-relaxed">
+                  {tool.summary}
+                </p>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                  <strong className="text-[var(--accent-amber)]">Catch: </strong>
+                  {tool.watchOutFor}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <a
+                  href={tool.buyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tactile-btn px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border"
+                  style={{
+                    backgroundColor: 'var(--accent-teal)',
+                    color: 'var(--bg-surface)',
+                    borderColor: 'var(--accent-teal)',
+                  }}
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  <span>{tool.buyLabel}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+
+                {tool.secondaryBuyUrl && tool.secondaryBuyLabel && (
                   <a
-                    href={tool.sourceUrl}
+                    href={tool.secondaryBuyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-teal)] hover:underline min-h-[44px] px-2"
+                    className="tactile-btn px-3.5 py-2.5 rounded-xl text-sm font-semibold gap-1.5 border"
+                    style={{
+                      backgroundColor: 'var(--bg-surface)',
+                      borderColor: 'var(--border-subtle)',
+                      color: 'var(--text-primary)',
+                    }}
                   >
-                    <span>Source</span>
+                    <span>{tool.secondaryBuyLabel}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
-                </div>
+                )}
+
+                <span
+                  className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
+                    tool.legalEverywhere ? 'phase-badge-sage' : 'phase-badge-amber'
+                  }`}
+                >
+                  {tool.legalBadge}
+                </span>
               </div>
-            ))}
-          </div>
+            </article>
+          ))}
         </div>
-      </article>
+      </section>
     </div>
   );
 };

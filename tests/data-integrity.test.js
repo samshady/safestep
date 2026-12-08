@@ -50,14 +50,34 @@ test('Every scenario provides complete Before, During, and If-Off guidance with 
   }
 });
 
-test('Every vetted tool carries an honest Watch-Out-For limitation, verdict, and valid HTTPS source', () => {
+test('Every vetted tool carries a direct buy URL, honest limitation, verdict, and valid HTTPS source', () => {
   const validCategories = new Set(TOOL_CATEGORIES.map((c) => c.id));
   for (const tool of SAFETY_TOOLS) {
     assert.ok(validCategories.has(tool.category), `Unknown category "${tool.category}" on ${tool.id}`);
     assert.ok(tool.watchOutFor.trim().length > 15, `Tool ${tool.id} missing honest watchOutFor limitation`);
     assert.ok(tool.verdict.trim().length > 10, `Tool ${tool.id} missing verdict`);
+    assert.ok(tool.buyLabel.trim().length > 3, `Tool ${tool.id} missing buyLabel`);
+    assert.ok(tool.buyUrl.startsWith('https://'), `Tool ${tool.id} buyUrl must be https://`);
+    if (tool.secondaryBuyUrl) {
+      assert.ok(tool.secondaryBuyUrl.startsWith('https://'), `Tool ${tool.id} secondaryBuyUrl must be https://`);
+    }
     assert.ok(tool.sourceUrl.startsWith('https://'), `Tool ${tool.id} sourceUrl must be https://`);
     assert.ok(['any', '14+', '18+'].includes(tool.ageRule), `Invalid ageRule on ${tool.id}`);
+  }
+});
+
+test('All editorial WebP artwork assets exist in public/images/', () => {
+  const requiredImages = [
+    'hero-walk.webp',
+    'evidence-training.webp',
+    'gear-everyday.webp',
+    'support-network.webp',
+    'travel-transit.webp',
+  ];
+  for (const file of requiredImages) {
+    const full = path.resolve('public/images', file);
+    assert.ok(fs.existsSync(full), `Missing editorial image: ${file}`);
+    assert.ok(fs.statSync(full).size > 5000, `Editorial image ${file} looks unexpectedly small/corrupt`);
   }
 });
 

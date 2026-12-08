@@ -8,23 +8,23 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onPrintPocketCard }) => {
   return (
     <footer
-      className="screen-only mt-12 border-t py-8 px-4 sm:px-6"
+      className="screen-only mt-16 border-t py-10 px-4 sm:px-6"
       style={{
         borderColor: 'var(--border-subtle)',
-        backgroundColor: 'var(--bg-surface)',
+        backgroundColor: 'var(--bg-sunken)',
       }}
     >
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="flex flex-col gap-1.5 max-w-2xl">
-          <div className="flex items-center gap-2 text-[var(--text-primary)] font-display font-bold text-base">
-            <Shield className="w-4 h-4 text-[var(--accent-teal)]" />
+        <div className="flex flex-col gap-2 max-w-2xl">
+          <div className="flex items-center gap-2 text-[var(--text-primary)] font-display font-bold text-lg">
+            <Shield className="w-5 h-5 text-[var(--accent-teal)]" />
             <span>SafeStep</span>
-            <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-[var(--bg-sunken)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
+            <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
               Checked Dec 2026
             </span>
           </div>
-          <p className="text-sm text-[var(--text-secondary)]">
-            I put this guide together from verified German statutes, police prevention guidance, clinical trials, and December 2026 retail price checks. It is general information, not legal advice. Zero tracking, zero analytics, and zero accounts.
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            General information compiled from German statutes, police prevention guidance, published studies, and December 2026 German shop checks. Not legal advice. No accounts, cookies, or tracking.
           </p>
         </div>
 
@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ onPrintPocketCard }) => {
             onClick={onPrintPocketCard}
             className="tactile-btn px-4 py-2.5 rounded-xl text-sm font-semibold gap-2 border"
             style={{
-              backgroundColor: 'var(--bg-sunken)',
+              backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',
               color: 'var(--text-primary)',
             }}
@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ onPrintPocketCard }) => {
             rel="noopener noreferrer"
             className="tactile-btn px-4 py-2.5 rounded-xl text-sm font-semibold gap-2 border"
             style={{
-              backgroundColor: 'var(--bg-sunken)',
+              backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',
               color: 'var(--text-secondary)',
             }}
