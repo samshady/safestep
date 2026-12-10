@@ -72,11 +72,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             {ui['ov.lead']}
           </p>
 
-          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2.5 pt-1">
             <button
               type="button"
               onClick={() => onSelectTab('scenarios')}
-              className="tactile-btn px-4 py-2.5 rounded-2xl text-sm font-bold gap-2 border whitespace-nowrap cursor-pointer"
+              className="tactile-btn col-span-2 sm:col-span-1 w-full sm:w-auto px-4 py-2.5 rounded-2xl text-sm font-bold gap-2 border text-center leading-tight sm:whitespace-nowrap cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent-teal)',
                 color: 'var(--bg-surface)',
@@ -90,7 +90,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             <button
               type="button"
               onClick={() => onSelectTab('tools')}
-              className="tactile-btn px-4 py-2.5 rounded-2xl text-sm font-semibold gap-2 border whitespace-nowrap cursor-pointer"
+              className="tactile-btn w-full sm:w-auto px-3 sm:px-4 py-2.5 rounded-2xl text-sm font-semibold gap-1.5 sm:gap-2 border text-center leading-tight sm:whitespace-nowrap cursor-pointer"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 color: 'var(--text-primary)',
@@ -104,7 +104,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             <button
               type="button"
               onClick={() => onSelectTab('checklist')}
-              className="tactile-btn px-3.5 py-2.5 rounded-2xl text-sm font-semibold gap-2 border border-transparent hover:border-[var(--border-subtle)] whitespace-nowrap cursor-pointer"
+              className="tactile-btn w-full sm:w-auto px-3 sm:px-3.5 py-2.5 rounded-2xl text-sm font-semibold gap-1.5 sm:gap-2 border border-[var(--border-subtle)] sm:border-transparent sm:hover:border-[var(--border-subtle)] text-center leading-tight sm:whitespace-nowrap cursor-pointer"
               style={{
                 backgroundColor: 'transparent',
                 color: 'var(--text-secondary)',
@@ -135,14 +135,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         aria-label="Key German emergency numbers"
         className="border-y border-[var(--border-subtle)] py-5"
       >
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-6 items-center">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 items-center">
           {quickNumbers.map((item) => (
             <a
               key={item.id}
               href={item.telHref}
-              className="group flex flex-col gap-0.5 min-h-[44px] justify-center"
+              className="group flex flex-col gap-0.5 min-h-[44px] min-w-0 justify-center"
             >
-              <span className="font-mono font-bold text-xl sm:text-2xl text-[var(--text-primary)] group-hover:text-[var(--accent-teal)] transition-colors whitespace-nowrap">
+              <span className="font-mono font-bold text-lg sm:text-2xl text-[var(--text-primary)] group-hover:text-[var(--accent-teal)] transition-colors whitespace-nowrap">
                 {item.number}
               </span>
               <span className="text-sm font-semibold text-[var(--text-secondary)]">
@@ -308,15 +308,15 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   type="button"
                   onClick={() => setExpandedRank(isOpen ? null : layer.rank)}
                   aria-expanded={isOpen}
-                  className="w-full text-left flex items-start justify-between gap-4 min-h-[48px]"
+                  className="w-full text-left flex items-start justify-between gap-3 sm:gap-4 min-h-[48px] min-w-0 cursor-pointer"
                 >
-                  <div className="flex items-start gap-4">
-                    <span className="font-mono font-bold text-2xl leading-none text-[var(--accent-teal)] pt-0.5 shrink-0">
+                  <div className="flex items-start gap-3 sm:gap-4 min-w-0 flex-1">
+                    <span className="font-mono font-bold text-xl sm:text-2xl leading-none text-[var(--accent-teal)] pt-0.5 shrink-0">
                       0{layer.rank}
                     </span>
-                    <div className="flex flex-col gap-1.5">
+                    <div className="flex flex-col gap-1.5 min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="font-display font-bold text-xl text-[var(--text-primary)]">
+                        <h3 className="font-display font-bold text-lg sm:text-xl text-[var(--text-primary)] break-words hyphens-auto">
                           {layer.title}
                         </h3>
                         <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${badgeClass}`}>
@@ -335,7 +335,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 </button>
 
                 {isOpen && (
-                  <div className="pl-11 pt-3 flex flex-col gap-2">
+                  <div className="pl-0 sm:pl-11 pt-3 flex flex-col gap-2">
                     <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
                       {layer.evidence}
                     </p>
@@ -359,7 +359,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       </section>
 
       {/* BKA Domestic & Partner Violence Band */}
-      <section className="editorial-band p-6 sm:p-10">
+      <section className="editorial-band p-5 sm:p-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <figure className="lg:col-span-5 m-0">
             <div className="editorial-plate">
@@ -382,11 +382,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             <p className="text-base text-[var(--text-secondary)] leading-relaxed">
               {ui['ov.bka.body']}
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => onJumpToScenario('relationship-stalking')}
-                className="tactile-btn px-5 py-2.5 rounded-xl text-sm font-bold gap-2 border"
+                className="tactile-btn w-full sm:w-auto px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold gap-2 border text-center leading-snug cursor-pointer"
                 style={{
                   backgroundColor: 'var(--bg-surface)',
                   color: 'var(--accent-rose)',
@@ -394,18 +394,18 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 }}
               >
                 <span>{ui['ov.bka.guide']}</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
               </button>
               <a
                 href="tel:116016"
-                className="tactile-btn px-5 py-2.5 rounded-xl text-sm font-bold gap-2 border"
+                className="tactile-btn w-full sm:w-auto px-4 sm:px-5 py-2.5 rounded-xl text-sm font-bold gap-2 border text-center leading-snug"
                 style={{
                   backgroundColor: 'var(--accent-rose-bg)',
                   color: 'var(--accent-rose)',
                   borderColor: 'var(--accent-rose-border)',
                 }}
               >
-                <PhoneCall className="w-4 h-4" />
+                <PhoneCall className="w-4 h-4 shrink-0" />
                 <span>{ui['ov.bka.call']}</span>
               </a>
             </div>
@@ -443,7 +443,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             </h2>
 
             <div
-              className="inline-flex p-1 rounded-xl border w-fit"
+              className="grid grid-cols-2 sm:inline-flex p-1 rounded-xl border w-full sm:w-fit"
               style={{
                 backgroundColor: 'var(--bg-sunken)',
                 borderColor: 'var(--border-subtle)',
@@ -455,7 +455,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 type="button"
                 aria-pressed={activeFramework === 'esd'}
                 onClick={() => setActiveFramework('esd')}
-                className="tactile-btn px-3.5 py-2 rounded-lg text-sm font-bold whitespace-nowrap"
+                className="tactile-btn px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-center leading-tight sm:whitespace-nowrap cursor-pointer"
                 style={
                   activeFramework === 'esd'
                     ? { backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }
@@ -468,14 +468,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 type="button"
                 aria-pressed={activeFramework === '5ds'}
                 onClick={() => setActiveFramework('5ds')}
-                className="tactile-btn px-3.5 py-2 rounded-lg text-sm font-bold gap-1.5 whitespace-nowrap"
+                className="tactile-btn px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold gap-1.5 text-center leading-tight sm:whitespace-nowrap cursor-pointer"
                 style={
                   activeFramework === '5ds'
                     ? { backgroundColor: 'var(--bg-surface)', color: 'var(--text-primary)' }
                     : { color: 'var(--text-muted)' }
                 }
               >
-                <Users className="w-4 h-4" />
+                <Users className="w-4 h-4 shrink-0" />
                 <span>{ui['ov.steps.5ds']}</span>
               </button>
             </div>

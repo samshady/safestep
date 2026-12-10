@@ -6,7 +6,7 @@ export const EN_BUNDLE: SiteBundle = {
     "nav.overview": "Start Here",
     "nav.overview.short": "Start",
     "nav.scenarios": "By Situation",
-    "nav.scenarios.short": "Situations",
+    "nav.scenarios.short": "Guides",
     "nav.checklist": "5-Min Setup",
     "nav.checklist.short": "Setup",
     "nav.tools": "Vetted Gear",

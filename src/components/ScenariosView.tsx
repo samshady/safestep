@@ -77,7 +77,7 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
           </p>
 
           <div
-            className="flex flex-wrap gap-2 pt-1"
+            className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-1"
             role="group"
             aria-label="Safety situations"
           >
@@ -89,7 +89,7 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => onSelectScenario(scenario.id)}
-                  className="tactile-btn px-3.5 py-2 rounded-xl text-sm font-semibold gap-2 border"
+                  className="tactile-btn last:col-span-2 sm:last:col-span-1 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold gap-1.5 sm:gap-2 border justify-start sm:justify-center text-left leading-tight cursor-pointer"
                   style={
                     isActive
                       ? {
@@ -206,7 +206,7 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
           <button
             type="button"
             onClick={onJumpToTools}
-            className="tactile-btn px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border"
+            className="tactile-btn w-full sm:w-auto px-4 py-2.5 rounded-xl text-sm font-bold gap-2 border cursor-pointer"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-subtle)',

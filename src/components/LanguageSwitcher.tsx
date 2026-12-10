@@ -46,7 +46,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
           aria-pressed={!isDe}
           aria-label="English"
           title="English"
-          className="relative z-10 min-h-[44px] min-w-[38px] sm:min-w-[42px] px-2.5 font-mono text-xs font-bold rounded-[9px] cursor-pointer whitespace-nowrap"
+          className="relative z-10 min-h-[44px] min-w-[36px] sm:min-w-[42px] px-2 sm:px-2.5 font-mono text-xs font-bold rounded-[9px] cursor-pointer whitespace-nowrap"
           style={{
             color: !isDe ? 'var(--text-primary)' : 'var(--text-muted)',
           }}
@@ -60,7 +60,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
           aria-pressed={isDe}
           aria-label="Deutsch"
           title="Deutsch"
-          className="relative z-10 min-h-[44px] min-w-[38px] sm:min-w-[42px] px-2.5 font-mono text-xs font-bold rounded-[9px] cursor-pointer whitespace-nowrap"
+          className="relative z-10 min-h-[44px] min-w-[36px] sm:min-w-[42px] px-2 sm:px-2.5 font-mono text-xs font-bold rounded-[9px] cursor-pointer whitespace-nowrap"
           style={{
             color: isDe ? 'var(--text-primary)' : 'var(--text-muted)',
           }}

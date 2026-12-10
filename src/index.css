@@ -99,6 +99,7 @@
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-heading);
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   p, li, figcaption {
@@ -248,12 +249,7 @@
   }
 
   .responsive-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+    display: none;
   }
 
   .responsive-table,
@@ -274,11 +270,13 @@
 
   .responsive-table td {
     display: grid;
-    grid-template-columns: minmax(96px, 34%) 1fr;
+    grid-template-columns: minmax(96px, 34%) minmax(0, 1fr);
     gap: 10px;
     padding: 8px 0;
     border-bottom: 1px solid var(--border-subtle);
     align-items: start;
+    justify-items: start;
+    overflow-wrap: break-word;
   }
 
   .responsive-table td:last-child {
@@ -291,6 +289,8 @@
     font-size: 12px;
     font-weight: 600;
     color: var(--text-muted);
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 }
 

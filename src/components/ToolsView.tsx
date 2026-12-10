@@ -87,7 +87,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ bundle }) => {
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className="tactile-btn px-3.5 py-2 rounded-xl text-sm font-semibold border"
+                className="tactile-btn px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border text-center leading-tight cursor-pointer"
                 style={
                   isActive
                     ? {
@@ -114,7 +114,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ bundle }) => {
               type="button"
               aria-pressed={flightSafeOnly}
               onClick={() => setFlightSafeOnly((v) => !v)}
-              className="tactile-btn px-3.5 py-2 rounded-xl text-sm font-semibold gap-2 border"
+              className="tactile-btn px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold gap-2 border text-left sm:text-center leading-tight cursor-pointer"
               style={
                 flightSafeOnly
                   ? {
@@ -129,7 +129,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ bundle }) => {
                     }
               }
             >
-              <Plane className="w-4 h-4" />
+              <Plane className="w-4 h-4 shrink-0" />
               <span>{ui['tl.flightSafe']}</span>
             </button>
 
@@ -137,7 +137,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ bundle }) => {
               type="button"
               aria-pressed={under20Only}
               onClick={() => setUnder20Only((v) => !v)}
-              className="tactile-btn px-3.5 py-2 rounded-xl text-sm font-semibold border"
+              className="tactile-btn px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border text-center leading-tight cursor-pointer"
               style={
                 under20Only
                   ? {
@@ -155,12 +155,12 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ bundle }) => {
               {ui['tl.under20']}
             </button>
 
-            <label className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)] pl-1">
-              <span>{ui['tl.age']}</span>
+            <label className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--text-secondary)] pl-0.5 max-w-full">
+              <span className="shrink-0">{ui['tl.age']}</span>
               <select
                 value={ageFilter}
                 onChange={(e) => setAgeFilter(e.target.value as 'all' | AgeRule)}
-                className="min-h-[44px] rounded-xl border px-3 py-1.5 text-sm font-semibold bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-primary)]"
+                className="min-h-[44px] min-w-0 max-w-full rounded-xl border px-3 py-1.5 text-sm font-semibold bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-primary)]"
               >
                 <option value="all">{ui['tl.age.all']}</option>
                 <option value="any">{ui['tl.age.any']}</option>

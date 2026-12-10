@@ -36,11 +36,11 @@ export const ChecklistView: React.FC<ChecklistViewProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto shrink-0">
             <button
               type="button"
               onClick={onPrintPocketCard}
-              className="tactile-btn px-5 py-3 rounded-2xl text-sm font-bold gap-2 border"
+              className="tactile-btn w-full sm:w-auto px-5 py-3 rounded-2xl text-sm font-bold gap-2 border cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent-teal)',
                 color: 'var(--bg-surface)',
@@ -71,7 +71,7 @@ export const ChecklistView: React.FC<ChecklistViewProps> = ({
 
         <div className="flex flex-col gap-2.5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 text-sm">
-            <span className="font-mono font-bold text-[var(--text-primary)] whitespace-nowrap">
+            <span className="font-mono font-bold text-[var(--text-primary)] sm:whitespace-nowrap">
               {formatUi(ui['ch.progress'], { done: doneCount, total, pct: percent })}
             </span>
             <span className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)]">
@@ -156,10 +156,10 @@ export const ChecklistView: React.FC<ChecklistViewProps> = ({
                         {checked && <Check className="w-4 h-4 stroke-[3]" />}
                       </span>
 
-                      <div className="flex-1 flex flex-col gap-1">
+                      <div className="flex-1 min-w-0 flex flex-col gap-1">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
                           <span
-                            className={`text-base font-bold leading-snug ${
+                            className={`text-base font-bold leading-snug break-words ${
                               checked
                                 ? 'line-through text-[var(--text-muted)]'
                                 : 'text-[var(--text-primary)]'

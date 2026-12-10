@@ -60,17 +60,37 @@ def assert_axe_clean(page, label: str) -> None:
 def assert_no_overflow(page, label: str) -> None:
     metrics = page.evaluate(
         """() => {
+            const vw = window.innerWidth;
             const header = document.querySelector('header');
+            const overflowEls = [];
+            for (const el of document.querySelectorAll('*')) {
+                const st = getComputedStyle(el);
+                if (st.display === 'none' || st.visibility === 'hidden') continue;
+                const r = el.getBoundingClientRect();
+                if (r.width === 0 || r.height === 0) continue;
+                if (r.right > vw + 1 || r.left < -1) {
+                    overflowEls.push({
+                        tag: el.tagName,
+                        text: (el.innerText || '').trim().replace(/\\s+/g, ' ').slice(0, 40),
+                        left: Math.round(r.left),
+                        right: Math.round(r.right),
+                    });
+                }
+            }
             return {
-                innerWidth: window.innerWidth,
+                innerWidth: vw,
                 scrollWidth: document.documentElement.scrollWidth,
                 headerHeight: header ? header.getBoundingClientRect().height : 0,
                 innerHeight: window.innerHeight,
+                overflowEls: overflowEls.slice(0, 5),
             };
         }"""
     )
     assert metrics["scrollWidth"] <= metrics["innerWidth"], (
         f"Horizontal overflow on {label}: scrollWidth={metrics['scrollWidth']} > innerWidth={metrics['innerWidth']}"
+    )
+    assert len(metrics["overflowEls"]) == 0, (
+        f"Elements overflowing viewport on {label} (vw={metrics['innerWidth']}): {metrics['overflowEls']}"
     )
     ratio = metrics["headerHeight"] / metrics["innerHeight"]
     assert ratio <= 0.25, f"Sticky header too tall on {label}: {ratio:.0%} > 25%"
@@ -79,16 +99,31 @@ def assert_no_overflow(page, label: str) -> None:
 def assert_no_button_clipping(page, label: str) -> None:
     clipped = page.evaluate(
         """() => {
+            const vw = window.innerWidth;
             const bad = [];
-            document.querySelectorAll('a.tactile-btn, button.tactile-btn').forEach(el => {
+            document.querySelectorAll('a, button').forEach(el => {
+                const st = getComputedStyle(el);
+                if (st.display === 'none' || st.visibility === 'hidden') return;
                 const r = el.getBoundingClientRect();
                 if (r.width === 0 || r.height === 0) return;
-                if (el.scrollWidth > el.clientWidth + 2) {
+                const selfClip = el.scrollWidth > el.clientWidth + 2;
+                const offRight = r.right > vw + 1;
+                let childClip = null;
+                for (const c of el.querySelectorAll('span, div, p')) {
+                    const cr = c.getBoundingClientRect();
+                    if (cr.width > 0 && (c.scrollWidth > c.clientWidth + 1 || cr.right > r.right + 1)) {
+                        childClip = `${c.tagName}(sw=${c.scrollWidth},cw=${c.clientWidth})`;
+                        break;
+                    }
+                }
+                if (selfClip || offRight || childClip) {
                     bad.push({
                         text: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 40),
                         clientW: Math.round(el.clientWidth),
                         scrollW: Math.round(el.scrollWidth),
-                        h: Math.round(r.height),
+                        right: Math.round(r.right),
+                        vw,
+                        childClip,
                     });
                 }
             });
@@ -290,52 +325,58 @@ def run_suite() -> None:
             tctx.close()
             print("✔ Tablet 1024px & 768px pass zero overflow and zero button clipping in EN & DE")
 
-            # 9. Mobile 390x844 full tab sweep, all 5 tabs visible (no clipping), >=44px targets & table collapse
-            mctx = browser.new_context(viewport={"width": 390, "height": 844})
-            mpage = mctx.new_page()
-            mpage.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
-            mpage.on("pageerror", lambda e: page_errors.append(str(e)))
-            mpage.goto(BASE_URL, wait_until="networkidle")
+            # 9. Narrow Android (360x800) & iPhone (390x844) full EN + DE tab sweep:
+            #    zero horizontal overflow, zero element spillover, zero button/child clipping, >=44px targets & table collapse
+            for vp_width, vp_height in [(360, 800), (390, 844)]:
+                mctx = browser.new_context(viewport={"width": vp_width, "height": vp_height})
+                mpage = mctx.new_page()
+                mpage.on("console", lambda m: console_errors.append(m.text) if m.type == "error" else None)
+                mpage.on("pageerror", lambda e: page_errors.append(str(e)))
+                mpage.goto(BASE_URL, wait_until="networkidle")
 
-            law_box = mpage.get_by_role("button", name="Law", exact=True).bounding_box()
-            assert law_box is not None and law_box["x"] + law_box["width"] <= 390, (
-                f"5th mobile nav tab 'Law' must be fully visible inside 390px viewport: {law_box}"
-            )
-
-            for label in ["Start", "Situations", "Setup", "Gear", "Law"]:
-                mpage.get_by_role("button", name=label, exact=True).click()
-                mpage.wait_for_timeout(120)
-                assert_no_overflow(mpage, f"mobile-{label.lower()}")
-                assert_axe_clean(mpage, f"mobile-{label.lower()}")
-                undersized = mpage.evaluate(
-                    """() => {
-                        const bad = [];
-                        document.querySelectorAll('button, a').forEach(el => {
-                            const r = el.getBoundingClientRect();
-                            if (r.width === 0 || r.height === 0) return;
-                            if (r.height < 44) bad.push({text: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 30), h: Math.round(r.height)});
-                        });
-                        return bad;
-                    }"""
+                law_box = mpage.get_by_role("button", name="Law", exact=True).bounding_box()
+                assert law_box is not None and law_box["x"] + law_box["width"] <= vp_width, (
+                    f"5th mobile nav tab 'Law' must be fully visible inside {vp_width}px viewport: {law_box}"
                 )
-                assert len(undersized) == 0, f"Found interactive targets <44px on mobile-{label.lower()}: {undersized}"
 
-            tr_display = mpage.evaluate(
-                "getComputedStyle(document.querySelector('.responsive-table tbody tr')).display"
-            )
-            assert tr_display == "block", f"Expected collapsed card tr display:block on mobile, got {tr_display}"
+                for label in ["Start", "Guides", "Setup", "Gear", "Law"]:
+                    mpage.get_by_role("button", name=label, exact=True).click()
+                    mpage.wait_for_timeout(120)
+                    tag = f"mobile-{vp_width}-en-{label.lower()}"
+                    assert_no_overflow(mpage, tag)
+                    assert_no_button_clipping(mpage, tag)
+                    assert_axe_clean(mpage, tag)
+                    undersized = mpage.evaluate(
+                        """() => {
+                            const bad = [];
+                            document.querySelectorAll('button, a').forEach(el => {
+                                const r = el.getBoundingClientRect();
+                                if (r.width === 0 || r.height === 0) return;
+                                if (r.height < 44) bad.push({text: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 30), h: Math.round(r.height)});
+                            });
+                            return bad;
+                        }"""
+                    )
+                    assert len(undersized) == 0, f"Found interactive targets <44px on {tag}: {undersized}"
 
-            # Also test DE mode on mobile 390px
-            mpage.locator("header").get_by_role("button", name="Deutsch").click()
-            mpage.wait_for_timeout(150)
-            assert_no_overflow(mpage, "mobile-law-de")
-            assert_axe_clean(mpage, "mobile-law-de")
-            mpage.get_by_role("button", name="Tools", exact=True).click()
-            mpage.wait_for_timeout(150)
-            assert_no_button_clipping(mpage, "mobile-tools-de")
-            mctx.close()
+                tr_display = mpage.evaluate(
+                    "getComputedStyle(document.querySelector('.responsive-table tbody tr')).display"
+                )
+                assert tr_display == "block", f"Expected collapsed card tr display:block on mobile, got {tr_display}"
+
+                # Full DE sweep across all 5 tabs on this phone width
+                mpage.locator("header").get_by_role("button", name="Deutsch").click()
+                mpage.wait_for_timeout(150)
+                for label in ["Start", "Lagen", "Setup", "Tools", "Recht"]:
+                    mpage.get_by_role("button", name=label, exact=True).click()
+                    mpage.wait_for_timeout(120)
+                    tag = f"mobile-{vp_width}-de-{label.lower()}"
+                    assert_no_overflow(mpage, tag)
+                    assert_no_button_clipping(mpage, tag)
+                    assert_axe_clean(mpage, tag)
+                mctx.close()
             browser.close()
-            print("✔ Mobile 390px sweep passes zero overflow, collapsed table cards, DE mode, and axe-core across all 5 tabs")
+            print("✔ Mobile 360px & 390px full EN + DE sweeps pass zero overflow, zero button clipping, collapsed table cards, and axe-core")
 
         assert len(console_errors) == 0, f"Console errors: {console_errors}"
         assert len(page_errors) == 0, f"Page errors: {page_errors}"

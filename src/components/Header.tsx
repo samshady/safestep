@@ -58,20 +58,20 @@ export const Header: React.FC<HeaderProps> = ({
         borderColor: 'var(--border-subtle)',
       }}
     >
-      <div className="max-w-6xl mx-auto px-3 sm:px-6">
-        <div className="flex items-center justify-between gap-2 py-2.5">
+      <div className="max-w-6xl mx-auto px-2.5 sm:px-6">
+        <div className="flex items-center justify-between gap-1.5 sm:gap-2 py-2 sm:py-2.5">
           {/* Brand Logo + Wordmark */}
           <button
             type="button"
             onClick={() => onSelectTab('overview')}
-            className="flex items-center gap-2.5 sm:gap-3 text-left rounded-xl pr-1 min-h-[48px] shrink-0 group cursor-pointer"
+            className="flex items-center gap-1.5 sm:gap-3 text-left rounded-xl pr-0.5 sm:pr-1 min-h-[44px] sm:min-h-[48px] shrink-0 group cursor-pointer"
           >
             <SafeStepLogo
               isDark={isDark}
-              className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 transition-transform duration-200 group-hover:scale-[1.04]"
+              className="w-9 h-9 sm:w-12 sm:h-12 shrink-0 transition-transform duration-200 group-hover:scale-[1.04]"
             />
             <span className="flex flex-col leading-tight">
-              <span className="font-display font-extrabold text-xl sm:text-2xl tracking-tight whitespace-nowrap">
+              <span className="font-display font-extrabold text-lg sm:text-2xl tracking-tight whitespace-nowrap">
                 <span className="text-[var(--text-primary)]">Safe</span>
                 <span className="text-[var(--accent-teal)]">Step</span>
               </span>
@@ -128,11 +128,11 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Utility Controls: 110 / Help, EN | DE Segmented Toggle, Theme Toggle */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={onOpenEmergency}
-              className="tactile-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold gap-1.5 border whitespace-nowrap shrink-0 cursor-pointer"
+              className="tactile-btn px-2 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold gap-1 sm:gap-1.5 border whitespace-nowrap shrink-0 cursor-pointer"
               style={{
                 backgroundColor: 'var(--accent-rose-bg)',
                 color: 'var(--accent-rose)',
@@ -175,7 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Mobile / Tablet 5-Column Nav Grid */}
         <nav
           aria-label="Mobile guide sections"
-          className="xl:hidden grid grid-cols-5 gap-1.5 pb-2.5 pt-0.5"
+          className="xl:hidden grid grid-cols-5 gap-1 sm:gap-1.5 pb-2 sm:pb-2.5 pt-0.5"
         >
           {navItems.map((item) => {
             const isActive = activeTab === item.id;
@@ -185,7 +185,7 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => onSelectTab(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className="tactile-btn flex-col sm:flex-row px-1 sm:px-3 py-1.5 rounded-xl text-xs font-semibold gap-0.5 sm:gap-1.5 border min-w-0 cursor-pointer"
+                className="tactile-btn flex-col sm:flex-row px-0.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold gap-0.5 sm:gap-1.5 border min-w-0 cursor-pointer"
                 style={
                   isActive
                     ? {
@@ -201,7 +201,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }
               >
                 {item.icon}
-                <span className="truncate max-w-full">{item.shortLabel}</span>
+                <span className="leading-tight text-center">{item.shortLabel}</span>
               </button>
             );
           })}

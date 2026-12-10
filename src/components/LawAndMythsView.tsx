@@ -102,7 +102,7 @@ export const LawAndMythsView: React.FC<LawAndMythsViewProps> = ({ bundle }) => {
           {travelRules.map((rule) => (
             <div key={rule.title} className="editorial-row py-5 flex items-start gap-3.5">
               <Plane className="w-5 h-5 text-[var(--accent-sky)] shrink-0 mt-1" />
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-1 min-w-0 flex-1">
                 <h3 className="font-display font-bold text-lg text-[var(--text-primary)]">
                   {rule.title}
                 </h3>
@@ -116,7 +116,7 @@ export const LawAndMythsView: React.FC<LawAndMythsViewProps> = ({ bundle }) => {
       </section>
 
       <section
-        className="rounded-3xl p-6 sm:p-10 flex flex-col gap-6 border"
+        className="rounded-3xl p-5 sm:p-10 flex flex-col gap-6 border"
         style={{
           backgroundColor: 'var(--accent-rose-bg)',
           borderColor: 'var(--accent-rose-border)',
