@@ -159,13 +159,13 @@ export const Header: React.FC<HeaderProps> = ({
               }}
             >
               <Sun
-                className={`w-4 h-4 transition-transform duration-300 ${
-                  isDark ? '-rotate-90 scale-0' : 'rotate-0 scale-100'
+                className={`w-4 h-4 transition-[transform,opacity] duration-180 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                  isDark ? '-rotate-90 scale-75 opacity-0' : 'rotate-0 scale-100 opacity-100'
                 }`}
               />
               <Moon
-                className={`w-4 h-4 absolute transition-transform duration-300 ${
-                  isDark ? 'rotate-0 scale-100' : 'rotate-90 scale-0'
+                className={`w-4 h-4 absolute transition-[transform,opacity] duration-180 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                  isDark ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-75 opacity-0'
                 }`}
               />
             </button>

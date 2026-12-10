@@ -3,18 +3,18 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
-  /* Daylight default: Warm editorial sandstone paper matching the gouache artwork */
+  /* Daylight default: Nordic coastal mineral slate so warm gouache illustrations pop cleanly */
   :root {
-    --bg-base: #f7f4ee;
+    --bg-base: #f2f5f6;
     --bg-surface: #ffffff;
-    --bg-sunken: #ede8df;
-    --bg-elevated: #e3dcd0;
-    --border-subtle: #ded7ca;
-    --border-strong: #b6aea0;
+    --bg-sunken: #e6eef0;
+    --bg-elevated: #d8e3e6;
+    --border-subtle: #d0dce0;
+    --border-strong: #9fb2b8;
 
-    --text-primary: #1f2430;
-    --text-secondary: #3f4556;
-    --text-muted: #595f70;
+    --text-primary: #182229;
+    --text-secondary: #384752;
+    --text-muted: #526470;
 
     /* Semantic safety phases: Calm Teal (Prepare), Warm Amber (Alert), Controlled Crimson (Exit/SOS) */
     --accent-teal: #0b5d63;
@@ -38,8 +38,10 @@
     --accent-sky-border: #a5bfef;
 
     --font-heading: 'Bricolage Grotesque', system-ui, sans-serif;
-    --font-sans: 'Inter', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
     --touch-target: 44px;
     color-scheme: light;
   }
@@ -99,6 +101,10 @@
     text-wrap: balance;
   }
 
+  p, li, figcaption {
+    text-wrap: pretty;
+  }
+
   .font-mono {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
@@ -121,56 +127,85 @@
   }
 }
 
-/* Tactile controls meeting Fitts's Law (>=44px) */
-.tactile-btn {
-  min-height: 44px;
-  min-width: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.16s ease,
-    border-color 0.16s ease,
-    box-shadow 0.16s ease;
-}
+@layer components {
+  /* Tactile controls meeting Fitts's Law (>=44px) and Emil Kowalski press physics */
+  .tactile-btn {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 160ms var(--ease-out),
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
 
-.tactile-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-}
+  @media (hover: hover) {
+    .tactile-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+  }
 
-.tactile-btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
+  .tactile-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
 
-/* Editorial illustration framing */
-.editorial-plate {
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 14px 36px rgba(31, 36, 48, 0.1);
-}
+  /* Editorial illustration framing */
+  .editorial-plate {
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 14px 36px rgba(24, 34, 41, 0.1);
+  }
 
-.dark .editorial-plate {
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
-}
+  .dark .editorial-plate {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+  }
 
-/* Open editorial band (replaces heavy nested card boxes) */
-.editorial-band {
-  background-color: var(--bg-sunken);
-  border-radius: 28px;
-}
+  /* Open editorial band (replaces heavy nested card boxes) */
+  .editorial-band {
+    background-color: var(--bg-sunken);
+    border-radius: 28px;
+  }
 
-.editorial-row {
-  border-top: 1px solid var(--border-subtle);
-  transition: background-color 0.16s ease;
-}
+  .editorial-row {
+    border-top: 1px solid var(--border-subtle);
+    transition: background-color 160ms ease;
+  }
 
-.editorial-row:hover .icon-arrow {
-  transform: translate(2px, -2px);
-}
+  .editorial-row:hover .icon-arrow {
+    transform: translate(2px, -2px);
+  }
 
-.icon-arrow {
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  .icon-arrow {
+    transition: transform 180ms var(--ease-out);
+  }
+
+  /* Smooth drawer/modal entrance via @starting-style (Emil Kowalski curve) */
+  .drawer-backdrop {
+    opacity: 1;
+    transition: opacity 220ms var(--ease-out);
+  }
+
+  @starting-style {
+    .drawer-backdrop {
+      opacity: 0;
+    }
+  }
+
+  .drawer-panel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 240ms var(--ease-drawer), transform 260ms var(--ease-drawer);
+  }
+
+  @starting-style {
+    .drawer-panel {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+    }
+  }
 }
 
 .phase-badge-teal {

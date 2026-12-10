@@ -32,7 +32,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         {/* Quiet elevated sliding thumb (matches Vercel / Linear / iOS segmented controls) */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-[9px] border shadow-xs transition-transform duration-200 ease-out"
+          className="pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-[9px] border shadow-xs transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-subtle)',

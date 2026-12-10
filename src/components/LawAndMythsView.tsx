@@ -17,7 +17,7 @@ export const LawAndMythsView: React.FC<LawAndMythsViewProps> = ({ bundle }) => {
 
   return (
     <div className="flex flex-col gap-16 pb-6">
-      <section className="flex flex-col gap-3 pt-2 max-w-3xl">
+      <section className="flex flex-col gap-3 pt-2 max-w-[65ch]">
         <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.08] tracking-tight text-[var(--text-primary)]">
           {ui['law.h1']}
         </h1>

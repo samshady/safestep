@@ -108,7 +108,7 @@ export const App: React.FC = () => {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', isDark ? '#181825' : '#f7f4ee');
+      metaTheme.setAttribute('content', isDark ? '#181825' : '#f2f5f6');
     }
   }, [isDark]);
 

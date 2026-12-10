@@ -1,73 +1,38 @@
-# SafeStep: Design System & Architecture Plan
+# SafeStep DESIGN.md
 
-> **Surface Mode**: Read + Operate Hybrid (Triage-First Personal Safety Guide)
-> **Scope**: Evidence-based personal safety habits, situational playbooks, German legal accuracy, and vetted tools/courses for women and girls in Germany.
-> **Target Hub**: `safety.samshady.dev` (listed under Local Guides on `samshady.dev`)
+## 1. Art Direction Gate
+- **Philosophy & Physical Metaphor:** Civic pocket field manual meets Nordic editorial print. Calm, trustworthy, scannable under stress, with crisp hairline divisions instead of crowded box walls.
+- **Visual Asset Strategy:** Cohesive flat-gouache editorial illustrations (`public/images/*.webp`) paired with verified white-background studio product photos (`public/images/products/*.webp`) and a custom geometric shield-steps-beacon emblem (`SafeStepLogo.tsx`, `public/favicon.svg`). Zero icon-only card walls.
+- **Typography & 10% Accent Rule:** `Bricolage Grotesque` (display) + `IBM Plex Sans` (crisp humanist UI body with clean German diacritics) + `IBM Plex Mono` (`tabular-nums` for German phone numbers, prices, and percentages). Primary calm teal (`#0b5d63` daylight / `#94e2d5` dark) is reserved for the active nav tab and primary action CTAs; utility controls (theme, `EN | DE` switcher) stay in quiet elevated neutrals.
 
----
+## 2. Color Palette
+### Daylight (Nordic Coastal Mineral Slate)
+- `--bg-base`: `#f2f5f6` (cool mineral slate-white so warm amber/terracotta gouache illustrations pop cleanly)
+- `--bg-surface`: `#ffffff`
+- `--bg-sunken`: `#e6eef0`
+- `--border-subtle`: `#d0dce0`
+- `--text-primary`: `#182229`
+- `--text-secondary`: `#384752`
+- `--text-muted`: `#526470`
+- `--accent-teal`: `#0b5d63` (primary 10% accent)
+- `--accent-rose`: `#9b0f2f` (emergency 110 / alert semantics)
+- `--accent-amber`: `#8a4f00` (caution / caveat semantics)
 
-## 1. Information Architecture (Triage Over Textbook)
+### Night-Vision Dark Mode (Catppuccin Mocha Compatible)
+- `--bg-base`: `#181825`
+- `--bg-surface`: `#1e1e2e`
+- `--bg-sunken`: `#11111b`
+- `--border-subtle`: `#313244`
+- `--text-primary`: `#cdd6f4`
+- `--accent-teal`: `#94e2d5`
 
-Instead of a single dense vertical wall of text, SafeStep uses a **5-view segmented workspace** so a visitor can jump directly to what they need in under 5 seconds:
+## 3. Motion & Tactile Physics (`emil-design-eng`)
+- `--ease-out`: `cubic-bezier(0.23, 1, 0.32, 1)` for tactile buttons (`160ms`), icon swaps (`180ms`, never from `scale(0)`), segmented sliding thumbs (`200ms`), and progress widths (`250ms`, never `transition-all`).
+- `--ease-drawer`: `cubic-bezier(0.32, 0.72, 0, 1)` (`260ms`) via `@starting-style` for the Emergency Drawer entrance.
+- Hover lifts wrapped in `@media (hover: hover)` so touch screens never stick in lifted states.
+- Full `@media (prefers-reduced-motion: reduce)` override.
 
-1. **Overview (`Start Here`)**:
-   - Calm promise and explicit zero-victim-blaming framing (modeled on Suzy Lamplugh Trust & RAINN "safer" vocabulary).
-   - **The 4-Layer Evidence Stack**: what actually reduces risk, ordered by evidence (*1. Empowerment Training & Early Habits -> 2. Free Phone & Human Safety Net -> 3. Attention: Light, Noise & Barriers -> 4. Restricted Tools & Why Police Advise Caution*).
-   - **Reality Check Callout**: BKA 2025 domestic violence data (142,830 partner/ex-partner cases; 130 of 209 domestic homicides) showing why stranger-only gadgets miss the primary risk and why `Hilfetelefon 116 016` and trusted contacts matter most.
-   - **Core Mental Models**: Condition Yellow awareness, Permission to Act Early (without feeling rude), and the ESD 5 Principles (*Think, Yell, Run, Fight, Tell*) + Right To Be's *5Ds* bystander framework.
-   - **Quick Situation Launchers**: jump straight into a matching scenario playbook.
-2. **By Situation (`Playbooks`)**:
-   - Instant pill switcher across 9 real-world contexts:
-     - *Walking Home at Night*
-     - *Nightlife & Drinks*
-     - *Public Transit & Rideshare*
-     - *Solo Travel & Hotels*
-     - *Home & Apartment*
-     - *Hiking, Running & Driving*
-     - *Leaving a Relationship & Stalking*
-     - *Girls Under 18*
-     - *Giving a Safety Gift Well*
-   - Every playbook uses an identical, predictable **3-band triage layout**:
-     - **Before (Prepare)** [Teal]
-     - **During (Notice & Act)** [Warm Amber]
-     - **If Something Feels Off (Exit / Escalate)** [Controlled Rose/Crimson]
-   - Surfacing only the 2 to 4 relevant vetted products, apps, and German municipal schemes (*Frauennachttaxi*, *"Ist Luisa hier?"*, *Auskunftssperre § 51 BMG*, *WenDo*) for that exact context.
-3. **5-Min Setup (`Checklist`)**:
-   - Local-only (`localStorage`, zero network calls) actionable checklist grouped by effort (*5-Min Phone & Free Tools*, *Daily Carry & Practice*, *Home & Travel*, *Trusted Contact Agreement*).
-   - Live progress counter, explicit "Saved only on this device" privacy bar, one-click reset, and a **Print 1-Page Pocket Card** trigger (`@media print` ink-friendly offline reference).
-4. **Vetted Gear & Courses (`Tools`)**:
-   - Clean, scannable recommendation cards with one-click filter pills (*All*, *Top Picks*, *Free Digital*, *Courses (WenDo)*, *Under €20*, *Home & Travel*, *Sprays (DE Law)*) and an age filter (*Any age*, *14+*, *18+*).
-   - Every item shows: December 2026 German retail price, legal badge, honest **Watch out for** limitation, and primary source link.
-   - Compact at-a-glance comparison table that collapses to stacked cards at `<=700px`.
-5. **German Law & Myths (`Law & Check`)**:
-   - Scannable German legal matrix (`WaffG § 3 Abs. 2`, `§ 42 / § 42b`, `§ 32 / § 224 / § 201 StGB`, `§ 51 BMG`, `§ 8 TDDDG`, Lufthansa air travel rules, NL/BE/UK/DK border bans).
-   - **"Do Not Buy" Red-Flag List** (cat-ear Schlagring keychains, AliExpress sprays, non-PTB stun guns, listening kid-watches, telescopic batons, Schreckschuss pistols).
-   - **"Myths vs. Evidence" Fact-Check** cards (130 dB claimed vs 86 to 90 dB measured, drink-test false negatives, resqme vs laminated car glass, torch strobe claims, WayGuard defunct since 2022, Life360 data-broker privacy, keys-between-fingers myth).
-
-### Always-Available Utility Chrome
-- **Emergency Numbers Drawer** (1-tap from sticky header): `110`, `112`, `116 016`, `030 12074182` (Heimwegtelefon hours), `nora`, and `"Ist Luisa hier?"` with direct `tel:` links.
-- **Daylight / Night-Vision Theme Toggle**: Defaults to **Catppuccin Latte** (high-contrast daylight readability outdoors and in transit) with a rotating Sun/Moon toggle to **Catppuccin Mocha** (calm dark mode for night walks without blinding night vision, matching `samshady.dev`).
-- **Discreet Quick Exit (`Esc ×2`)**: Immediately replaces browser history with a neutral weather page (`wetter.de`) for anyone viewing domestic-violence or stalking resources under observation.
-
----
-
-## 2. Typography & Color Tokens
-
-- **Display / Headings**: `Bricolage Grotesque` (600..800, variable opsz)
-- **Body / UI**: `Inter` (400..700), minimum 14px body, minimum 12px badges (zero micro-text `<12px`)
-- **Numbers / Codes / Prices**: `JetBrains Mono` (500..700, `tabular-nums`)
-- **Theme Tokens**:
-  - **Daylight (Catppuccin Latte)**: Base `#eff1f5`, Card `#ffffff`, Sunken `#e6e9ef`, Border `#ccd0da`, Ink `#4c4f69`, Muted `#6c6f85`, Teal `#179299`, Sage `#40a02b`, Amber `#df8e1d`, Crimson `#d20f39`, Sky `#1e66f5`.
-  - **Night-Vision (Catppuccin Mocha)**: Base `#181825`, Card `#1e1e2e`, Sunken `#11111b`, Border `#313244`, Ink `#cdd6f4`, Muted `#a6adc8`, Teal `#94e2d5`, Sage `#a6e3a1`, Amber `#f9e2af`, Rose `#f38ba8`, Sky `#89b4fa`.
-
----
-
-## 3. Quality Gates (Zero Tolerance)
-
-1. Zero em-dashes (`\u2014`) anywhere in copy, labels, titles, or code (enforced by `npm test`).
-2. Zero AI meta-jargon, zero victim-blaming language, zero pink stereotypes, zero alarmist neon-red backgrounds.
-3. Zero micro-text (`<12px`) and zero thick `border-left: 4px` AI slop cards.
-4. All interactive touch targets `>=44px` height/width on mobile; compact sticky header (`<=25%` viewport).
-5. Tables collapse cleanly into stacked cards at `<=700px`; zero horizontal overflow at `390px` and `1440px`.
-6. `<noscript>` static emergency numbers fallback so core helplines remain visible even without JavaScript.
-7. Verified with Playwright desktop (`1440px`) + mobile (`390px`) screenshots (both light & dark themes) and `axe-core` accessibility scan (`0` violations).
+## 4. Non-Negotiable Hygiene (`web-craft-hygiene`)
+- Zero em-dashes (`\u2014`) across EN/DE UI, data, and docs.
+- `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs.
+- `>=44px` touch targets, `<=25%` mobile header height, `<=700px` table-to-card collapse, zero button text clipping, single sticky-header language switcher, and `0` `axe-core` WCAG violations.

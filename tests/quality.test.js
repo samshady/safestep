@@ -94,13 +94,14 @@ test('Verify zero AI meta-jargon phrases in user-facing copy', () => {
   );
 });
 
-test('Verify required fonts, noindex policy, and noscript emergency fallback in index.html', () => {
+test('Verify required fonts, DESIGN.md, noindex policy, and noscript emergency fallback in index.html', () => {
   const html = fs.readFileSync(path.resolve('index.html'), 'utf8');
   assert.ok(html.includes('Bricolage+Grotesque'), 'Missing Bricolage Grotesque font link');
-  assert.ok(html.includes('Inter'), 'Missing Inter font link');
-  assert.ok(html.includes('JetBrains+Mono'), 'Missing JetBrains Mono font link');
+  assert.ok(html.includes('IBM+Plex+Sans'), 'Missing IBM Plex Sans font link');
+  assert.ok(html.includes('IBM+Plex+Mono'), 'Missing IBM Plex Mono font link');
   assert.ok(html.includes('noindex, nofollow'), 'Missing noindex robots meta');
   assert.ok(html.includes('<noscript>') && html.includes('116 016'), 'Missing noscript emergency fallback');
+  assert.ok(fs.existsSync(path.resolve('DESIGN.md')), 'Missing project DESIGN.md');
   assert.ok(fs.existsSync(path.resolve('public/favicon.svg')), 'Missing public/favicon.svg');
   assert.ok(fs.existsSync(path.resolve('public/robots.txt')), 'Missing public/robots.txt');
   assert.ok(fs.existsSync(path.resolve('public/_headers')), 'Missing public/_headers');

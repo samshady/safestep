@@ -90,7 +90,7 @@ export const ChecklistView: React.FC<ChecklistViewProps> = ({
             aria-label="Readiness setup progress"
           >
             <div
-              className="h-full rounded-full transition-all duration-300"
+              className="h-full rounded-full transition-[width] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)]"
               style={{
                 width: `${percent}%`,
                 backgroundColor: 'var(--accent-teal)',

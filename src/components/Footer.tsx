@@ -25,7 +25,7 @@ export const Footer: React.FC<FooterProps> = ({
       }}
     >
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="flex flex-col gap-2 max-w-2xl">
+        <div className="flex flex-col gap-2 max-w-[65ch]">
           <div className="flex items-center gap-2.5 text-[var(--text-primary)] font-display font-bold text-lg">
             <SafeStepLogo isDark={isDark} className="w-7 h-7 shrink-0" />
             <span>

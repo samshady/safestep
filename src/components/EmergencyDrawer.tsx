@@ -77,14 +77,14 @@ export const EmergencyDrawer: React.FC<EmergencyDrawerProps> = ({
       aria-labelledby="emergency-drawer-title"
     >
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+        className="drawer-backdrop fixed inset-0 bg-black/60 backdrop-blur-xs"
         onClick={onClose}
         aria-hidden="true"
       />
 
       <div
         ref={dialogRef}
-        className="relative z-10 w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border p-5 sm:p-6 shadow-2xl"
+        className="drawer-panel relative z-10 w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border p-5 sm:p-6 shadow-2xl"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: 'var(--border-strong)',
