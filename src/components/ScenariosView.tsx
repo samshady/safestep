@@ -17,6 +17,7 @@ import {
   ShoppingBag,
   ArrowRight,
 } from 'lucide-react';
+import { SCENARIO_MEDIA } from '../data/scenarios';
 import type { ScenarioPlaybook } from '../data/scenarios';
 import type { SiteBundle } from '../i18n';
 
@@ -60,6 +61,7 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
   const { ui, scenarios, tools } = bundle;
   const activeScenario =
     scenarios.find((s) => s.id === selectedScenarioId) ?? scenarios[0];
+  const activeMedia = SCENARIO_MEDIA[activeScenario.id] ?? SCENARIO_MEDIA['walking-night'];
 
   const matchedTools = activeScenario.recommendedToolIds
     .map((id) => tools.find((t) => t.id === id))
@@ -115,14 +117,8 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
         <figure className="lg:col-span-5 m-0">
           <div className="editorial-plate">
             <img
-              src={
-                activeScenario.id === 'relationship-stalking' || activeScenario.id === 'giving-gift'
-                  ? './images/support-network.webp'
-                  : activeScenario.id === 'walking-night'
-                    ? './images/hero-walk.webp'
-                    : './images/travel-transit.webp'
-              }
-              alt="Editorial safety scene illustration"
+              src={activeMedia.src}
+              alt={activeMedia.alt}
               className="w-full h-auto block object-cover aspect-[16/10]"
             />
           </div>

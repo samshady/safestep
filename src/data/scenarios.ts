@@ -25,6 +25,50 @@ export interface ScenarioPlaybook {
   germanNote?: string;
 }
 
+export interface ScenarioMedia {
+  src: string;
+  alt: string;
+}
+
+export const SCENARIO_MEDIA: Record<string, ScenarioMedia> = {
+  'walking-night': {
+    src: './images/hero-walk.webp',
+    alt: 'Editorial illustration of a woman walking calmly along a softly lit European street at twilight',
+  },
+  nightlife: {
+    src: './images/scenario-nightlife.webp',
+    alt: 'Editorial illustration of two friends enjoying drinks at a warmly lit European bar table with a fabric drink cover in use',
+  },
+  'transit-rideshare': {
+    src: './images/travel-transit.webp',
+    alt: 'Editorial illustration of a woman waiting on a warmly lit German train platform as a commuter train arrives',
+  },
+  'solo-travel': {
+    src: './images/scenario-solo-travel.webp',
+    alt: 'Editorial illustration of a solo traveler inside a boutique European hotel room with a wedge doorstop secured under the door',
+  },
+  'home-apartment': {
+    src: './images/scenario-home-apartment.webp',
+    alt: 'Editorial illustration of a woman locking a panelled Altbau apartment door fitted with a peephole and security chain',
+  },
+  'running-driving': {
+    src: './images/scenario-running-driving.webp',
+    alt: 'Editorial illustration of a woman jogging alertly along a sunlit European riverside park trail with a bridge and parked car nearby',
+  },
+  'relationship-stalking': {
+    src: './images/support-network.webp',
+    alt: 'Editorial illustration of two friends talking calmly over tea at a warmly lit kitchen table',
+  },
+  'under-18': {
+    src: './images/scenario-under-18.webp',
+    alt: 'Editorial illustration of two teenage girls walking home together along a sunlit German street with a teal personal alarm clipped to a backpack strap',
+  },
+  'giving-gift': {
+    src: './images/scenario-giving-gift.webp',
+    alt: 'Editorial illustration of a friend sliding a thoughtfully wrapped kraft gift box tied with a teal ribbon across a cafe table',
+  },
+};
+
 export const SCENARIOS: ScenarioPlaybook[] = [
   {
     id: 'walking-night',

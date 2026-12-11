@@ -8,7 +8,7 @@ import path from 'node:path';
 const { EMERGENCY_CONTACTS, EVIDENCE_LAYERS, CORE_HABITS, ESD_PRINCIPLES, BYSTANDER_5DS } = await import(
   '../src/data/emergency.ts'
 );
-const { SCENARIOS } = await import('../src/data/scenarios.ts');
+const { SCENARIOS, SCENARIO_MEDIA } = await import('../src/data/scenarios.ts');
 const { SAFETY_TOOLS, TOOL_CATEGORIES } = await import('../src/data/tools.ts');
 const { CHECKLIST_GROUPS, CHECKLIST_ITEMS } = await import('../src/data/checklist.ts');
 const { GERMAN_LAW_ROWS, TRAVEL_AND_PRIVACY_RULES, DO_NOT_BUY_ITEMS, MYTH_FACT_CHECKS } = await import(
@@ -72,19 +72,38 @@ test('Every vetted tool carries a direct buy URL, local image, honest limitation
   }
 });
 
-test('All editorial WebP artwork assets exist in public/images/', () => {
+test('All editorial WebP artwork assets exist in public/images/ and every scenario has a unique image', () => {
   const requiredImages = [
     'hero-walk.webp',
     'evidence-training.webp',
     'gear-everyday.webp',
     'support-network.webp',
     'travel-transit.webp',
+    'scenario-nightlife.webp',
+    'scenario-solo-travel.webp',
+    'scenario-home-apartment.webp',
+    'scenario-running-driving.webp',
+    'scenario-under-18.webp',
+    'scenario-giving-gift.webp',
   ];
   for (const file of requiredImages) {
     const full = path.resolve('public/images', file);
     assert.ok(fs.existsSync(full), `Missing editorial image: ${file}`);
     assert.ok(fs.statSync(full).size > 5000, `Editorial image ${file} looks unexpectedly small/corrupt`);
   }
+
+  const seenSrcs = new Set();
+  for (const s of SCENARIOS) {
+    const media = SCENARIO_MEDIA[s.id];
+    assert.ok(media, `Missing SCENARIO_MEDIA entry for scenario "${s.id}"`);
+    assert.ok(media.alt.trim().length > 15, `Scenario "${s.id}" missing descriptive alt text`);
+    const rel = media.src.replace(/^\.\//, '');
+    const full = path.resolve('public', rel);
+    assert.ok(fs.existsSync(full), `Scenario "${s.id}" image missing on disk: ${full}`);
+    assert.ok(!seenSrcs.has(media.src), `Scenario "${s.id}" reuses duplicate image "${media.src}"`);
+    seenSrcs.add(media.src);
+  }
+  assert.strictEqual(seenSrcs.size, SCENARIOS.length, 'Every scenario must have its own unique image');
 });
 
 test('Emergency dial links are clean tel: URIs without spaces and core German helplines exist', () => {
