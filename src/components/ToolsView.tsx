@@ -4,11 +4,13 @@ import {
   Plane,
   ExternalLink,
   ShoppingBag,
+  PlayCircle,
   X,
 } from 'lucide-react';
-import type { ToolCategory, AgeRule } from '../data/tools';
+import type { ToolCategory, AgeRule, SafetyTool } from '../data/tools';
 import { formatUi } from '../i18n';
 import type { SiteBundle } from '../i18n';
+import { ToolDemoModal } from './ToolDemoModal';
 
 interface ToolsViewProps {
   bundle: SiteBundle;
@@ -21,6 +23,7 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ bundle }) => {
   const [under20Only, setUnder20Only] = useState(false);
   const [ageFilter, setAgeFilter] = useState<'all' | AgeRule>('all');
   const [query, setQuery] = useState('');
+  const [activeDemoTool, setActiveDemoTool] = useState<SafetyTool | null>(null);
 
   const filteredTools = useMemo(() => {
     return tools.filter((tool) => {
@@ -288,6 +291,21 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ bundle }) => {
               </div>
 
               <div className="px-5 pb-5 pt-2 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveDemoTool(tool)}
+                  data-testid={`how-it-works-${tool.id}`}
+                  className="tactile-btn w-full min-h-[44px] px-4 py-2.5 rounded-xl text-sm font-semibold gap-2 border text-center leading-snug cursor-pointer"
+                  style={{
+                    backgroundColor: 'var(--accent-teal-bg)',
+                    color: 'var(--accent-teal)',
+                    borderColor: 'var(--accent-teal-border)',
+                  }}
+                >
+                  <PlayCircle className="w-4 h-4 shrink-0" />
+                  <span>{ui['tl.howItWorks']}</span>
+                </button>
+
                 <a
                   href={tool.buyUrl}
                   target="_blank"
@@ -343,6 +361,12 @@ export const ToolsView: React.FC<ToolsViewProps> = ({ bundle }) => {
           </button>
         </div>
       )}
+
+      <ToolDemoModal
+        tool={activeDemoTool}
+        onClose={() => setActiveDemoTool(null)}
+        bundle={bundle}
+      />
     </div>
   );
 };

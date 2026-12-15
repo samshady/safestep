@@ -146,10 +146,17 @@ export const App: React.FC = () => {
     }
   }, [completedIds]);
 
-  // Double-Escape quick exit (when drawer is closed)
+  // Double-Escape quick exit (when no modal/drawer is open)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || emergencyOpen) return;
+      if (
+        e.key !== 'Escape' ||
+        emergencyOpen ||
+        e.defaultPrevented ||
+        document.querySelector('[role="dialog"][aria-modal="true"]')
+      ) {
+        return;
+      }
       const now = Date.now();
       if (now - lastEscTimeRef.current < 600) {
         handleQuickExit();

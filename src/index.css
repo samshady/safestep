@@ -207,6 +207,82 @@
       transform: translateY(16px) scale(0.97);
     }
   }
+
+  /* Calm, dignified mechanical demo motion (paused via .demo-paused or prefers-reduced-motion) */
+  .demo-svg .demo-move {
+    transition: transform 420ms var(--ease-out), opacity 300ms ease;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .demo-svg .demo-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: demo-ring-pulse 1.9s var(--ease-out) infinite;
+  }
+
+  .demo-svg .demo-ring-delay {
+    animation-delay: 0.65s;
+  }
+
+  .demo-svg .demo-blink {
+    animation: demo-strobe 1.1s ease-in-out infinite;
+  }
+
+  .demo-svg .demo-flow {
+    stroke-dasharray: 7 6;
+    animation: demo-dash 1.2s linear infinite;
+  }
+
+  .demo-svg .demo-float {
+    animation: demo-gentle-bob 2.1s ease-in-out infinite;
+  }
+
+  .demo-svg.demo-paused .demo-ring,
+  .demo-svg.demo-paused .demo-blink,
+  .demo-svg.demo-paused .demo-flow,
+  .demo-svg.demo-paused .demo-float {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes demo-ring-pulse {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scale(1.28);
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+@keyframes demo-strobe {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes demo-dash {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+@keyframes demo-gentle-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
 }
 
 .phase-badge-teal {

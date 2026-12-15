@@ -63,6 +63,14 @@ export const DE_BUNDLE: SiteBundle = {
     "tl.catch": "Hinweis:",
     "tl.empty.title": "Keine Artikel passen zu diesen Filtern",
     "tl.empty.btn": "Filter zurücksetzen",
+    "tl.howItWorks": "So funktioniert es",
+    "tl.demo.close": "Demonstration schließen",
+    "tl.demo.play": "Abspielen",
+    "tl.demo.pause": "Pause",
+    "tl.demo.stepLabel": "Schritte der Demonstration",
+    "tl.demo.stepHeading": "Schritt {n}: {title}",
+    "tl.demo.watchVideo": "Echte Demonstration ansehen",
+    "tl.demo.videoNote": "Öffnet sich extern auf YouTube, außerhalb von SafeStep.",
     "ch.h1": "Checkliste für die 5-Minuten-Einrichtung",
     "ch.lead": "Die schnellsten kostenlosen Anpassungen für Ihr Smartphone und Ihren Schlüsselbund. Haken Sie ab, was in Ihre Routine passt; alles bleibt auf diesem Gerät gespeichert.",
     "ch.print": "1-seitige Pocket-Karte ausdrucken",
@@ -885,7 +893,26 @@ export const DE_BUNDLE: SiteBundle = {
       "secondaryBuyLabel": "VHS-Gutschein",
       "secondaryBuyUrl": "https://gutscheine.vhs-hamburg.de/kursgutschein.html",
       "sourceUrl": "https://frauennotruf-muenchen.de/wen-do-selbstverteidigung-und-selbstbehauptung-fuer-frauen/",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "wendo",
+        "steps": [
+          {
+            "title": "Frühzeitig Grenzverletzungen erkennen",
+            "detail": "Bemerken Sie, wenn jemand zu nah herantritt, ein sanftes „Nein\" ignoriert oder Ihnen den Weg versperrt."
+          },
+          {
+            "title": "Eine deutliche Grenze setzen",
+            "detail": "Treten Sie fest auf, heben Sie die Handflächen offen und rufen Sie laut: „Halt! Lassen Sie mich in Ruhe!\", damit andere aufmerksam werden."
+          },
+          {
+            "title": "Sich aus einem Griff befreien und weggehen",
+            "detail": "Üben Sie, sich aus einem Handgelenk- oder Jackengriff in Richtung des Daumens herauszudrehen, und gehen Sie dann direkt zu anderen Menschen."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=WcHrnZuGtIE",
+        "videoLabel": "Bericht über einen WenDo-Kurs ansehen (SAT.1, DE)"
+      }
     },
     {
       "id": "nora-app",
@@ -906,7 +933,26 @@ export const DE_BUNDLE: SiteBundle = {
       "buyLabel": "nora herunterladen",
       "buyUrl": "https://www.nora-notruf.de/",
       "sourceUrl": "https://www.nora-notruf.de/",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "nora",
+        "steps": [
+          {
+            "title": "Ihre Telefonnummer vorab hinterlegen",
+            "detail": "Registrieren Sie sich einmal in ruhiger Atmosphäre mit Ihrer Mobilfunknummer und optionalen medizinischen Hinweisen."
+          },
+          {
+            "title": "Im Stillen auf 110 oder 112 tippen",
+            "detail": "Wählen Sie Polizei, Feuerwehr oder Rettungsdienst; nora übermittelt Ihren GPS-Standort automatisch, ohne dass ein Sprachgespräch nötig ist."
+          },
+          {
+            "title": "Kurze Chat-Abfragen beantworten",
+            "detail": "Tippen Sie auf kurze Schaltflächen oder tippen Sie leise, um der Leitstelle mitzuteilen, was gerade passiert."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=LCg3BuSszTo",
+        "videoLabel": "Einführung in die nora-App ansehen (DE)"
+      }
     },
     {
       "id": "kommgutheim-app",
@@ -927,7 +973,24 @@ export const DE_BUNDLE: SiteBundle = {
       "buyLabel": "KommGutHeim herunterladen",
       "buyUrl": "https://www.arrivesafe.app/",
       "sourceUrl": "https://www.arrivesafe.app/",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "kommgutheim",
+        "steps": [
+          {
+            "title": "Wählen Sie eine Vertrauensperson und beginnen Sie Ihren Weg",
+            "detail": "Wählen Sie vor dem Aufbruch einen vertrauenswürdigen Kontakt aus; die Live-Verfolgung ist nur für diese Tour aktiv."
+          },
+          {
+            "title": "Einen Check-in-Timer einstellen",
+            "detail": "Wenn Sie sich nicht mehr bewegen oder einen Check-in verpassen, fragt die App, ob es Ihnen gut geht."
+          },
+          {
+            "title": "Automatische Alarmierung oder sichere Ankunft",
+            "detail": "Tippen Sie an Ihrer Haustür auf „Angekommen\", um die Verfolgung zu beenden, oder lassen Sie den Timer Ihren letzten Standort senden."
+          }
+        ]
+      }
     },
     {
       "id": "safenow-app",
@@ -947,7 +1010,26 @@ export const DE_BUNDLE: SiteBundle = {
       "buyLabel": "SafeNow herunterladen",
       "buyUrl": "https://de.safenow.app/",
       "sourceUrl": "https://de.safenow.app/",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "safenow",
+        "steps": [
+          {
+            "title": "Erstellen Sie Ihre Helfergruppe",
+            "detail": "Fügen Sie Freunde oder Familienmitglieder hinzu und bitten Sie sie, in den Einstellungen die Priorisierung von Notfallbenachrichtigungen zu aktivieren."
+          },
+          {
+            "title": "Die Alarmtaste gedrückt halten",
+            "detail": "Drücken und halten Sie die SafeNow-Taste (oder tippen Sie auf eine SafeNow-Zone), wenn Sie sich unsicher fühlen."
+          },
+          {
+            "title": "Lauter Alarm übertönt Stummschaltung",
+            "detail": "Ausgewählte Freunde erhalten einen lauten Alarm sowie Ihren Live-Standort, selbst wenn ihr Telefon auf stumm geschaltet ist."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=WmaelQLLBXE",
+        "videoLabel": "Demonstration der SafeNow-App ansehen (DE)"
+      }
     },
     {
       "id": "vantamo-alarm",
@@ -969,7 +1051,26 @@ export const DE_BUNDLE: SiteBundle = {
       "secondaryBuyLabel": "idealo",
       "secondaryBuyUrl": "https://www.idealo.de/preisvergleich/OffersOfProduct/209733841_-alarm-schluesselanhaenger-led-blitz-vantamo.html",
       "sourceUrl": "https://www.faz.net/kaufkompass/quickcheck/taschenalarm-test/",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "pull-pin-alarm",
+        "steps": [
+          {
+            "title": "An der Außenseite Ihrer Tasche befestigen",
+            "detail": "Befestigen Sie es an einem Tragegurt oder einer Schlaufe am Gürtel, damit Sie es greifen können, ohne eine Tasche öffnen zu müssen."
+          },
+          {
+            "title": "Den oberen Metallstift herausziehen",
+            "detail": "Ein kräftiger Ruck aktiviert sowohl die Lautsprecher als auch ein blinkendes LED-Stroboskop, um schnell Aufmerksamkeit zu erregen."
+          },
+          {
+            "title": "Stift wieder einstecken, um den Alarm zu stoppen",
+            "detail": "Schieben Sie den Stift zurück, sobald Sie in Sicherheit sind, und laden Sie das Gerät auf, wenn die Batteriewarnleuchte blinkt."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=-qjHdyQAyfY",
+        "videoLabel": "Demonstration von Vantamo (Sound & Stroboskop) ansehen"
+      }
     },
     {
       "id": "schallwerk-alarm",
@@ -989,7 +1090,24 @@ export const DE_BUNDLE: SiteBundle = {
       "buyLabel": "Bei Otto kaufen",
       "buyUrl": "https://www.otto.de/p/schallwerk-taschenanhaenger-safetyplus-taschenalarm-130-db-mit-licht-fuer-frauen-jugendliche-senioren-130-db-alarm-stroboskop-und-taschenlampe-per-usb-c-aufladbar-S00FN07U/?variationId=SBJXIBK8DXTN",
       "sourceUrl": "https://www.otto.de/sport/?marke=schallwerk",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "pull-pin-alarm",
+        "steps": [
+          {
+            "title": "Greifbar am Schlüsselbund aufbewahren",
+            "detail": "Tragen Sie das kompakte Gerät an einem Reißverschluss eines Mantels oder an einem Taschenriemen, nicht tief vergraben am Boden einer Handtasche."
+          },
+          {
+            "title": "Den oberen Ring ziehen, um den Alarm auszulösen",
+            "detail": "Durch Herausziehen des Rings werden Sirene und Stroboskop aktiviert; die Seitentaste dient als Taschenlampe."
+          },
+          {
+            "title": "Ring wieder hineindrücken und aufladen",
+            "detail": "Klicken Sie den Ring zurück, um den Alarm zu stoppen, und laden Sie das Gerät alle paar Monate über USB-C auf."
+          }
+        ]
+      }
     },
     {
       "id": "resqme-whistle",
@@ -1011,7 +1129,26 @@ export const DE_BUNDLE: SiteBundle = {
       "secondaryBuyLabel": "resqme EU",
       "secondaryBuyUrl": "https://resqme.fr/product/sifflets-pour-la-vie/",
       "sourceUrl": "https://resqme.com/products/whistles-for-life",
-      "checkedDate": "08.12.2026"
+      "checkedDate": "08.12.2026",
+      "demo": {
+        "kind": "whistle",
+        "steps": [
+          {
+            "title": "An einem Jackenreißverschluss oder einem Lanyard befestigen",
+            "detail": "Keine Batterien und wasserfestes ABS-Kunststoffgehäuse sorgen dafür, dass es bei Regen, Schnee oder im Wasser funktioniert."
+          },
+          {
+            "title": "Drei kurze, kräftige Stöße ausstoßen",
+            "detail": "Drei laute Pfiffe sind das universelle Notsignal; drei Kammern tragen den Schall weiter als ein bloßer Ruf."
+          },
+          {
+            "title": "Pause machen und auf Antworten achten",
+            "detail": "Wiederholen Sie die Dreier-Signale alle Minute, damit Rettungskräfte oder Passanten Ihre Richtung orten können."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=JMeyklJLR8A",
+        "videoLabel": "Offiziellen resqme-Reichweitentest ansehen"
+      }
     },
     {
       "id": "switchbot-alarm",
@@ -1030,7 +1167,26 @@ export const DE_BUNDLE: SiteBundle = {
       "buyLabel": "SwitchBot EU",
       "buyUrl": "https://eu.switch-bot.com/de/products/switchbot-sicherheitsalarm",
       "sourceUrl": "https://www.iphone-ticker.de/switchbot-safety-alarm-taschenalarm-mit-wo-ist-unterstuetzung-265034/",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "switchbot-alarm",
+        "steps": [
+          {
+            "title": "Mit Apple „Wo ist?\" koppeln",
+            "detail": "Fügen Sie den Schlüsselanhänger in Apples Funktion „Wo ist?\" hinzu, um verlorene Schlüssel oder Taschen über ein iPhone zu orten."
+          },
+          {
+            "title": "Zweimal drücken für einen vorgetäuschten Anruf",
+            "detail": "Drücken Sie die Taste zweimal leise, um Ihr Telefon klingeln zu lassen und einen einfachen Vorwand zu schaffen, um wegzugehen."
+          },
+          {
+            "title": "Stift ziehen für die volle Sirenenlautstärke",
+            "detail": "Bei unmittelbarer Gefahr ziehen Sie den Stift heraus, um den lauten Alarm und das blinkende LED-Licht zu aktivieren."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=9m9MmpUliI8",
+        "videoLabel": "Testbericht zur SwitchBot-Alarmfunktion ansehen (DE)"
+      }
     },
     {
       "id": "ko-stop-scrunchie",
@@ -1050,7 +1206,24 @@ export const DE_BUNDLE: SiteBundle = {
       "buyLabel": "Bei KO STOP kaufen",
       "buyUrl": "https://www.ko-stop.de/products/4in1-getraenkeschutz-scrunchie-drink-cover",
       "sourceUrl": "https://www.ko-stop.de/products/4in1-getraenkeschutz-scrunchie-drink-cover",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "scrunchie",
+        "steps": [
+          {
+            "title": "Am Handgelenk oder im Haar tragen",
+            "detail": "Die gefaltete Abdeckung verbirgt sich in einem gewöhnlichen Stoff-Haargummi mit einer kleinen, versteckten Reißverschlusstasche."
+          },
+          {
+            "title": "Aufklappen und über den Rand ziehen",
+            "detail": "Ziehen Sie die elastische Abdeckung heraus und ziehen Sie sie fest über jede Standard-Tasse oder jedes Glas mit einem Durchmesser von 6 bis 9 cm."
+          },
+          {
+            "title": "Einen Strohhalm durch den Schlitz schieben",
+            "detail": "Trinken Sie durch die mittige Öffnung und behalten Sie Ihr Getränk dabei im Blick oder holen Sie sich ein neues."
+          }
+        ]
+      }
     },
     {
       "id": "tiiwee-door-wedge",
@@ -1072,7 +1245,26 @@ export const DE_BUNDLE: SiteBundle = {
       "secondaryBuyLabel": "2er-Pack bei Amazon.de",
       "secondaryBuyUrl": "https://www.amazon.de/dp/B07R7VMKL6",
       "sourceUrl": "https://www.idealo.de/preisvergleich/ProductCategory/14455F7358232.html",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "door-wedge",
+        "steps": [
+          {
+            "title": "Einschalten und unter die Tür schieben",
+            "detail": "Schalten Sie den seitlichen Schalter ein und schieben Sie den Gummikeil fest unter eine nach innen öffnende Tür."
+          },
+          {
+            "title": "Tür drückt gegen die Stahlplatte",
+            "detail": "Wenn jemand die Tür von außen öffnet, verkeilt sich die Unterseite am Metallplättchen."
+          },
+          {
+            "title": "Tür wird blockiert und Sirene heult",
+            "detail": "Die Reibung wirkt dem Druck entgegen, während der integrierte Alarm schrillt; treten Sie ihn im Brandfall einfach beiseite."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=4iq020FKJeg",
+        "videoLabel": "Demonstration des Alarm-Türkeils ansehen"
+      }
     },
     {
       "id": "addalock-travel-lock",
@@ -1093,7 +1285,26 @@ export const DE_BUNDLE: SiteBundle = {
       "secondaryBuyLabel": "idealo",
       "secondaryBuyUrl": "https://www.idealo.de/preisvergleich/Liste/123270340/addalock.html",
       "sourceUrl": "https://hoteltechreport.com/de/news/hotel-door-locks-for-travellers",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "addalock",
+        "steps": [
+          {
+            "title": "Die Haken in den Türrahmen einhängen",
+            "detail": "Öffnen Sie die Tür und haken Sie die silbernen Plattenhaken in das Loch der Schließplatte ein."
+          },
+          {
+            "title": "Tür über die Platte schließen",
+            "detail": "Schließen Sie die Tür so, dass die Metallstange genau in die Lücke passt und der Riegel einrastet."
+          },
+          {
+            "title": "Roten Griff zum Verriegeln einhaken",
+            "detail": "Haken Sie den roten Griff in das Loch der Platte ein; Ersatz-Zutrittskarten können die Tür nicht öffnen."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=77PeXBz1OOE",
+        "videoLabel": "Offizielle Installationsdemonstration von Addalock ansehen"
+      }
     },
     {
       "id": "analog-peephole",
@@ -1114,7 +1325,24 @@ export const DE_BUNDLE: SiteBundle = {
       "secondaryBuyLabel": "Nur Abdeckung (2,60 €)",
       "secondaryBuyUrl": "https://belger-sicherheitstechnik.de/abdeckkappe-tuerspion-2200",
       "sourceUrl": "https://www.anwalt.de/rechtstipps/video-tuerklingeln-und-ueberwachungskameras-im-mehrfamilienhaus-was-ist-erlaubt-278698.html",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "peephole",
+        "steps": [
+          {
+            "title": "Innenklappe geschlossen halten",
+            "detail": "Die schwenkbare Sichtschutzabdeckung verhindert, dass Personen von außen hineinsehen oder Licht im Inneren erkennen."
+          },
+          {
+            "title": "Klappe vor dem Öffnen anheben",
+            "detail": "Schwenken Sie die Messingabdeckung leise beiseite, wenn die Türklingel läutet, anstatt die Tür sofort zu öffnen."
+          },
+          {
+            "title": "Den breiten 200°-Flur scannen",
+            "detail": "Prüfen Sie die Ecken und den Bereich neben dem Türrahmen, bevor Sie den Riegel lösen; da keine Kamera vorhanden ist, besteht kein Risiko im Sinne der DSGVO."
+          }
+        ]
+      }
     },
     {
       "id": "resqme-car-tool",
@@ -1136,7 +1364,26 @@ export const DE_BUNDLE: SiteBundle = {
       "secondaryBuyLabel": "Lifehammer PLUS",
       "secondaryBuyUrl": "https://www.idealo.de/preisvergleich/OffersOfProduct/212548272_-safety-hammer-plus-mit-gurtschneider-und-quick-click-system-lifehammer.html",
       "sourceUrl": "https://resqme.com/resqme-qa-does-the-resqme-tool-work-on-all-car-windows/",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "car-escape",
+        "steps": [
+          {
+            "title": "Bügel abziehen, um Gurte zu durchtrennen",
+            "detail": "Schieben Sie die Schlüsselring-Schlaufe ab, um die geschützte Klinge freizulegen, und schneiden Sie einen blockierten Gurt schräg durch."
+          },
+          {
+            "title": "Schwarze Spitze in eine Ecke drücken",
+            "detail": "Drücken Sie die schwarze Federkuppe fest gegen eine untere Ecke einer Seitenscheibe aus Einscheibensicherheitsglas (ESG)."
+          },
+          {
+            "title": "Feder-Mechanismus zerschlägt das Glas",
+            "detail": "Der versteckte Stahlspike löst automatisch aus und fährt zurück; drücken Sie die zerbrochenen Glasscherben nach außen."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=vud2eZKJfH4",
+        "videoLabel": "Offizielle resqme-Demonstration ansehen"
+      }
     },
     {
       "id": "compact-torch",
@@ -1157,7 +1404,26 @@ export const DE_BUNDLE: SiteBundle = {
       "secondaryBuyLabel": "Amazon.de",
       "secondaryBuyUrl": "https://www.amazon.de/dp/B0D2HHTZVF",
       "sourceUrl": "https://budgetlightforum.com/t/review-wurkkos-fc11c-now-with-519a-and-buck-driver/224659",
-      "checkedDate": "08.12.2026"
+      "checkedDate": "08.12.2026",
+      "demo": {
+        "kind": "torch",
+        "steps": [
+          {
+            "title": "4-Klick-Sperre in Taschen verwenden",
+            "detail": "Klicken Sie den seitlichen Schalter viermal, um das Gerät in einer Tasche zu sperren, und viermal erneut, um es zu entsperren."
+          },
+          {
+            "title": "Taste gedrückt halten für konstante Helligkeit",
+            "detail": "Der geregelte Buck-Konverter hält den 1.200-Lumen-Lichtstrahl stabil, anstatt dass die Helligkeit schnell nachlässt."
+          },
+          {
+            "title": "Vorausleuchten und über USB-C aufladen",
+            "detail": "Beleuchten Sie dunkle Eingänge, Wege und Rücksitze im Auto frühzeitig; schließen Sie das Gerät über USB-C zum Aufladen an."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=YDompEFLTHE",
+        "videoLabel": "Testbericht zum Wurkkos FC11C-Lichtstrahl ansehen"
+      }
     },
     {
       "id": "shokz-openrun",
@@ -1178,7 +1444,26 @@ export const DE_BUNDLE: SiteBundle = {
       "secondaryBuyLabel": "Shokz DE",
       "secondaryBuyUrl": "https://de.shokz.com/products/openrun",
       "sourceUrl": "https://de.shokz.com/products/openrun",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "open-ear",
+        "steps": [
+          {
+            "title": "Polster vor den Ohren platzieren",
+            "detail": "Haken Sie das Band hinter Ihrem Kopf ein, sodass die Schallwandler auf Ihren Wangenknochen liegen und nicht in Ihren Ohren."
+          },
+          {
+            "title": "Klangübertragung erfolgt über Knochenleitung",
+            "detail": "Sanfte Vibrationen leiten Musik oder Podcasts an das Innenohr weiter, während Ihre Gehörgänge frei bleiben."
+          },
+          {
+            "title": "Schritte, Fahrräder und Autos hören",
+            "detail": "Halten Sie die Lautstärke auf ruhigen Straßen moderat, damit sich nähernde Personen und Fahrzeuge wahrgenommen werden."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=EE-jcUPCpMc",
+        "videoLabel": "Testbericht zu Shokz OpenRun für Läufer ansehen"
+      }
     },
     {
       "id": "garmin-inreach",
@@ -1197,7 +1482,26 @@ export const DE_BUNDLE: SiteBundle = {
       "buyLabel": "Auf idealo vergleichen",
       "buyUrl": "https://www.idealo.de/preisvergleich/OffersOfProduct/201860921_-inreach-mini-2-schwarz-garmin.html",
       "sourceUrl": "https://www.smartphone-ratgeber.de/vergleich/satellite-messaging-am-smartphone-notrufe-ohne-mobilfunk",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "satellite-sos",
+        "steps": [
+          {
+            "title": "Senkrecht befestigen mit freier Sicht zum Himmel",
+            "detail": "Befestigen Sie es an der Schultergurt-Schlaufe Ihres Rucksacks, damit die Antenne eine Verbindung zu Iridium-Satelliten herstellen kann."
+          },
+          {
+            "title": "Schutzkappe öffnen und SOS-Taste gedrückt halten",
+            "detail": "Heben Sie die Schutzabdeckung an und halten Sie die SOS-Taste 3 Sekunden lang gedrückt, um Ihre GPS-Koordinaten außerhalb des Mobilfunknetzes zu senden."
+          },
+          {
+            "title": "Rund um die Uhr Textnachrichten an Garmin Response senden",
+            "detail": "Tauschen Sie kurze bidirektionale Satellitennachrichten mit den Koordinatoren aus, bis lokale Rettungskräfte bei Ihnen eintreffen."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=TShthtuNp1w",
+        "videoLabel": "Echten Garmin-SOS-Testanruf ansehen"
+      }
     },
     {
       "id": "ballistol-jet",
@@ -1218,7 +1522,26 @@ export const DE_BUNDLE: SiteBundle = {
       "secondaryBuyLabel": "Übungsspray (Inert)",
       "secondaryBuyUrl": "https://www.cop-shop.de/de/product/tw1000-trainingsspray-man-inert-jet-40-ml-5779",
       "sourceUrl": "https://www.dm.de/p/d/2974352/ballistol-tierabwehrspray-jet",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "jet-spray",
+        "steps": [
+          {
+            "title": "Grifftechnik mit einem Übungsgerät trainieren",
+            "detail": "Halten Sie die Dose aufrecht, wobei der Daumen unter der federbelasteten Sicherheitskappe liegt; niemals den Zeigefinger verwenden."
+          },
+          {
+            "title": "Kappe öffnen und auf 2 bis 4 m zielen",
+            "detail": "Drücken Sie die Kappe mit dem Daumen nach oben; der schmale Flüssigkeitsstrahl schneidet besser durch den Wind als ein Nebelstrahl."
+          },
+          {
+            "title": "Kurzer Stoß, dann seitlich ausweichen",
+            "detail": "Feuern Sie einen kurzen Stoß gegen ein aggressives Tier ab, weichen Sie seitlich aus und entfernen Sie sich sofort."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=L_5-kYfzht4",
+        "videoLabel": "Test: Nebelstrahl vs. Flüssigkeitsstrahl ansehen (DE)"
+      }
     },
     {
       "id": "perfecta-cs-ptb",
@@ -1239,7 +1562,26 @@ export const DE_BUNDLE: SiteBundle = {
       "secondaryBuyLabel": "PW Store",
       "secondaryBuyUrl": "https://www.pw-store.de/produkte/selbstschutz/pfefferspray/2.1902/perfecta-stop-attack-cs-spray.html",
       "sourceUrl": "https://dejure.org/gesetze/WaffG/3.html",
-      "checkedDate": "07.12.2026"
+      "checkedDate": "07.12.2026",
+      "demo": {
+        "kind": "cs-spray",
+        "steps": [
+          {
+            "title": "PTB-Prüfzeichen und Mitführbestimmungen prüfen",
+            "detail": "In Deutschland ab 14 Jahren legal, jedoch verboten bei Veranstaltungen, Demonstrationen, in Zügen und im Ausland."
+          },
+          {
+            "title": "Grenze des kurzen 2-m-Kegels beachten",
+            "detail": "CS-Tränengas verteilt sich als breiter Nebel; prüfen Sie die Windrichtung, damit es nicht zurückgeweht wird."
+          },
+          {
+            "title": "Kurzer Stoß und sofortiges Verlassen des Ortes",
+            "detail": "Nur in echter Notwehr (§ 32 StGB) verwenden, dann sofort an einen sicheren Ort begeben und die 110 anrufen."
+          }
+        ],
+        "videoUrl": "https://www.youtube.com/watch?v=SrC345iWWfg",
+        "videoLabel": "CS-Spray-Reichweitentest ansehen (DE)"
+      }
     }
   ],
   "checklistGroups": [

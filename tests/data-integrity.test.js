@@ -172,3 +172,24 @@ test('EN and DE i18n bundles have matching UI keys and identical dataset counts'
   assert.strictEqual(DE_BUNDLE.myths.length, EN_BUNDLE.myths.length);
   assert.strictEqual(DE_BUNDLE.doNotBuy.length, EN_BUNDLE.doNotBuy.length);
 });
+
+test('Every tool in SAFETY_TOOLS, EN_BUNDLE, and DE_BUNDLE has a valid 3-step demo and optional HTTPS video link', () => {
+  for (const [label, list] of [
+    ['SAFETY_TOOLS', SAFETY_TOOLS],
+    ['EN_BUNDLE.tools', EN_BUNDLE.tools],
+    ['DE_BUNDLE.tools', DE_BUNDLE.tools],
+  ]) {
+    for (const tool of list) {
+      assert.ok(tool.demo && tool.demo.kind, `${label}.${tool.id} missing demo.kind`);
+      assert.ok(Array.isArray(tool.demo.steps) && tool.demo.steps.length === 3, `${label}.${tool.id} must have 3 demo steps`);
+      for (const s of tool.demo.steps) {
+        assert.ok(s.title.trim().length > 3, `${label}.${tool.id} has empty demo step title`);
+        assert.ok(s.detail.trim().length > 10, `${label}.${tool.id} has empty demo step detail`);
+      }
+      if (tool.demo.videoUrl) {
+        assert.ok(tool.demo.videoUrl.startsWith('https://'), `${label}.${tool.id} videoUrl must be https://`);
+        assert.ok(tool.demo.videoLabel && tool.demo.videoLabel.trim().length > 3, `${label}.${tool.id} missing videoLabel`);
+      }
+    }
+  }
+});

@@ -374,6 +374,30 @@ def run_suite() -> None:
                     assert_no_overflow(mpage, tag)
                     assert_no_button_clipping(mpage, tag)
                     assert_axe_clean(mpage, tag)
+
+                # Interactive How It Works demo modal check on mobile (DE + Escape guard)
+                mpage.get_by_role("button", name="Tools", exact=True).click()
+                mpage.wait_for_timeout(120)
+                mpage.get_by_test_id("how-it-works-vantamo-alarm").click()
+                mpage.wait_for_timeout(180)
+                demo_dialog = mpage.get_by_role("dialog")
+                assert demo_dialog.is_visible(), f"Demo modal should open on {vp_width}"
+                demo_svg = demo_dialog.locator('svg[role="img"]')
+                assert demo_svg.is_visible(), "Demo SVG diagram must render"
+                svg_box = demo_svg.bounding_box()
+                assert svg_box is not None and svg_box["height"] >= 130, (
+                    f"Demo SVG must not be squished inside flex modal on {vp_width}: {svg_box}"
+                )
+                demo_dialog.get_by_role("button", name="2", exact=True).click()
+                demo_dialog.get_by_role("button", name="3", exact=True).click()
+                assert demo_dialog.get_by_role("button", name="3", exact=True).get_attribute("aria-pressed") == "true"
+                assert_no_overflow(mpage, f"mobile-{vp_width}-demo-modal")
+                assert_no_button_clipping(mpage, f"mobile-{vp_width}-demo-modal")
+                assert_axe_clean(mpage, f"mobile-{vp_width}-demo-modal")
+                mpage.keyboard.press("Escape")
+                mpage.wait_for_timeout(150)
+                assert not demo_dialog.is_visible(), "Escape must close How It Works modal"
+                assert "127.0.0.1" in mpage.url, "Closing demo modal with Escape must not trigger quick exit"
                 mctx.close()
             browser.close()
             print("✔ Mobile 360px & 390px full EN + DE sweeps pass zero overflow, zero button clipping, collapsed table cards, and axe-core")
