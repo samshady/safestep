@@ -28,11 +28,13 @@
 
 ## 3. Motion & Tactile Physics (`emil-design-eng`)
 - `--ease-out`: `cubic-bezier(0.23, 1, 0.32, 1)` for tactile buttons (`160ms`), icon swaps (`180ms`, never from `scale(0)`), segmented sliding thumbs (`200ms`), and progress widths (`250ms`, never `transition-all`).
-- `--ease-drawer`: `cubic-bezier(0.32, 0.72, 0, 1)` (`260ms`) via `@starting-style` for the Emergency Drawer entrance.
+- `--ease-drawer`: `cubic-bezier(0.32, 0.72, 0, 1)` (`260ms`) via `@starting-style` for modal/drawer entrances (`EmergencyDrawer.tsx`, `ToolDemoModal.tsx`).
+- Interactive 3-step SVG gear demos (`ToolDemoIllustration.tsx`) use calm CSS animations (`.demo-ring`, `.demo-blink`, `.demo-flow`, `.demo-float`), start paused under `prefers-reduced-motion: reduce`, and adapt to both daylight and dark themes via CSS tokens.
 - Hover lifts wrapped in `@media (hover: hover)` so touch screens never stick in lifted states.
 - Full `@media (prefers-reduced-motion: reduce)` override.
 
 ## 4. Non-Negotiable Hygiene (`web-craft-hygiene`)
 - Zero em-dashes (`\u2014`) across EN/DE UI, data, and docs.
 - `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs.
+- Scrollable `flex-col` modals (`max-h-[92vh] overflow-y-auto`) mark media/diagram containers and sections `shrink-0` so inner SVGs never collapse vertically on 360px phones (enforced by a `>=130px` SVG bounding-box E2E check).
 - `>=44px` touch targets, `<=25%` mobile header height, `<=700px` table-to-card collapse, zero button text clipping, single sticky-header language switcher, and `0` `axe-core` WCAG violations.
