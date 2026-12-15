@@ -18,7 +18,7 @@ export const DE_BUNDLE: SiteBundle = {
     "hdr.theme.toLight": "In den Tagesmodus wechseln",
     "hdr.lang.switch": "Switch language to English",
     "ov.h1": "Was Frauen in Deutschland tatsächlich sicherer macht.",
-    "ov.lead": "Evidenzbasierte Gewohnheiten, kostenlose deutsche SOS-Tools, klare Rechtslage und geprüfte Ausrüstung, die Sie direkt erwerben können. Die Verantwortung für Gewalt liegt immer beim Täter; dieser Leitfaden verbessert lediglich Ihre Chancen.",
+    "ov.lead": "Praktische Gewohnheiten, kostenlose deutsche Notfall-Hilfsmittel, klare Rechtsinformationen und geprüfte Ausrüstung, die Sie direkt erwerben können. Gewalt liegt immer in der Verantwortung des Täters; diese Maßnahmen verschaffen Ihnen mehr Handlungsoptionen.",
     "ov.cta.situation": "Situation wählen",
     "ov.cta.gear": "Ausrüstung kaufen",
     "ov.cta.setup": "5-Min-Setup",
@@ -32,7 +32,7 @@ export const DE_BUNDLE: SiteBundle = {
     "ov.source": "Quelle:",
     "ov.bka.badge": "BKA-Daten Deutschland 2025",
     "ov.bka.h2": "Das größte Risiko geht oft von einem Partner oder Ex-Partner aus",
-    "ov.bka.body": "Im Jahr 2025 waren 142.830 Frauen und Mädchen in Deutschland von Partnerschaftsgewalt betroffen; 130 der 209 Opfer häuslicher Tötungsdelikte wurden von einem Partner oder Ex-Partner getötet. Schlüsselanhänger-Gadgets lösen dieses Problem nicht. Die Kenntnis der Nummer 116 016 (die auch Freunde berät) und das Vorhandensein einer vertrauenswürdigen Kontaktperson hingegen schon.",
+    "ov.bka.body": "Im Jahr 2025 waren in Deutschland 142.830 Frauen und Mädchen von Partnerschaftsgewalt betroffen. Von 209 Opfern häuslicher Tötungsdelikte wurden 130 von einem Partner oder Ex-Partner getötet. Schlüsselanhänger-Gadgets lösen dieses Problem nicht. Die Kenntnis der Nummer 116 016 (die auch Freunde berät) und die Benennung einer vertrauenswürdigen Kontaktperson hingegen schon.",
     "ov.bka.guide": "Leitfaden gegen Stalking und für den Ausstieg",
     "ov.bka.call": "116 016 anrufen",
     "ov.habits.h2": "Drei tägliche Gewohnheiten",
@@ -70,7 +70,7 @@ export const DE_BUNDLE: SiteBundle = {
     "ch.progress": "{done} von {total} erledigt ({pct}%)",
     "ch.privacy": "Nur auf diesem Gerät gespeichert. Nichts verlässt Ihren Browser.",
     "law.h1": "Deutsches Recht, Fallstricke und Mythen-Check",
-    "law.lead": "Englische Sicherheitslisten vermischen oft US- und deutsches Recht oder empfehlen verbotene Schlüsselanhänger-Waffen. Alle nachfolgenden Informationen wurden anhand deutscher Gesetze (WaffG, StGB, BMG, TDDDG) und veröffentlichter Tests vom Dezember 2026 geprüft. Allgemeine Informationen, keine Rechtsberatung.",
+    "law.lead": "Englischsprachige Sicherheitslisten vermischen regelmäßig US-amerikanisches und deutsches Recht oder empfehlen illegale Schlüsselanhänger-Waffen. Jeder der folgenden Einträge wurde anhand deutscher Gesetze (WaffG, StGB, BMG, TDDDG) sowie veröffentlichter Tests im Dezember 2026 geprüft. Dies sind allgemeine Informationen, keine Rechtsberatung.",
     "law.table.h2": "Kauf, Mitführen und Verwendung in Deutschland",
     "law.col.item": "Artikel",
     "law.col.status": "Rechtsstatus",
@@ -83,9 +83,9 @@ export const DE_BUNDLE: SiteBundle = {
     "em.sub": "Direktwahl-Links und Optionen für stille Notrufe. Speichern Sie diese noch heute in Ihren Telefon-Favoriten.",
     "em.call": "Anrufen",
     "em.web": "Website",
-    "em.tip": "Tipp: Drücken Sie außerhalb dieses Dialogfelds zweimal die Esc-Taste, um die Website schnell zu verlassen.",
+    "em.tip": "Tastatur-Kurzbefehl am Computer: Drücken Sie außerhalb dieses Fensters zweimal die Esc-Taste, um direkt zu wetter.de zu wechseln.",
     "ft.badge": "Geprüft im Dez. 2026",
-    "ft.note": "Allgemeine Informationen, zusammengestellt aus deutschen Gesetzen, polizeilichen Präventionshinweisen, veröffentlichten Studien und Shop-Prüfungen in Deutschland vom Dezember 2026. Keine Rechtsberatung. Keine Konten, Cookies oder Tracking.",
+    "ft.note": "Geprüft anhand deutscher Gesetze, polizeilicher Präventionsempfehlungen, veröffentlichter Studien und deutscher Ladenpreise im Dezember 2026. Dies sind allgemeine Informationen, keine Rechtsberatung. Keine Benutzerkonten, keine Cookies und kein Tracking.",
     "ft.print": "Pocket-Karte ausdrucken",
     "pr.title": "SafeStep: Taschenreferenz zur persönlichen Sicherheit (Deutschland)",
     "pr.s1": "1. Wichtige Nummern & stille Hilfe",
@@ -118,7 +118,7 @@ export const DE_BUNDLE: SiteBundle = {
     },
     {
       "id": "hilfetelefon",
-      "name": "Hilfetelefon „Gewalt gegen Frauen\"",
+      "name": "Hilfetelefon „Gewalt gegen Frauen“",
       "number": "116 016",
       "telHref": "tel:116016",
       "availability": "Rund um die Uhr, kostenlos, anonym, in 18 Sprachen",
@@ -162,7 +162,7 @@ export const DE_BUNDLE: SiteBundle = {
       "verdict": "Stärkste Evidenz",
       "phase": "teal",
       "summary": "Deutsche WenDo-Kurse (25 € bis 98 €) vermitteln, wie man Druck frühzeitig erkennt, klare verbale Grenzen setzt und sich körperlich befreit.",
-      "evidence": "In einer randomisierten Studie mit 893 Studentinnen (NEJM 2015) senkte Empowerment-Selbstverteidigung die Zahl vollendeter Vergewaltigungen um 46 % und die Zahl der Versuche um 63 % innerhalb eines Jahres. Eine Überprüfung aus dem Jahr 2025 bestätigte diese Ergebnisse.",
+      "evidence": "In einer randomisierten Studie mit 893 Studentinnen (NEJM 2015) senkte Empowerment-Selbstverteidigung die Zahl vollendeter Vergewaltigungen um 46 % und versuchter Vergewaltigungen um 63 % innerhalb eines Jahres. Eine integrative PubMed-Übersichtsarbeit aus dem Jahr 2025 bestätigte dieses Muster.",
       "sourceLabel": "NEJM-Studie (PubMed)",
       "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/26061837/?dopt=Abstract"
     },
@@ -171,7 +171,7 @@ export const DE_BUNDLE: SiteBundle = {
       "title": "Kostenlose Telefon-Einrichtung und eine reale Kontaktperson",
       "verdict": "Kostenlos, funktioniert überall",
       "phase": "sky",
-      "summary": "Registrieren Sie die stille Notfall-App nora, aktivieren Sie den SOS-Notruf auf Ihrem Handy, speichern Sie die Nummern von Heimwegtelefon und 116 016 und vereinbaren Sie eine Rückmeldung bei einer Freundin.",
+      "summary": "Registrieren Sie die Notfall-App „nora“, aktivieren Sie den SOS-Notruf Ihres Telefons und speichern Sie die Nummern 116 016 sowie das „Heimwegtelefon“. Vereinbaren Sie mit einer Freundin oder einem Freund eine Rückmeldung (Check-in).",
       "evidence": "Die schwerwiegendste Gewalt geht von einem Partner oder Ex-Partner aus, nicht von Fremden. Schlüsselanhänger-Gadgets lösen dieses Problem nicht; die Kenntnis der Nummer 116 016 und das Vorhandensein einer vertrauenswürdigen Person hingegen schon.",
       "sourceLabel": "BKA-Bericht (Nov. 2026)",
       "sourceUrl": "https://www.bka.de/DE/Presse/Listenseite_Pressemitteilungen/2026/Presse2026/261124_PM_BLB_HG_GgF.html"
@@ -181,7 +181,7 @@ export const DE_BUNDLE: SiteBundle = {
       "title": "Lärm, Licht und physische Barrieren",
       "verdict": "Überall legal",
       "phase": "amber",
-      "summary": "Ein lauter Schlüsselanhänger-Alarm, der außen an der Tasche befestigt wird, eine helle Taschenlampe für dunkle Wege, ein Türkeil für Hotelzimmer und eine Stoffabdeckung für Getränke.",
+      "summary": "Befestigen Sie einen lauten Schlüsselanhänger-Alarm außen an Ihrer Tasche und nehmen Sie eine kleine Taschenlampe für dunkle Wege mit. Ergänzen Sie das auf Reisen um einen Türkeil und eine Stoffabdeckung für Getränke.",
       "evidence": "Die deutsche Polizei (polizei-beratung.de, Polizei NRW) rät, dass Täter Licht, Lärm und Zeugen meiden. Sie empfehlen einen Schrillalarm statt Waffen.",
       "sourceLabel": "Polizei-Beratung",
       "sourceUrl": "https://www.polizei-beratung.de/themen-und-tipps/gewalt/gewalt-unterwegs/"
@@ -191,8 +191,8 @@ export const DE_BUNDLE: SiteBundle = {
       "title": "Pfefferspray und eingeschränkte Ausrüstung",
       "verdict": "Hohe Kompromisse",
       "phase": "rose",
-      "summary": "Tierabwehrspray ist in Deutschland legal zu kaufen, doch die deutsche Polizei rät vom Mitführen ab; zudem erfordert es Übung, es bei Wind präzise zu zielen.",
-      "evidence": "Studien des US National Institute of Justice zur Polizeiarbeit ergaben, dass Pfefferspray das Verletzungsrisiko für Beamte selbst um 21 bis 39 % erhöhte, oft weil das Spray zurück in ihre Augen geweht wurde.",
+      "summary": "Tierabwehrspray ist in Deutschland legal käuflich erwerbbar, doch die Polizei rät vom Mitführen ab. Das Zielen bei Wind erfordert Übung.",
+      "evidence": "Eine Untersuchung des US-amerikanischen National Institute of Justice ergab, dass Pfefferspray das Verletzungsrisiko für Polizeibeamte um 21 bis 39 % erhöhte, hauptsächlich weil der Sprühnebel zurück in ihre Augen geweht wurde.",
       "sourceLabel": "NIJ-Forschung",
       "sourceUrl": "https://nij.ojp.gov/topics/articles/pepper-spray-research-insights-effects-and-effectiveness-have-curbed-its-appeal"
     }
@@ -211,19 +211,19 @@ export const DE_BUNDLE: SiteBundle = {
     {
       "title": "Werkzeuge griffbereit halten und einmal testen",
       "lead": "Ein Alarm am Boden einer Tasche ist nutzlos.",
-      "detail": "Befestigen Sie den Alarm an einem äußeren Riemen oder Schlüsselbund und ziehen Sie einmal im Freien bei Tageslicht die Sicherung, um zu wissen, wie fest man ziehen muss."
+      "detail": "Befestigen Sie den Alarm an einem äußeren Tragegurt oder Schlüsselbund. Ziehen Sie im Freien bei Tageslicht einmal den Sicherungsstift heraus, um zu wissen, wie viel Kraft dafür nötig ist."
     }
   ],
   "esdPrinciples": [
     {
       "title": "1. Frühzeitig aufmerksam werden",
-      "lead": "Achten Sie darauf, wie jemand auf ein kleines „Nein\" reagiert.",
+      "lead": "Achten Sie darauf, wie jemand auf ein kleines „Nein“ reagiert.",
       "detail": "Personen, die eine höfliche Grenze ignorieren oder versuchen, Sie von Ihren Freunden zu trennen, signalisieren Ihnen, dass Sie jetzt gehen sollten."
     },
     {
       "title": "2. Laut und deutlich sprechen",
       "lead": "Kurze Befehle ziehen Blicke auf sich.",
-      "detail": "Sagen Sie laut genug, dass Passanten aufmerksam werden: „Stopp. Machen Sie einen Schritt zurück.\" oder „Lassen Sie mich in Ruhe!\"."
+      "detail": "Sagen Sie laut genug, dass Passanten aufmerksam werden: „Stopp. Machen Sie einen Schritt zurück.“ oder „Lassen Sie mich in Ruhe!“."
     },
     {
       "title": "3. Zum Licht und zu Menschen gehen",
@@ -260,12 +260,12 @@ export const DE_BUNDLE: SiteBundle = {
     {
       "title": "Verzögern",
       "lead": "Fragen Sie nach, sobald der Belästiger weg ist.",
-      "detail": "Fragen Sie: „Geht es Ihnen gut? Soll ich Sie bis zur nächsten Haltestelle begleiten?\""
+      "detail": "Nachfragen: „Geht es Ihnen gut? Ich kann Sie bis zur nächsten Haltestelle begleiten.“"
     },
     {
       "title": "Direkt eingreifen",
       "lead": "Nur wenn es körperlich sicher ist.",
-      "detail": "Halten Sie es kurz („Lassen Sie sie in Ruhe\"), verzichten Sie auf Diskussionen und richten Sie Ihre Aufmerksamkeit direkt auf die belästigte Person."
+      "detail": "Halten Sie es kurz („Lassen Sie sie in Ruhe“), verzichten Sie auf Diskussionen und richten Sie Ihre Aufmerksamkeit direkt auf die belästigte Person."
     }
   ],
   "scenarios": [
@@ -310,7 +310,7 @@ export const DE_BUNDLE: SiteBundle = {
         },
         {
           "lead": "Alarm betätigen und schreien",
-          "detail": "Betätigen Sie den Schrillalarm dort, wo Menschen ihn hören können, und rufen Sie „Stopp! Lassen Sie mich in Ruhe!\", während Sie Distanz schaffen."
+          "detail": "Betätigen Sie den Schrillalarm dort, wo Menschen ihn hören können, und rufen Sie „Stopp! Lassen Sie mich in Ruhe!“, während Sie Distanz schaffen."
         },
         {
           "lead": "110 anrufen oder über nora chatten",
@@ -351,8 +351,8 @@ export const DE_BUNDLE: SiteBundle = {
           "detail": "Nehmen Sie keine offenen Getränke von Fremden an. Getränkedeckel sind eine zusätzliche Barriere, aber keine Garantie, und sie passen nicht auf 1-Liter-Maßkrüge."
         },
         {
-          "lead": "Ignorieren Sie negative Drogentests (Teststreifen).",
-          "detail": "Studien haben gezeigt, dass Untersetzer- und Armbandtests 100 % des Ketamins und 31 bis 69 % von GHB nicht erkennen. Ein negativer Teststreifen beweist niemals, dass ein Getränk sicher ist."
+          "lead": "Verlassen Sie sich nicht auf negative Drogentest-Streifen.",
+          "detail": "Eine Studie von ScienceDirect aus dem Jahr 2023 ergab, dass Tests mit Untersetzern 100 % des Ketamins und 31 bis 69 % von GHB nicht erkannten. Ein negativer Streifen beweist niemals, dass ein Getränk sicher ist."
         },
         {
           "lead": "Beenden Sie ein unangenehmes Date frühzeitig.",
@@ -361,12 +361,12 @@ export const DE_BUNDLE: SiteBundle = {
       ],
       "ifOff": [
         {
-          "lead": "Fragen Sie an der Bar: „Ist Luisa hier?\"",
-          "detail": "In über 500 deutschen Lokalen werden Mitarbeiter darin geschult, Sie diskret in einen sicheren Raum zu bringen, einen Freund anzurufen oder ein Taxi zu bestellen, wenn sie diese Frage hören."
+          "lead": "Fragen Sie an der Bar: „Ist Luisa hier?“",
+          "detail": "Über 500 deutsche Lokale schulen ihr Personal darin, diesen Satz zu erkennen. Sie bringen Sie diskret in einen ruhigen Raum, rufen eine Freundin oder einen Freund an oder bestellen ein Taxi."
         },
         {
           "lead": "Behandeln Sie plötzlichen Schwindel als Notfall.",
-          "detail": "Wenn Ihnen ungewöhnlich schwindelig oder übel wird, deutlich schneller, als es Ihre Getränke erklären könnten –, suchen Sie sofort eine Freundin oder einen Mitarbeiter auf und rufen Sie die 112."
+          "detail": "Wenn Ihnen schwindelig wird oder Sie sich krank fühlen, weit schneller, als es Ihre Getränke erklären könnten, suchen Sie sofort eine Freundin, einen Freund oder das Personal auf. Rufen Sie unverzüglich die 112 an."
         },
         {
           "lead": "Suchen Sie bei Verdacht auf K.-o.-Tropfen schnell eine Notaufnahme auf.",
@@ -379,7 +379,7 @@ export const DE_BUNDLE: SiteBundle = {
         "nora-app",
         "vantamo-alarm"
       ],
-      "germanNote": "„Ist Luisa hier?\" ist in über 500 deutschen Bars und Clubs bekannt. Selbst in nicht gelisteten Lokalen hilft es, dem Barkeeper zu sagen: „Ich fühle mich bei dieser Person nicht sicher; darf ich hinter der Bar warten?\""
+      "germanNote": "„Ist Luisa hier?“ ist in über 500 deutschen Bars und Clubs bekannt. Selbst in nicht gelisteten Lokalen hilft es, dem Barkeeper zu sagen: „Ich fühle mich bei dieser Person nicht sicher; darf ich hinter der Bar warten?“"
     },
     {
       "id": "transit-rideshare",
@@ -394,7 +394,7 @@ export const DE_BUNDLE: SiteBundle = {
         },
         {
           "lead": "Prüfen Sie das Fahrzeug, bevor Sie einsteigen.",
-          "detail": "Vergleichen Sie zunächst Kennzeichen, Modell und den Namen des Fahrers in Apps wie Uber, Bolt oder FreeNow. Fragen Sie: „Wen holen Sie ab?\", anstatt Ihren Namen zu nennen."
+          "detail": "Vergleichen Sie zunächst Kennzeichen, Modell und den Namen des Fahrers in Apps wie Uber, Bolt oder FreeNow. Fragen Sie: „Wen holen Sie ab?“, anstatt Ihren Namen zu nennen."
         },
         {
           "lead": "Verzichten Sie in Fernzügen auf Pfeffersprays.",
@@ -435,7 +435,7 @@ export const DE_BUNDLE: SiteBundle = {
         "vantamo-alarm",
         "wendo-course"
       ],
-      "germanNote": "PTB-CS-Sprays sind in deutschen Fernzügen und an Bahnhöfen gemäß § 42b WaffG verboten. Personenalarmgeräte und nora unterliegen keinen Einschränkungen im öffentlichen Nahverkehr."
+      "germanNote": "Fernzüge und große Bahnhöfe sind gemäß § 42b WaffG waffenfreie Zonen. Ein Schlüsselanhänger-Alarm und die App „nora“ unterliegen keinerlei Einschränkungen im öffentlichen Verkehr."
     },
     {
       "id": "solo-travel",
@@ -602,7 +602,7 @@ export const DE_BUNDLE: SiteBundle = {
         "shokz-openrun",
         "ballistol-jet"
       ],
-      "germanNote": "Achten Sie auf die Markierung in der Ecke jeder Autoscheibe: Nur „Verbundglas\" / „ESG\" lässt sich mit einem Feder-Körner-Schläger zertrümmern."
+      "germanNote": "Achten Sie auf die Markierung in der Ecke jeder Autoscheibe: Nur „Verbundglas“ / „ESG“ lässt sich mit einem Feder-Körner-Schläger zertrümmern."
     },
     {
       "id": "relationship-stalking",
@@ -617,21 +617,21 @@ export const DE_BUNDLE: SiteBundle = {
         },
         {
           "lead": "Überprüfen Sie gemeinsame Konten von einem sicheren Gerät aus.",
-          "detail": "Prüfen Sie „Wo ist?\", die Standortfreigabe von Google, gemeinsame Apple-IDs, Kalender und Auto-Apps. Ändern Sie Passwörter unter Verwendung der Zwei-Faktor-Authentifizierung."
+          "detail": "Prüfen Sie „Wo ist?“, die Standortfreigabe von Google, gemeinsame Apple-IDs, Kalender und Auto-Apps. Ändern Sie Passwörter unter Verwendung der Zwei-Faktor-Authentifizierung."
         },
         {
-          "lead": "Beantragen Sie eine kostenlose Auskunftssperre (§ 51 BMG).",
-          "detail": "Ihr örtliches Einwohnermeldeamt kann bei glaubhafter Gefahr die Abfrage Ihrer Adresse im Melderegister für zwei Jahre kostenlos sperren."
+          "lead": "Beantragen Sie eine kostenlose Adresssperre (Auskunftssperre, § 51 BMG).",
+          "detail": "In Deutschland kann normalerweise jede Person Ihre Adresse beim Einwohnermeldeamt erfragen. Bei glaubhaften Bedrohungen sperrt Ihr Einwohnermeldeamt diese Abfragen für zwei Jahre kostenlos."
         }
       ],
       "during": [
         {
-          "lead": "Behalten Sie Warnungen vor unbekannten Trackern aktiviert.",
-          "detail": "iOS 17.5+ und Android 6+ warnen Sie automatisch, wenn ein unbekannter AirTag oder Tracker sich mit Ihnen bewegt."
+          "lead": "Aktivieren Sie Warnmeldungen für versteckte Bluetooth-Tracker.",
+          "detail": "Stalker verstecken manchmal einen münzgroßen Bluetooth-Tracker (wie einen Apple AirTag, Samsung SmartTag oder Tile) in einem Mantel, einer Tasche oder einem Auto, um Ihren Standort zu verfolgen. iPhones (iOS 17.5+) und Android-Smartphones (Android 6+) warnen Sie automatisch, wenn sich ein fremder Tracker gemeinsam mit Ihnen bewegt."
         },
         {
-          "lead": "Erstellen Sie einen Plan, bevor Sie einen Tracker deaktivieren.",
-          "detail": "Wenn Sie den Tracker eines Stalkers sofort deaktivieren, merken Sie ihm an, dass Sie ihn gefunden haben. Rufen Sie zuerst die 116 016 oder die Polizei an."
+          "lead": "Entnehmen Sie die Batterie des Trackers nicht sofort.",
+          "detail": "Wenn eine Warnmeldung erscheint, führt das Deaktivieren des Trackers dazu, dass sein Signal verschwindet und die Person gewarnt wird, dass Sie ihn gefunden haben. Fahren Sie nicht nach Hause; rufen Sie die 116 016 oder die 110 an (oder begeben Sie sich zur nächsten Polizeidienststelle), damit dies sicher dokumentiert werden kann."
         },
         {
           "lead": "Führen Sie ein datiertes Protokoll außerhalb ihrer Geräte.",
@@ -640,8 +640,8 @@ export const DE_BUNDLE: SiteBundle = {
       ],
       "ifOff": [
         {
-          "lead": "Nutzen Sie „Beenden\" oder drücken Sie zweimal die Esc-Taste.",
-          "detail": "Tippen Sie auf „Beenden\" in der oberen Leiste oder drücken Sie zweimal die Escape-Taste, um direkt zu wetter.de zu gelangen."
+          "lead": "Verlassen Sie diese Seite schnell, wenn jemand hereinkommt.",
+          "detail": "Drücken Sie am Computer zweimal die Escape-Taste, um direkt zu wetter.de zu gelangen. Nutzen Sie am Smartphone eine andere App oder schließen Sie den Tab und verwenden Sie den Inkognito-Modus, falls jemand Ihren Browserverlauf überprüft."
         },
         {
           "lead": "Senden Sie stumm eine Nachricht an die 110 über nora.",
@@ -657,7 +657,63 @@ export const DE_BUNDLE: SiteBundle = {
         "tiiwee-door-wedge",
         "wendo-course"
       ],
-      "germanNote": "BKA-Zahlen 2025: 142.830 Frauen und Mädchen in Deutschland erlitten Gewalt durch einen Partner oder Ex-Partner; 130 der 209 Opfer häuslicher Tötungsdelikte wurden von einem Partner oder Ex-Partner getötet."
+      "germanNote": "Gemäß dem deutschen Gewaltschutzgesetz können Zivilgerichte schnell einstweilige Anordnungen erlassen und einen gewalttätigen Partner aus einer gemeinsamen Wohnung verweisen, selbst wenn dieser im Mietvertrag steht."
+    },
+    {
+      "id": "active-threat",
+      "shortTitle": "Akute Gefahr",
+      "title": "Verfolgt, in die Enge getrieben, festgehalten oder gewaltsames Eindringen",
+      "summary": "Wenn jemand nicht von Ihnen ablässt, Sie ohne Ihre Zustimmung berührt, Ihren Fluchtweg blockiert oder versucht, sich gewaltsam Zutritt zu verschaffen.",
+      "icon": "alert-octagon",
+      "before": [
+        {
+          "lead": "Das Ziel ist die Flucht, niemals der Sieg in einem Kampf.",
+          "detail": "Forschung zu körperlicher Gegenwehr (Ullman 2007; Senn et al., NEJM 2015) zeigt, dass laute verbale Gegenwehr und entschlossene körperliche Verteidigung vollendete Übergriffe reduzieren, wenn sie mit einer sofortigen Flucht kombiniert werden."
+        },
+        {
+          "lead": "Beenden Sie die Verfolgung noch vor Ihrer Haustür.",
+          "detail": "Wenn jemand Ihr Tempo hält oder hinter Ihnen abbiegt, wechseln Sie die Straßenseite oder gehen Sie direkt in ein offenes Geschäft, eine Tankstelle oder ein belebtes Lokal. Führen Sie die Person niemals zu Ihrem Wohnhaus oder in ein leeres Treppenhaus."
+        },
+        {
+          "lead": "Identifizieren Sie jede Person an Ihrer Tür, bevor Sie aufschließen.",
+          "detail": "Prüfen Sie zunächst durch den Türspion oder über die Gegensprechanlage. Wenn ein Fremder über die Gegensprechanlage Zutritt zum Haus begehrt und eine Lieferung behauptet, die Sie nicht bestellt haben, lassen Sie ihn nicht ins Treppenhaus."
+        }
+      ],
+      "during": [
+        {
+          "lead": "Tat laut benennen und eine bestimmte Person ansprechen",
+          "detail": "Wenn jemand Sie begrabscht, festhält oder in die Enge treibt, schreien Sie die Person an („Lassen Sie mich in Ruhe! Hände weg!“) und weisen Sie auf eine bestimmte Person hin („Sie in der blauen Jacke, rufen Sie die 110!“). Die Ansprache einer konkreten Person durchbricht die Passanten-Lähmung."
+        },
+        {
+          "lead": "Lösen Sie den Alarm aus, befreien Sie sich aus dem Griff und rennen Sie weg.",
+          "detail": "Wenn jemand Sie festhält, drehen Sie sich ruckartig in Richtung seines Daumens (die schwächste Seite eines Griffs), lösen Sie den Alarm aus und bewegen Sie sich auf Lichtquellen oder Personal zu. Wenn Sie eingesperrt sind und keinen Ausweg haben, schlagen Sie hart auf verwundbare Stellen (Nase, Augen, Schienbein, Fußrücken, Genitalien), um sich einen Fluchtweg zu bahnen."
+        },
+        {
+          "lead": "Blockieren Sie eine gewaltsam geöffnete Tür mit Ihrem Körpergewicht und rufen Sie dann die 110 an.",
+          "detail": "Wenn jemand die Tür zu Ihrer Wohnung aufdrückt oder ein Bein dazwischen stellt, stemmen Sie sich mit Schulter und Hüfte tief gegen die Tür und rufen Sie laut um Hilfe („Hilfe, Polizei!“). Falls die Person dennoch eindringt, verschließen Sie sich in einem anderen Raum oder begeben Sie sich an ein Fenster/einen Balkon und rufen Sie die 110 an oder nutzen Sie den stillen Chat in der App „nora“."
+        }
+      ],
+      "ifOff": [
+        {
+          "lead": "Erstarrung ist ein Reflex und niemals Ihre Schuld.",
+          "detail": "Gemäß § 177 StGB („Nein heißt Nein“) und § 184i StGB (Begrapschen) liegt eine Straftat bereits dann vor, wenn jemand gegen Ihren erkennbaren Willen handelt, unabhängig davon, ob Sie geschrien oder sich gewehrt haben."
+        },
+        {
+          "lead": "Notwehr ist rechtmäßig (§ 32 StGB).",
+          "detail": "Das deutsche Notwehrrecht erlaubt die Anwendung der notwendigen Gewalt, um einen gegenwärtigen, rechtswidrigen Angriff auf Sie sofort zu stoppen. Beenden Sie die Gegenwehr, sobald die Bedrohung endet und Sie flüchten können."
+        },
+        {
+          "lead": "Rufen Sie die 110 an und sichern Sie Beweise, bevor Sie sich waschen.",
+          "detail": "Beim Delikt des Begrapschens (§ 184i StGB) gilt eine Frist von drei Monaten für die Stellung eines Strafantrags. Deutsche Krankenhäuser bieten zudem eine vertrauliche Beweissicherung („Spurensicherung ohne Anzeige“) an, sodass Sie später entscheiden können; rufen Sie die 116 016 für kostenlose Beratung rund um die Uhr an."
+        }
+      ],
+      "recommendedToolIds": [
+        "wendo-course",
+        "nora-app",
+        "vantamo-alarm",
+        "tiiwee-door-wedge"
+      ],
+      "germanNote": "Prüfung nach deutschem Recht: Unerwünschte sexuelle Berührungen (Begrapschen) sind eine Straftat gemäß § 184i StGB (Frist für Strafantrag: 3 Monate). Das gewaltsame Eindringen in eine Wohnung stellt Hausfriedensbruch dar (§ 123 StGB). Verhältnismäßige Notwehr während eines laufenden Angriffs ist durch § 32 StGB (Notwehr) geschützt."
     },
     {
       "id": "under-18",
@@ -672,7 +728,7 @@ export const DE_BUNDLE: SiteBundle = {
         },
         {
           "lead": "Vermeiden Sie verbotene Smartwatches mit Abhörfunktion.",
-          "detail": "Kinderuhren mit Sprachüberwachung oder „Babyphone\"-Funktionen sind in Deutschland seit 2017 verboten (§ 8 TDDDG). GPS-Tracking allein ist zulässig."
+          "detail": "Kinderuhren mit Sprachüberwachung oder „Babyphone“-Funktionen sind in Deutschland seit 2017 verboten (§ 8 TDDDG). GPS-Tracking allein ist zulässig."
         },
         {
           "lead": "Kennen Sie die tatsächlichen deutschen Altersgrenzen.",
@@ -699,8 +755,8 @@ export const DE_BUNDLE: SiteBundle = {
           "detail": "Erklären Sie Kindern klar, dass vertrauenswürdige Erwachsene niemals Kinder um Hilfe oder Mitfahrgelegenheiten bitten, und dass es immer erlaubt ist, laut auf sich aufmerksam zu machen."
         },
         {
-          "lead": "Weisen Sie auf lokale „Notinseln\" hin.",
-          "detail": "Zeigen Sie, welche Bäckereien oder Geschäfte entlang des Schulwegs das „Notinsel\"-Sicherheits-Schild anbringen."
+          "lead": "Weisen Sie auf lokale „Notinseln“ hin.",
+          "detail": "Zeigen Sie, welche Bäckereien oder Geschäfte entlang des Schulwegs das „Notinsel“-Sicherheits-Schild anbringen."
         },
         {
           "lead": "Prüfen Sie das Frauennachttaxi ab 14 Jahren.",
@@ -728,7 +784,7 @@ export const DE_BUNDLE: SiteBundle = {
         },
         {
           "lead": "Verzichten Sie auf Schlüsselanhänger-Sets als Spielerei.",
-          "detail": "Auf Marktplätzen angebotene „Selbstverteidigungssets\" enthalten oft illegale Schlagringe in Katzenohren-Form oder nicht gekennzeichnete Sprays. Wählen Sie stattdessen ein bewährtes, legales Produkt."
+          "detail": "Auf Marktplätzen angebotene „Selbstverteidigungssets“ enthalten oft illegale Schlagringe in Katzenohren-Form oder nicht gekennzeichnete Sprays. Wählen Sie stattdessen ein bewährtes, legales Produkt."
         },
         {
           "lead": "Passen Sie das Geschenk an ihre Woche an.",
@@ -755,7 +811,7 @@ export const DE_BUNDLE: SiteBundle = {
           "detail": "Kaufen Sie keine Gadgets zur Abwehr von Fremden und stellen Sie den Partner nicht zur Rede. Rufen Sie selbst die Hilfetelefon-Nummer 116 016 an: Dort beraten Fachleute Freunde dazu, wie sie sicher helfen können."
         },
         {
-          "lead": "Akzeptieren Sie ein „Nein\" zu Sprays.",
+          "lead": "Akzeptieren Sie ein „Nein“ zu Sprays.",
           "detail": "Viele Menschen möchten kein Pfefferspray bei sich tragen. Drängen Sie niemals dazu."
         }
       ],
@@ -907,7 +963,7 @@ export const DE_BUNDLE: SiteBundle = {
       "ageRule": "any",
       "legalBadge": "Überall legal",
       "summary": "Wiederaufladbare Sirene mit zwei Lautsprechern und Zugstift sowie integrierter Lampe. Das beste Preis-Leistungs-Verhältnis bei Alarmgeräten.",
-      "watchOutFor": "Unabhängige Tests messen bei als „130 dB\" beworbenen Alarmen in der Realität etwa 86 bis 90 dB in 1 m Entfernung.",
+      "watchOutFor": "Unabhängige Tests messen bei als „130 dB“ beworbenen Alarmen in der Realität etwa 86 bis 90 dB in 1 m Entfernung.",
       "buyLabel": "Bei Amazon.de kaufen",
       "buyUrl": "https://www.amazon.de/dp/B0CRSDHQ9P",
       "secondaryBuyLabel": "idealo",
@@ -968,9 +1024,9 @@ export const DE_BUNDLE: SiteBundle = {
       "legalEverywhere": true,
       "flightSafe": true,
       "ageRule": "any",
-      "legalBadge": "Apple „Wo ist?\"",
-      "summary": "Schlüsselbund-Sirene plus Apple „Wo ist?\"-Ortung und Doppelklick-Funktion zur Simulation eines eingehenden Anrufs.",
-      "watchOutFor": "Mit 39,99 € überteuert; „Wo ist?\" erfordert ein iPhone, und Automatisierungen benötigen ein Hub-Gerät.",
+      "legalBadge": "Apple „Wo ist?“",
+      "summary": "Schlüsselbund-Sirene plus Apple „Wo ist?“-Ortung und Doppelklick-Funktion zur Simulation eines eingehenden Anrufs.",
+      "watchOutFor": "Mit 39,99 € überteuert; „Wo ist?“ erfordert ein iPhone, und Automatisierungen benötigen ein Hub-Gerät.",
       "buyLabel": "SwitchBot EU",
       "buyUrl": "https://eu.switch-bot.com/de/products/switchbot-sicherheitsalarm",
       "sourceUrl": "https://www.iphone-ticker.de/switchbot-safety-alarm-taschenalarm-mit-wo-ist-unterstuetzung-265034/",
@@ -1200,7 +1256,7 @@ export const DE_BUNDLE: SiteBundle = {
     {
       "id": "home-travel",
       "title": "Tür und nächtliche Fortbewegung",
-      "subtitle": "Schnelle, mietersichere Überprüfungen."
+      "subtitle": "Schnelle Checks, die auch in Mietwohnungen erlaubt sind."
     },
     {
       "id": "network",
@@ -1234,7 +1290,7 @@ export const DE_BUNDLE: SiteBundle = {
       "id": "watch-fall-detection",
       "group": "phone",
       "timeEstimate": "1 Min.",
-      "lead": "Stellen Sie die Sturzerkennung der Apple Watch auf „Immer aktiv\" (falls Sie eine tragen)",
+      "lead": "Stellen Sie die Sturzerkennung der Apple Watch auf „Immer aktiv“ (falls Sie eine tragen)",
       "detail": "Zwischen 18 und 55 Jahren ist sie standardmäßig nur während des Trainings aktiv. Durch Drücken der Seitentaste wird ein Signalton ausgelöst, selbst bei stummgeschaltetem Gerät; nutzen Sie den Schieberegler auf dem Display für einen diskreten Anruf."
     },
     {
@@ -1290,22 +1346,22 @@ export const DE_BUNDLE: SiteBundle = {
       "id": "check-unknown-trackers",
       "group": "network",
       "timeEstimate": "1 Min.",
-      "lead": "Lassen Sie Warnmeldungen für unbekannte Tracker aktiviert (iOS 17.5+ / Android 6+)",
-      "detail": "Falls eine AirTag-Warnung eines Stalkers erscheint, wenden Sie sich an die 116 016 oder die Polizei, bevor Sie sie deaktivieren, um Ihre Sicherheit zu gewährleisten."
+      "lead": "Aktivieren Sie Warnmeldungen für versteckte Bluetooth-Tracker (AirTag, SmartTag, Tile).",
+      "detail": "Jemand kann einen münzgroßen Bluetooth-Tracker in eine Tasche, einen Mantel oder ein Auto schmuggeln, um Ihren Standort zu verfolgen. iPhones (iOS 17.5+) und Android-Smartphones (Android 6+) warnen Sie automatisch; erscheint eine Warnmeldung, rufen Sie die 116 016 oder die 110 an, bevor Sie die Batterie entfernen, damit Sie die Person nicht warnen."
     },
     {
       "id": "agree-trusted-contact",
       "group": "network",
       "timeEstimate": "2 Min.",
       "lead": "Vereinbaren Sie mit einer Freundin einen Check-in-Text oder einen Rettungscode",
-      "detail": "Ein vorher vereinbartes Codewort bedeutet: „Ruf mich mit einem Vorwand an, damit ich sofort gehen kann.\""
+      "detail": "Ein vorher vereinbartes Codewort bedeutet: „Ruf mich mit einem Vorwand an, damit ich sofort gehen kann.“"
     },
     {
       "id": "note-auskunftssperre",
       "group": "network",
       "timeEstimate": "1 Min.",
-      "lead": "Wissen Sie, dass es eine kostenlose Auskunftssperre (§ 51 BMG) gibt",
-      "detail": "Bei glaubhaften Stalking- oder Bedrohungen durch den Partner kann das Einwohnermeldeamt Adressabfragen für zwei Jahre kostenlos sperren."
+      "lead": "Kostenlose Adresssperre kennen (Auskunftssperre, § 51 BMG)",
+      "detail": "Bei glaubhaften Stalking- oder Partnerschaftsbedrohungen sperrt Ihr örtliches Einwohnermeldeamt für zwei Jahre kostenlos den Zugriff auf Ihre deutsche Adresse im Melderegister."
     }
   ],
   "lawRows": [
@@ -1318,7 +1374,7 @@ export const DE_BUNDLE: SiteBundle = {
       "mainRisk": "Kann in unmittelbarer Nähe die eigenen Ohren schädigen."
     },
     {
-      "item": "Tierabwehrspray (OC-Tierabwehrspray)",
+      "item": "Tierabwehrspray (OC-Spray)",
       "status": "Außerhalb des WaffG (nur zur Tierabwehr)",
       "statusTone": "amber",
       "age": "Keine gesetzliche Altersgrenze (Geschäfte können 14+ oder 18+ festlegen)",
@@ -1326,12 +1382,12 @@ export const DE_BUNDLE: SiteBundle = {
       "mainRisk": "Der Einsatz gegen Personen außerhalb echter Notwehr (§ 32 StGB) kann eine Strafverfolgung nach § 224 StGB nach sich ziehen. Wind kann das Spray zurück ins eigene Gesicht wehen."
     },
     {
-      "item": "PTB-geprüftes CS- / Reizgasspray",
+      "item": "PTB-geprüftes Tränengas-/Reizstoffspray (CS)",
       "status": "Legale Waffe (kein Kleiner Waffenschein erforderlich)",
       "statusTone": "amber",
       "age": "Ab 14 Jahren (§ 3 Abs. 2 WaffG)",
-      "carryLimits": "Maximale Reichweite 2 m. Verboten bei öffentlichen Veranstaltungen (§ 42 WaffG) sowie in Fernzügen und an Bahnhöfen (§ 42b WaffG).",
-      "mainRisk": "Geringe Reichweite und strikte Zugverbote machen es für Pendler unpraktisch. Gleiche Regeln nach § 224 StGB bei Missbrauch."
+      "carryLimits": "Begrenzt auf eine Sprühreichweite von 2 m. Verboten bei öffentlichen Veranstaltungen (§ 42 WaffG) sowie in Fernzügen und an großen Bahnhöfen (§ 42b WaffG).",
+      "mainRisk": "Die geringe Reichweite und die strengen Verbote in Zügen machen es für Pendler unpraktisch. Missbrauch kann strafrechtlich gemäß § 224 StGB verfolgt werden."
     },
     {
       "item": "Kontakt-Elektroschocker (PTB-geprüft)",
@@ -1350,7 +1406,7 @@ export const DE_BUNDLE: SiteBundle = {
       "mainRisk": "Erfordert praktisches Training, um hilfreich zu sein; Missbrauch kann dennoch zu Strafverfolgung nach § 224 StGB führen."
     },
     {
-      "item": "Farbmarkierungsspray („Schlumpf-Spray\")",
+      "item": "Farbmarkierungsspray („Schlumpf-Spray“)",
       "status": "Rechtliche Grauzone",
       "statusTone": "amber",
       "age": "Keine Altersangabe",
@@ -1370,12 +1426,12 @@ export const DE_BUNDLE: SiteBundle = {
       "status": "Wird üblicherweise als gewöhnlicher Regenschirm behandelt.",
       "statusTone": "amber",
       "age": "Keine Beschränkung",
-      "carryLimits": "Als Waffe vermarktete Modelle wurden beschlagnahmt. „Kampf-Regenschirme\" (Schlagstock-Regenschirme) sind gemäß § 42a verboten.",
+      "carryLimits": "Als Waffe vermarktete Modelle wurden beschlagnahmt. „Kampf-Regenschirme“ (Schlagstock-Regenschirme) sind gemäß § 42a verboten.",
       "mainRisk": "Kosten zwischen 70 und 270 € und sind ohne entsprechende Ausbildung kaum wirksam."
     },
     {
       "item": "Schreckschuss- bzw. Gaswaffe (PTB-Prüfung)",
-      "status": "Zum Führen ist ein „Kleiner Waffenschein\" erforderlich.",
+      "status": "Zum Führen ist ein „Kleiner Waffenschein“ erforderlich.",
       "statusTone": "rose",
       "age": "Ab 18 Jahren",
       "carryLimits": "Das Führen ohne die erforderliche Erlaubnis (in Berlin 92 €) ist eine Straftat. Auch mit Erlaubnis ist das Mitführen bei öffentlichen Veranstaltungen verboten.",
@@ -1393,11 +1449,11 @@ export const DE_BUNDLE: SiteBundle = {
     },
     {
       "title": "Heimliche Tonaufzeichnung (§ 201 StGB)",
-      "detail": "Die heimliche Aufzeichnung eines privaten Gesprächs ist in Deutschland eine Straftat. Dies betrifft auch „Sicherheits-Schmuck\", der im Hintergrund Tonaufnahmen macht (z. B. ResQ)."
+      "detail": "Die heimliche Aufzeichnung eines privaten Gesprächs ist in Deutschland eine Straftat. Dies betrifft auch „Sicherheits-Schmuck“, der im Hintergrund Tonaufnahmen macht (z. B. ResQ)."
     },
     {
       "title": "Kinder-Smartwatches (§ 8 TDDDG)",
-      "detail": "Kinderuhren mit Funktionen zur Fernüberwachung, „Voice Monitoring\" oder „Babyphone\"-Modus sind in Deutschland seit 2017 verboten. Die reine GPS-Ortung ist hingegen legal."
+      "detail": "Kinderuhren mit Funktionen zur Fernüberwachung, „Voice Monitoring“ oder „Babyphone“-Modus sind in Deutschland seit 2017 verboten. Die reine GPS-Ortung ist hingegen legal."
     }
   ],
   "doNotBuy": [
@@ -1408,7 +1464,7 @@ export const DE_BUNDLE: SiteBundle = {
     },
     {
       "title": "Pfeffersprays von AliExpress oder Temu",
-      "reason": "Importe ohne deutsches PTB-Prüfzeichen oder die Kennzeichnung „Tierabwehrgerät\" sind bereits durch den bloßen Besitz verbotene Waffen.",
+      "reason": "Importe ohne deutsches PTB-Prüfzeichen oder die Kennzeichnung „Tierabwehrgerät“ sind bereits durch den bloßen Besitz verbotene Waffen.",
       "statute": "WaffG Anlage 2, Abschnitt 1, Nr. 1.3.5"
     },
     {
@@ -1422,12 +1478,12 @@ export const DE_BUNDLE: SiteBundle = {
       "statute": "Verbot nach dem WaffG (seit 2008)"
     },
     {
-      "title": "Teleskopschlagstöcke und „Kampf-Regenschirme\" (Schlagstock-Regenschirme)",
+      "title": "Teleskopschlagstöcke und „Kampf-Regenschirme“ (Schlagstock-Regenschirme)",
       "reason": "Das Führen von ausziehbaren Schlagstöcken in der Öffentlichkeit ist illegal.",
       "statute": "§ 42a WaffG"
     },
     {
-      "title": "Marktplatz-Angebote: „Selbstverteidigungs-Schlüsselanhänger-Sets\"",
+      "title": "Marktplatz-Angebote: „Selbstverteidigungs-Schlüsselanhänger-Sets“",
       "reason": "Günstige Sets enthalten oft eine Mischung aus illegalen Katzenohr-Ringen, Stachelvorrichtungen und nicht gekennzeichneten Sprays. Jedes einzelne Teil muss für sich genommen legal sein.",
       "statute": "Mehrere Verstöße gegen das WaffG"
     },
@@ -1438,21 +1494,21 @@ export const DE_BUNDLE: SiteBundle = {
     },
     {
       "title": "Schreckschuss- oder Gaswaffen",
-      "reason": "Das Führen ohne „Kleinen Waffenschein\" ist eine Straftat; sie bleiben auch mit Schein bei Veranstaltungen verboten und sind ein gefährliches Geschenk.",
+      "reason": "Das Führen ohne „Kleinen Waffenschein“ ist eine Straftat; sie bleiben auch mit Schein bei Veranstaltungen verboten und sind ein gefährliches Geschenk.",
       "statute": "Verstoß gegen waffenrechtliche Erlaubnispflicht"
     }
   ],
   "myths": [
     {
-      "claim": "„Taschenalarme erreichen 130 bis 140 dB.\"",
+      "claim": "„Taschenalarme erreichen 130 bis 140 dB.“",
       "verdict": "Übertriebene Angaben",
       "verdictTone": "amber",
-      "reality": "Tests des F.A.Z. Kaufkompass und von BILD ergaben, dass Alarme, die als „130 dB\" beworben werden, in einem Meter Entfernung nur etwa 86 bis 90 dB erreichten. Sie erregen dennoch Aufmerksamkeit in der Umgebung, jedoch nicht mit der Lautstärke eines Strahltriebwerks.",
+      "reality": "Tests des F.A.Z. Kaufkompass und von BILD ergaben, dass Alarme, die als „130 dB“ beworben werden, in einem Meter Entfernung nur etwa 86 bis 90 dB erreichten. Sie erregen dennoch Aufmerksamkeit in der Umgebung, jedoch nicht mit der Lautstärke eines Strahltriebwerks.",
       "sourceLabel": "F.A.Z. Kaufkompass",
       "sourceUrl": "https://www.faz.net/kaufkompass/quickcheck/taschenalarm-test/"
     },
     {
-      "claim": "„Teststreifen zum Nachweis von K.o.-Tropfen erkennen diese innerhalb von Sekunden.\"",
+      "claim": "„Teststreifen zum Nachweis von K.o.-Tropfen erkennen diese innerhalb von Sekunden.“",
       "verdict": "Unzuverlässig",
       "verdictTone": "rose",
       "reality": "Eine Studie von ScienceDirect aus dem Jahr 2023 ergab, dass Untersetzer-Tests 0 % des Ketamins und 31 bis 69 % von GHB erkannten. Ein Test in Köln zeigte, dass das Xantus-Armband etwa 50 % von GHB erkannte, dafür etwa 2 Minuten benötigte und in reinem Wasser blau wurde. Ein negatives Testergebnis beweist niemals, dass ein Getränk sicher ist.",
@@ -1460,7 +1516,7 @@ export const DE_BUNDLE: SiteBundle = {
       "sourceUrl": "https://www.quarks.de/gesundheit/drogen/ko-tropfen/"
     },
     {
-      "claim": "„PTB-geprüfte Sprays erfordern ein Mindestalter von 18 Jahren oder einen Kleinen Waffenschein.\"",
+      "claim": "„PTB-geprüfte Sprays erfordern ein Mindestalter von 18 Jahren oder einen Kleinen Waffenschein.“",
       "verdict": "Beides falsch",
       "verdictTone": "teal",
       "reality": "§ 3 Abs. 2 WaffG erlaubt PTB-geprüfte Reizsprays bereits ab 14 Jahren ohne Kleinen Waffenschein (dieser ist für Gas- und Signalwaffen gedacht). Tierabwehrsprays benötigen kein PTB-Prüfzeichen, da OC-Sprays dieses nicht erhalten können.",
@@ -1468,7 +1524,7 @@ export const DE_BUNDLE: SiteBundle = {
       "sourceUrl": "https://dejure.org/gesetze/WaffG/3.html"
     },
     {
-      "claim": "„Eine Stroboskop-Taschenlampe mit 1.000 Lumen kann einen Angreifer kampfunfähig machen.\"",
+      "claim": "„Eine Stroboskop-Taschenlampe mit 1.000 Lumen kann einen Angreifer kampfunfähig machen.“",
       "verdict": "Nicht belegt",
       "verdictTone": "amber",
       "reality": "Ein Test von einfachgadgets fand keine unabhängigen Belege dafür, dass Stroboskop-Modi einen Angriff stoppen; zudem kann das Blenden mit hellem Licht jemanden provozieren. Tragen Sie eine Taschenlampe, um dunkle Wege zu sehen und selbst gesehen zu werden, wie die Polizei NRW empfiehlt.",
@@ -1476,7 +1532,7 @@ export const DE_BUNDLE: SiteBundle = {
       "sourceUrl": "https://www.einfachgadgets.de/wissen/strobe-taschenlampe-selbstverteidigung"
     },
     {
-      "claim": "„resqme zertrümmert jede Autoscheibe.\"",
+      "claim": "„resqme zertrümmert jede Autoscheibe.“",
       "verdict": "Nur bei Verbundssicherheitsglas (ESG)",
       "verdictTone": "amber",
       "reality": "Federknocker zerschlagen Verbundssicherheitsglas (ESG), nicht jedoch die laminierten Seitenscheiben, die in vielen neueren Autos verbaut sind. Prüfen Sie den kleinen Aufkleber in der Ecke jeder Scheibe.",
@@ -1484,7 +1540,7 @@ export const DE_BUNDLE: SiteBundle = {
       "sourceUrl": "https://resqme.com/resqme-qa-does-the-resqme-tool-work-on-all-car-windows/"
     },
     {
-      "claim": "„Klemmen Sie Schlüssel wie Krallen zwischen die Finger.\"",
+      "claim": "„Klemmen Sie Schlüssel wie Krallen zwischen die Finger.“",
       "verdict": "Verletzt die eigene Hand",
       "verdictTone": "rose",
       "reality": "Selbstverteidigungslehrer warnen, dass zwischen den Fingern gehaltene Schlüssel bei einem Aufprall nach innen klappen und die Handfläche aufschneiden können. Konzentrieren Sie sich stattdessen auf Stimme, Distanz und einen Alarm.",
@@ -1492,7 +1548,7 @@ export const DE_BUNDLE: SiteBundle = {
       "sourceUrl": "https://www.empoweredselfdefense.com/"
     },
     {
-      "claim": "„Nutzen Sie WayGuard oder Life360 für den Heimweg.\"",
+      "claim": "„Nutzen Sie WayGuard oder Life360 für den Heimweg.“",
       "verdict": "Nicht mehr verfügbar / Datenschutzrisiko",
       "verdictTone": "rose",
       "reality": "WayGuard wurde 2022 eingestellt. The Markup deckte auf, dass Life360 bis 2022 präzise Standortdaten von Nutzern an etwa ein Dutzend Datenhändler verkaufte. Nutzen Sie stattdessen nora, KommGutHeim, SafeNow oder die Standortfreigabe von Apple/Google.",
@@ -1500,7 +1556,7 @@ export const DE_BUNDLE: SiteBundle = {
       "sourceUrl": "https://themarkup.org/privacy/2021/12/06/the-popular-family-safety-app-life360-is-selling-precise-location-data-on-its-tens-of-millions-of-user"
     },
     {
-      "claim": "„Pfefferspray ist das sicherste Alltagswerkzeug.\"",
+      "claim": "„Pfefferspray ist das sicherste Alltagswerkzeug.“",
       "verdict": "Riskanter als angenommen",
       "verdictTone": "amber",
       "reality": "Die deutsche Polizei rät vom Mitführen von Waffen ab, einschließlich Sprays. Eine US-Studie des NIJ (National Institute of Justice) ergab, dass Pfeffersprays das Verletzungsrisiko für Polizeibeamte selbst um 21 bis 39 % erhöhten, bedingt durch Rückspray und Nahkämpfe.",

@@ -32,7 +32,7 @@ export const GERMAN_LAW_ROWS: LegalRow[] = [
     mainRisk: 'Can hurt your own ears at close range.',
   },
   {
-    item: 'Tierabwehrspray (OC animal spray)',
+    item: 'Tierabwehrspray (animal pepper spray, OC)',
     status: 'Outside WaffG (animal defence only)',
     statusTone: 'amber',
     age: 'No statutory limit (shops may set 14+ or 18+)',
@@ -40,12 +40,12 @@ export const GERMAN_LAW_ROWS: LegalRow[] = [
     mainRisk: 'Using it on a person outside genuine Notwehr (§ 32 StGB) can trigger § 224 StGB charges. Wind can blow spray back into your face.',
   },
   {
-    item: 'PTB-tested CS / irritant spray',
+    item: 'PTB-tested tear-gas / irritant spray (CS)',
     status: 'Legal weapon (no Kleiner Waffenschein)',
     statusTone: 'amber',
     age: '14+ (§ 3 Abs. 2 WaffG)',
-    carryLimits: '2 m max range. Banned at public events (§ 42 WaffG) and on long-distance trains and stations (§ 42b WaffG).',
-    mainRisk: 'Short range and strict train bans make it awkward for commuters. Same § 224 StGB rules on misuse.',
+    carryLimits: 'Limited to 2 m spray range. Banned at public events (§ 42 WaffG) and on long-distance trains and main stations (§ 42b WaffG).',
+    mainRisk: 'Short range and strict train bans make it impractical for commuters. Misuse carries § 224 StGB charges.',
   },
   {
     item: 'Contact stun gun (PTB-marked)',

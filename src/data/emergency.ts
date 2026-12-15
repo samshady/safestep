@@ -92,7 +92,7 @@ export const EVIDENCE_LAYERS: EvidenceLayer[] = [
     verdict: 'Strongest evidence',
     phase: 'teal',
     summary: 'German WenDo courses (€25 to €98) teach how to spot pressure early, set firm verbal limits, and break free physically.',
-    evidence: 'In a randomised trial of 893 university women (NEJM 2015), empowerment self-defence cut completed rape by 46% and attempted rape by 63% over one year. A 2025 review backed up those results.',
+    evidence: 'In a randomised trial of 893 university women (NEJM 2015), empowerment self-defence cut completed rape by 46% and attempted rape by 63% over one year. A 2025 PubMed integrative review confirmed the same pattern.',
     sourceLabel: 'NEJM Trial (PubMed)',
     sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/26061837/?dopt=Abstract',
   },
@@ -101,7 +101,7 @@ export const EVIDENCE_LAYERS: EvidenceLayer[] = [
     title: 'Free phone setup and a real contact',
     verdict: 'Free, works anywhere',
     phase: 'sky',
-    summary: 'Register the nora silent emergency app, switch on phone SOS, save Heimwegtelefon and 116 016, and agree on a check-in with one friend.',
+    summary: 'Register the nora silent emergency app, turn on phone SOS, and save 116 016 and Heimwegtelefon. Agree on a check-in with one friend.',
     evidence: 'Most serious violence comes from a partner or ex-partner, not a stranger. Keychain gadgets do not fix that; knowing 116 016 and having someone you trust do.',
     sourceLabel: 'BKA Report (Nov 2026)',
     sourceUrl: 'https://www.bka.de/DE/Presse/Listenseite_Pressemitteilungen/2026/Presse2026/261124_PM_BLB_HG_GgF.html',
@@ -111,7 +111,7 @@ export const EVIDENCE_LAYERS: EvidenceLayer[] = [
     title: 'Noise, light, and physical barriers',
     verdict: 'Legal everywhere',
     phase: 'amber',
-    summary: 'A loud keychain alarm clipped outside your bag, a bright pocket torch for dark paths, a hotel door wedge, and a fabric drink cover.',
+    summary: 'Clip a loud keychain alarm outside your bag and carry a pocket torch for dark paths. Add a hotel door wedge and a fabric drink cover.',
     evidence: 'German police (polizei-beratung.de, Polizei NRW) say offenders avoid light, noise, and witnesses. They point to a Schrillalarm rather than weapons.',
     sourceLabel: 'Polizei-Beratung',
     sourceUrl: 'https://www.polizei-beratung.de/themen-und-tipps/gewalt/gewalt-unterwegs/',
@@ -121,8 +121,8 @@ export const EVIDENCE_LAYERS: EvidenceLayer[] = [
     title: 'Pepper spray and restricted gear',
     verdict: 'High trade-offs',
     phase: 'rose',
-    summary: 'Tierabwehrspray (animal spray) is legal to buy in Germany, but German police advise against carrying it and it takes practice to aim in wind.',
-    evidence: 'US National Institute of Justice police studies found pepper spray raised officers\' own injury risk by 21 to 39%, often because spray blew back into their eyes.',
+    summary: 'Tierabwehrspray (animal pepper spray) is legal to buy in Germany, but police advise against carrying it. Aiming in wind takes practice.',
+    evidence: 'A US National Institute of Justice review found pepper spray raised officers\' own injury risk by 21 to 39%, mostly because spray blew back into their eyes.',
     sourceLabel: 'NIJ Research',
     sourceUrl: 'https://nij.ojp.gov/topics/articles/pepper-spray-research-insights-effects-and-effectiveness-have-curbed-its-appeal',
   },
@@ -142,7 +142,7 @@ export const CORE_HABITS: MentalModelItem[] = [
   {
     title: 'Keep tools reachable and test them once',
     lead: 'An alarm at the bottom of a bag is useless.',
-    detail: 'Clip your alarm to an outer strap or keyring and pull the pin once outside in daylight so you know how hard it pulls.',
+    detail: 'Clip your alarm to an outer strap or keyring. Pull the pin once outdoors in daylight so you know how much force it takes.',
   },
 ];
 
@@ -193,7 +193,7 @@ export const BYSTANDER_5DS: MentalModelItem[] = [
   {
     title: 'Delay',
     lead: 'Check in once the harasser leaves.',
-    detail: 'Ask "Are you okay? Want me to walk with you to the next stop?"',
+    detail: 'Check in: "Are you alright? I can walk with you to the next stop."',
   },
   {
     title: 'Direct',

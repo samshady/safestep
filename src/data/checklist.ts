@@ -111,8 +111,8 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     id: 'check-unknown-trackers',
     group: 'network',
     timeEstimate: '1 min',
-    lead: 'Leave unknown-tracker alerts switched on (iOS 17.5+ / Android 6+)',
-    detail: 'If a stalker\'s AirTag alert ever pops up, talk to 116\u00A0016 or police before disabling it so you stay safe.',
+    lead: 'Keep hidden Bluetooth tracker alerts on (AirTag, SmartTag, Tile)',
+    detail: 'Someone can slip a coin-sized Bluetooth tag into a bag, coat, or car to follow your location. iPhones (iOS 17.5+) and Android phones (Android 6+) warn you automatically; if an alert appears, call 116\u00A0016 or 110 before pulling its battery so you do not tip them off.',
   },
   {
     id: 'agree-trusted-contact',
@@ -125,7 +125,7 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     id: 'note-auskunftssperre',
     group: 'network',
     timeEstimate: '1 min',
-    lead: 'Know that a free Auskunftssperre (§ 51 BMG) exists',
-    detail: 'If you face credible stalking or partner threats, the local Einwohnermeldeamt blocks address lookups for two years at no cost.',
+    lead: 'Know you can block address lookups for free (Auskunftssperre, § 51 BMG)',
+    detail: 'Under credible stalking or partner threats, your local Einwohnermeldeamt blocks anyone from pulling your German address from the population register for two years at no cost.',
   },
 ];

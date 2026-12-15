@@ -7,6 +7,7 @@ import {
   Home,
   Car,
   ShieldAlert,
+  OctagonAlert,
   Sparkles,
   Gift,
   CheckCircle2,
@@ -45,6 +46,8 @@ const getScenarioIcon = (icon: ScenarioPlaybook['icon']) => {
       return <Car className={cls} />;
     case 'shield-alert':
       return <ShieldAlert className={cls} />;
+    case 'alert-octagon':
+      return <OctagonAlert className={cls} />;
     case 'sparkles':
       return <Sparkles className={cls} />;
     case 'gift':
@@ -91,7 +94,7 @@ export const ScenariosView: React.FC<ScenariosViewProps> = ({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => onSelectScenario(scenario.id)}
-                  className="tactile-btn last:col-span-2 sm:last:col-span-1 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold gap-1.5 sm:gap-2 border justify-start sm:justify-center text-left leading-tight cursor-pointer"
+                  className="tactile-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold gap-1.5 sm:gap-2 border justify-start sm:justify-center text-left leading-tight cursor-pointer"
                   style={
                     isActive
                       ? {

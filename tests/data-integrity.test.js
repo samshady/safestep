@@ -85,6 +85,7 @@ test('All editorial WebP artwork assets exist in public/images/ and every scenar
     'scenario-running-driving.webp',
     'scenario-under-18.webp',
     'scenario-giving-gift.webp',
+    'scenario-active-threat.webp',
   ];
   for (const file of requiredImages) {
     const full = path.resolve('public/images', file);

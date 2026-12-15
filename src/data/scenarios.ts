@@ -16,6 +16,7 @@ export interface ScenarioPlaybook {
     | 'home'
     | 'car'
     | 'shield-alert'
+    | 'alert-octagon'
     | 'sparkles'
     | 'gift';
   before: ActionStep[];
@@ -66,6 +67,10 @@ export const SCENARIO_MEDIA: Record<string, ScenarioMedia> = {
   'giving-gift': {
     src: './images/scenario-giving-gift.webp',
     alt: 'Editorial illustration of a friend sliding a thoughtfully wrapped kraft gift box tied with a teal ribbon across a cafe table',
+  },
+  'active-threat': {
+    src: './images/scenario-active-threat.webp',
+    alt: 'Editorial illustration of a woman stepping briskly into a warmly lit open corner shop with a teal keychain alarm ready and a firm stop hand toward a distant shadowed figure',
   },
 };
 
@@ -147,8 +152,8 @@ export const SCENARIOS: ScenarioPlaybook[] = [
         detail: 'Do not take open drinks from strangers. Drink covers are an extra barrier, not a guarantee, and they do not fit 1-litre Maßkrüge.',
       },
       {
-        lead: 'Ignore negative drug strips',
-        detail: 'Studies showed coaster and wristband tests missed 100% of ketamine and 31 to 69% of GHB. A clear strip never proves a drink is safe.',
+        lead: 'Do not trust negative drug strips',
+        detail: 'A 2023 ScienceDirect study found coaster tests missed 100% of ketamine and 31 to 69% of GHB. A clear strip never proves a drink is safe.',
       },
       {
         lead: 'Leave a bad date early',
@@ -158,11 +163,11 @@ export const SCENARIOS: ScenarioPlaybook[] = [
     ifOff: [
       {
         lead: 'Ask "Ist Luisa hier?" at the bar',
-        detail: 'Over 500 German venues train staff to move you discreetly to a safe room, call a friend, or order a taxi when they hear this question.',
+        detail: 'Over 500 German venues train staff to hear this phrase. They move you discreetly to a quiet room, call a friend, or order a taxi.',
       },
       {
         lead: 'Treat sudden dizziness as urgent',
-        detail: 'If you feel unusually dizzy or sick far faster than your drinks explain, grab a friend or staff member right away and call 112.',
+        detail: 'If you feel dizzy or sick far faster than your drinks explain, grab a friend or staff member right away. Call 112 immediately.',
       },
       {
         lead: 'Go to an ER quickly if spiking is likely',
@@ -221,7 +226,7 @@ export const SCENARIOS: ScenarioPlaybook[] = [
       },
     ],
     recommendedToolIds: ['nora-app', 'kommgutheim-app', 'vantamo-alarm', 'wendo-course'],
-    germanNote: 'PTB CS sprays are banned in German long-distance trains and stations under § 42b WaffG. Personal alarms and nora have no transit restrictions.',
+    germanNote: 'Long-distance trains and main stations are weapon-ban zones under § 42b WaffG. A keychain alarm and the nora app have zero transit restrictions.',
   },
   {
     id: 'solo-travel',
@@ -392,18 +397,18 @@ export const SCENARIOS: ScenarioPlaybook[] = [
         detail: 'Check Find My, Google location sharing, shared Apple IDs, calendars, and car apps. Change passwords with 2FA.',
       },
       {
-        lead: 'Apply for a free Auskunftssperre (§ 51 BMG)',
-        detail: 'Your local Einwohnermeldeamt can block population-register address lookups for two years at no cost when credible danger exists.',
+        lead: 'Apply for a free address block (Auskunftssperre, § 51 BMG)',
+        detail: 'In Germany, anyone can normally request your address from the population register. Under credible threat, your Einwohnermeldeamt blocks those lookups for two years at no cost.',
       },
     ],
     during: [
       {
-        lead: 'Keep unknown-tracker alerts on',
-        detail: 'iOS 17.5+ and Android 6+ warn you automatically if an unknown AirTag or tracker travels with you.',
+        lead: 'Keep hidden Bluetooth tag alerts on',
+        detail: 'Stalkers sometimes hide a coin-sized Bluetooth tag (like an Apple AirTag, Samsung SmartTag, or Tile) in a coat, bag, or car to follow your location. iPhones (iOS 17.5+) and Android phones (Android 6+) warn you automatically if someone else\'s tag moves with you.',
       },
       {
-        lead: 'Make a plan before disabling a tracker',
-        detail: 'Disabling a stalker\'s tracker right away tips them off that you found it. Call 116\u00A0016 or police first.',
+        lead: 'Do not pull the tag\'s battery out right away',
+        detail: 'If an alert pops up, disabling the tag makes its signal vanish and warns the person that you found it. Do not drive home; call 116\u00A0016 or 110 (or head to a police station) so it can be documented safely.',
       },
       {
         lead: 'Keep a dated log off their devices',
@@ -412,8 +417,8 @@ export const SCENARIOS: ScenarioPlaybook[] = [
     ],
     ifOff: [
       {
-        lead: 'Use Exit or press Esc twice',
-        detail: 'Tap Exit in the top bar or tap Escape twice to jump straight to wetter.de.',
+        lead: 'Leave this page fast if someone walks in',
+        detail: 'On a computer, press Escape twice to jump straight to wetter.de. On a phone, switch apps or close the tab, and use private browsing if someone checks your history.',
       },
       {
         lead: 'Message 110 silently with nora',
@@ -425,7 +430,58 @@ export const SCENARIOS: ScenarioPlaybook[] = [
       },
     ],
     recommendedToolIds: ['nora-app', 'tiiwee-door-wedge', 'wendo-course'],
-    germanNote: 'BKA 2025 figures: 142,830 women and girls in Germany suffered violence from a partner or ex-partner, and 130 of 209 domestic homicide victims were killed by a partner or ex-partner.',
+    germanNote: 'Under Germany\'s Gewaltschutzgesetz (Protection Against Violence Act), civil courts can issue rapid restraining orders and remove an abusive partner from a shared flat, even if they are on the lease.',
+  },
+  {
+    id: 'active-threat',
+    shortTitle: 'Active Threat',
+    title: 'Pursued, cornered, grabbed, or forced entry',
+    summary: 'When someone will not back off, touches you without consent, blocks your exit, or tries to push past your door.',
+    icon: 'alert-octagon',
+    before: [
+      {
+        lead: 'The goal is escape, never winning a fight',
+        detail: 'Research on physical resistance (Ullman 2007; Senn et al., NEJM 2015) shows loud verbal pushback and forceful physical defence cut completed assaults when paired with immediate escape.',
+      },
+      {
+        lead: 'Break pursuit before your front door',
+        detail: 'If someone matches your pace or turns behind you, cross the street or walk straight into an open shop, petrol station, or busy pub. Never lead them to your building or an empty stairwell.',
+      },
+      {
+        lead: 'Verify anyone at your door before unlocking',
+        detail: 'Check the peephole or intercom first. If a stranger buzzes the building claiming a delivery you did not order, do not buzz them into the stairwell.',
+      },
+    ],
+    during: [
+      {
+        lead: 'Name the act loudly and pick one bystander',
+        detail: 'If someone gropes, grabs, or corners you, shout at them ("Lassen Sie mich in Ruhe! Hände weg!") and point to one specific person ("Sie in der blauen Jacke, rufen Sie 110!"). Naming one person breaks the bystander freeze.',
+      },
+      {
+        lead: 'Pull the alarm, break the grip, and run',
+        detail: 'If someone grabs you, twist sharply toward their thumb (the weakest side of a grip), pull your alarm, and move toward light or staff. If trapped with no exit, strike hard at vulnerable targets (nose, eyes, shin, instep, groin) to open a path out.',
+      },
+      {
+        lead: 'Block a forced door with body weight, then call 110',
+        detail: 'If someone puts a foot in your flat door or pushes in, brace your shoulder and hip low against the door while shouting for neighbours ("Hilfe, Polizei!"). If they force entry, lock yourself in another room or reach a window/balcony and call 110 or chat silently on nora.',
+      },
+    ],
+    ifOff: [
+      {
+        lead: 'Freezing is a reflex, never your fault',
+        detail: 'Under Germany\'s § 177 StGB ("Nein heißt Nein") and § 184i StGB (groping), an offence happens the moment someone acts against your recognisable will, whether or not you shouted or fought back.',
+      },
+      {
+        lead: 'Necessary self-defence is legal (§ 32 StGB)',
+        detail: 'German Notwehr law allows the force needed to stop an active unlawful attack on you right now. Stop as soon as the threat ends and you can get away.',
+      },
+      {
+        lead: 'Call 110 and preserve evidence before washing',
+        detail: 'Groping (§ 184i StGB) carries a 3-month window to file a Strafantrag. German hospitals also offer confidential evidence storage ("Spurensicherung ohne Anzeige") so you can decide later; call 116\u00A0016 for free 24/7 guidance.',
+      },
+    ],
+    recommendedToolIds: ['wendo-course', 'nora-app', 'vantamo-alarm', 'tiiwee-door-wedge'],
+    germanNote: 'German law check: unwanted sexual touching (groping) is a crime under § 184i StGB (3-month Strafantrag deadline). Forcing entry into a flat is Hausfriedensbruch (§ 123 StGB). Proportionate self-defence during an active attack is protected by § 32 StGB (Notwehr).',
   },
   {
     id: 'under-18',

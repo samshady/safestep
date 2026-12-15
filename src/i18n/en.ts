@@ -18,7 +18,7 @@ export const EN_BUNDLE: SiteBundle = {
     "hdr.theme.toLight": "Switch to daylight mode",
     "hdr.lang.switch": "Switch language to German",
     "ov.h1": "What actually keeps women safer in Germany.",
-    "ov.lead": "Evidence-based habits, free German SOS tools, clear law, and vetted gear you can buy directly. Harm is always on the perpetrator; this guide just stacks the odds in your favour.",
+    "ov.lead": "Practical habits, free German emergency tools, clear law, and vetted gear you can buy directly. Violence is always the perpetrator's fault; these steps put more options in your hands.",
     "ov.cta.situation": "Pick a situation",
     "ov.cta.gear": "Shop vetted gear",
     "ov.cta.setup": "5-min setup",
@@ -32,7 +32,7 @@ export const EN_BUNDLE: SiteBundle = {
     "ov.source": "Source:",
     "ov.bka.badge": "BKA 2025 Germany data",
     "ov.bka.h2": "The biggest risk is often a partner or ex-partner",
-    "ov.bka.body": "In 2025, 142,830 women and girls in Germany suffered partner violence, and 130 of 209 domestic homicide victims were killed by a partner or ex. Keychain gadgets do not fix that. Knowing 116 016 (which also advises friends) and having a trusted contact do.",
+    "ov.bka.body": "In 2025, 142,830 women and girls in Germany suffered partner violence. Of 209 domestic homicide victims, 130 were killed by a partner or ex. Keychain gadgets do not fix that. Knowing 116 016 (which also advises friends) and having a trusted contact do.",
     "ov.bka.guide": "Anti-stalking & exit guide",
     "ov.bka.call": "Call 116 016",
     "ov.habits.h2": "Three daily habits",
@@ -70,7 +70,7 @@ export const EN_BUNDLE: SiteBundle = {
     "ch.progress": "{done} of {total} completed ({pct}%)",
     "ch.privacy": "Saved only on this device. Nothing leaves your browser.",
     "law.h1": "German law, traps, and myth checks",
-    "law.lead": "English-language safety lists routinely mix up US and German law or recommend prohibited keychain weapons. Everything below was checked against German statutes (WaffG, StGB, BMG, TDDDG) and published tests in December 2026. General information, not legal advice.",
+    "law.lead": "English-language safety lists routinely mix up US and German law or push illegal keychain weapons. Every entry below was checked against German statutes (WaffG, StGB, BMG, TDDDG) and published tests in December 2026. General information, not legal advice.",
     "law.table.h2": "Buying, carrying, and using in Germany",
     "law.col.item": "Item",
     "law.col.status": "Legal Status",
@@ -83,9 +83,9 @@ export const EN_BUNDLE: SiteBundle = {
     "em.sub": "Direct dial links and silent options. Save these in your phone favourites today.",
     "em.call": "Call",
     "em.web": "Website",
-    "em.tip": "Tip: Press Esc twice outside this dialog to leave the site quickly.",
+    "em.tip": "Desktop shortcut: press Esc twice outside this window to jump straight to wetter.de.",
     "ft.badge": "Checked Dec 2026",
-    "ft.note": "General information compiled from German statutes, police prevention guidance, published studies, and December 2026 German shop checks. Not legal advice. No accounts, cookies, or tracking.",
+    "ft.note": "Checked against German statutes, police prevention advice, published studies, and German shop prices in December 2026. General information, not legal advice. No accounts, cookies, or tracking.",
     "ft.print": "Print Pocket Card",
     "pr.title": "SafeStep: Personal Safety Pocket Reference (Germany)",
     "pr.s1": "1. Essential Numbers & Silent Help",
@@ -162,7 +162,7 @@ export const EN_BUNDLE: SiteBundle = {
       "verdict": "Strongest evidence",
       "phase": "teal",
       "summary": "German WenDo courses (€25 to €98) teach how to spot pressure early, set firm verbal limits, and break free physically.",
-      "evidence": "In a randomised trial of 893 university women (NEJM 2015), empowerment self-defence cut completed rape by 46% and attempted rape by 63% over one year. A 2025 review backed up those results.",
+      "evidence": "In a randomised trial of 893 university women (NEJM 2015), empowerment self-defence cut completed rape by 46% and attempted rape by 63% over one year. A 2025 PubMed integrative review confirmed the same pattern.",
       "sourceLabel": "NEJM Trial (PubMed)",
       "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/26061837/?dopt=Abstract"
     },
@@ -171,7 +171,7 @@ export const EN_BUNDLE: SiteBundle = {
       "title": "Free phone setup and a real contact",
       "verdict": "Free, works anywhere",
       "phase": "sky",
-      "summary": "Register the nora silent emergency app, switch on phone SOS, save Heimwegtelefon and 116 016, and agree on a check-in with one friend.",
+      "summary": "Register the nora silent emergency app, turn on phone SOS, and save 116 016 and Heimwegtelefon. Agree on a check-in with one friend.",
       "evidence": "Most serious violence comes from a partner or ex-partner, not a stranger. Keychain gadgets do not fix that; knowing 116 016 and having someone you trust do.",
       "sourceLabel": "BKA Report (Nov 2026)",
       "sourceUrl": "https://www.bka.de/DE/Presse/Listenseite_Pressemitteilungen/2026/Presse2026/261124_PM_BLB_HG_GgF.html"
@@ -181,7 +181,7 @@ export const EN_BUNDLE: SiteBundle = {
       "title": "Noise, light, and physical barriers",
       "verdict": "Legal everywhere",
       "phase": "amber",
-      "summary": "A loud keychain alarm clipped outside your bag, a bright pocket torch for dark paths, a hotel door wedge, and a fabric drink cover.",
+      "summary": "Clip a loud keychain alarm outside your bag and carry a pocket torch for dark paths. Add a hotel door wedge and a fabric drink cover.",
       "evidence": "German police (polizei-beratung.de, Polizei NRW) say offenders avoid light, noise, and witnesses. They point to a Schrillalarm rather than weapons.",
       "sourceLabel": "Polizei-Beratung",
       "sourceUrl": "https://www.polizei-beratung.de/themen-und-tipps/gewalt/gewalt-unterwegs/"
@@ -191,8 +191,8 @@ export const EN_BUNDLE: SiteBundle = {
       "title": "Pepper spray and restricted gear",
       "verdict": "High trade-offs",
       "phase": "rose",
-      "summary": "Tierabwehrspray (animal spray) is legal to buy in Germany, but German police advise against carrying it and it takes practice to aim in wind.",
-      "evidence": "US National Institute of Justice police studies found pepper spray raised officers' own injury risk by 21 to 39%, often because spray blew back into their eyes.",
+      "summary": "Tierabwehrspray (animal pepper spray) is legal to buy in Germany, but police advise against carrying it. Aiming in wind takes practice.",
+      "evidence": "A US National Institute of Justice review found pepper spray raised officers' own injury risk by 21 to 39%, mostly because spray blew back into their eyes.",
       "sourceLabel": "NIJ Research",
       "sourceUrl": "https://nij.ojp.gov/topics/articles/pepper-spray-research-insights-effects-and-effectiveness-have-curbed-its-appeal"
     }
@@ -211,7 +211,7 @@ export const EN_BUNDLE: SiteBundle = {
     {
       "title": "Keep tools reachable and test them once",
       "lead": "An alarm at the bottom of a bag is useless.",
-      "detail": "Clip your alarm to an outer strap or keyring and pull the pin once outside in daylight so you know how hard it pulls."
+      "detail": "Clip your alarm to an outer strap or keyring. Pull the pin once outdoors in daylight so you know how much force it takes."
     }
   ],
   "esdPrinciples": [
@@ -260,7 +260,7 @@ export const EN_BUNDLE: SiteBundle = {
     {
       "title": "Delay",
       "lead": "Check in once the harasser leaves.",
-      "detail": "Ask \"Are you okay? Want me to walk with you to the next stop?\""
+      "detail": "Check in: \"Are you alright? I can walk with you to the next stop.\""
     },
     {
       "title": "Direct",
@@ -351,8 +351,8 @@ export const EN_BUNDLE: SiteBundle = {
           "detail": "Do not take open drinks from strangers. Drink covers are an extra barrier, not a guarantee, and they do not fit 1-litre Maßkrüge."
         },
         {
-          "lead": "Ignore negative drug strips",
-          "detail": "Studies showed coaster and wristband tests missed 100% of ketamine and 31 to 69% of GHB. A clear strip never proves a drink is safe."
+          "lead": "Do not trust negative drug strips",
+          "detail": "A 2023 ScienceDirect study found coaster tests missed 100% of ketamine and 31 to 69% of GHB. A clear strip never proves a drink is safe."
         },
         {
           "lead": "Leave a bad date early",
@@ -362,11 +362,11 @@ export const EN_BUNDLE: SiteBundle = {
       "ifOff": [
         {
           "lead": "Ask \"Ist Luisa hier?\" at the bar",
-          "detail": "Over 500 German venues train staff to move you discreetly to a safe room, call a friend, or order a taxi when they hear this question."
+          "detail": "Over 500 German venues train staff to hear this phrase. They move you discreetly to a quiet room, call a friend, or order a taxi."
         },
         {
           "lead": "Treat sudden dizziness as urgent",
-          "detail": "If you feel unusually dizzy or sick far faster than your drinks explain, grab a friend or staff member right away and call 112."
+          "detail": "If you feel dizzy or sick far faster than your drinks explain, grab a friend or staff member right away. Call 112 immediately."
         },
         {
           "lead": "Go to an ER quickly if spiking is likely",
@@ -435,7 +435,7 @@ export const EN_BUNDLE: SiteBundle = {
         "vantamo-alarm",
         "wendo-course"
       ],
-      "germanNote": "PTB CS sprays are banned in German long-distance trains and stations under § 42b WaffG. Personal alarms and nora have no transit restrictions."
+      "germanNote": "Long-distance trains and main stations are weapon-ban zones under § 42b WaffG. A keychain alarm and the nora app have zero transit restrictions."
     },
     {
       "id": "solo-travel",
@@ -620,18 +620,18 @@ export const EN_BUNDLE: SiteBundle = {
           "detail": "Check Find My, Google location sharing, shared Apple IDs, calendars, and car apps. Change passwords with 2FA."
         },
         {
-          "lead": "Apply for a free Auskunftssperre (§ 51 BMG)",
-          "detail": "Your local Einwohnermeldeamt can block population-register address lookups for two years at no cost when credible danger exists."
+          "lead": "Apply for a free address block (Auskunftssperre, § 51 BMG)",
+          "detail": "In Germany, anyone can normally request your address from the population register. Under credible threat, your Einwohnermeldeamt blocks those lookups for two years at no cost."
         }
       ],
       "during": [
         {
-          "lead": "Keep unknown-tracker alerts on",
-          "detail": "iOS 17.5+ and Android 6+ warn you automatically if an unknown AirTag or tracker travels with you."
+          "lead": "Keep hidden Bluetooth tag alerts on",
+          "detail": "Stalkers sometimes hide a coin-sized Bluetooth tag (like an Apple AirTag, Samsung SmartTag, or Tile) in a coat, bag, or car to follow your location. iPhones (iOS 17.5+) and Android phones (Android 6+) warn you automatically if someone else's tag moves with you."
         },
         {
-          "lead": "Make a plan before disabling a tracker",
-          "detail": "Disabling a stalker's tracker right away tips them off that you found it. Call 116 016 or police first."
+          "lead": "Do not pull the tag's battery out right away",
+          "detail": "If an alert pops up, disabling the tag makes its signal vanish and warns the person that you found it. Do not drive home; call 116 016 or 110 (or head to a police station) so it can be documented safely."
         },
         {
           "lead": "Keep a dated log off their devices",
@@ -640,8 +640,8 @@ export const EN_BUNDLE: SiteBundle = {
       ],
       "ifOff": [
         {
-          "lead": "Use Exit or press Esc twice",
-          "detail": "Tap Exit in the top bar or tap Escape twice to jump straight to wetter.de."
+          "lead": "Leave this page fast if someone walks in",
+          "detail": "On a computer, press Escape twice to jump straight to wetter.de. On a phone, switch apps or close the tab, and use private browsing if someone checks your history."
         },
         {
           "lead": "Message 110 silently with nora",
@@ -657,7 +657,63 @@ export const EN_BUNDLE: SiteBundle = {
         "tiiwee-door-wedge",
         "wendo-course"
       ],
-      "germanNote": "BKA 2025 figures: 142,830 women and girls in Germany suffered violence from a partner or ex-partner, and 130 of 209 domestic homicide victims were killed by a partner or ex-partner."
+      "germanNote": "Under Germany's Gewaltschutzgesetz (Protection Against Violence Act), civil courts can issue rapid restraining orders and remove an abusive partner from a shared flat, even if they are on the lease."
+    },
+    {
+      "id": "active-threat",
+      "shortTitle": "Active Threat",
+      "title": "Pursued, cornered, grabbed, or forced entry",
+      "summary": "When someone will not back off, touches you without consent, blocks your exit, or tries to push past your door.",
+      "icon": "alert-octagon",
+      "before": [
+        {
+          "lead": "The goal is escape, never winning a fight",
+          "detail": "Research on physical resistance (Ullman 2007; Senn et al., NEJM 2015) shows loud verbal pushback and forceful physical defence cut completed assaults when paired with immediate escape."
+        },
+        {
+          "lead": "Break pursuit before your front door",
+          "detail": "If someone matches your pace or turns behind you, cross the street or walk straight into an open shop, petrol station, or busy pub. Never lead them to your building or an empty stairwell."
+        },
+        {
+          "lead": "Verify anyone at your door before unlocking",
+          "detail": "Check the peephole or intercom first. If a stranger buzzes the building claiming a delivery you did not order, do not buzz them into the stairwell."
+        }
+      ],
+      "during": [
+        {
+          "lead": "Name the act loudly and pick one bystander",
+          "detail": "If someone gropes, grabs, or corners you, shout at them (\"Lassen Sie mich in Ruhe! Hände weg!\") and point to one specific person (\"Sie in der blauen Jacke, rufen Sie 110!\"). Naming one person breaks the bystander freeze."
+        },
+        {
+          "lead": "Pull the alarm, break the grip, and run",
+          "detail": "If someone grabs you, twist sharply toward their thumb (the weakest side of a grip), pull your alarm, and move toward light or staff. If trapped with no exit, strike hard at vulnerable targets (nose, eyes, shin, instep, groin) to open a path out."
+        },
+        {
+          "lead": "Block a forced door with body weight, then call 110",
+          "detail": "If someone puts a foot in your flat door or pushes in, brace your shoulder and hip low against the door while shouting for neighbours (\"Hilfe, Polizei!\"). If they force entry, lock yourself in another room or reach a window/balcony and call 110 or chat silently on nora."
+        }
+      ],
+      "ifOff": [
+        {
+          "lead": "Freezing is a reflex, never your fault",
+          "detail": "Under Germany's § 177 StGB (\"Nein heißt Nein\") and § 184i StGB (groping), an offence happens the moment someone acts against your recognisable will, whether or not you shouted or fought back."
+        },
+        {
+          "lead": "Necessary self-defence is legal (§ 32 StGB)",
+          "detail": "German Notwehr law allows the force needed to stop an active unlawful attack on you right now. Stop as soon as the threat ends and you can get away."
+        },
+        {
+          "lead": "Call 110 and preserve evidence before washing",
+          "detail": "Groping (§ 184i StGB) carries a 3-month window to file a Strafantrag. German hospitals also offer confidential evidence storage (\"Spurensicherung ohne Anzeige\") so you can decide later; call 116 016 for free 24/7 guidance."
+        }
+      ],
+      "recommendedToolIds": [
+        "wendo-course",
+        "nora-app",
+        "vantamo-alarm",
+        "tiiwee-door-wedge"
+      ],
+      "germanNote": "German law check: unwanted sexual touching (groping) is a crime under § 184i StGB (3-month Strafantrag deadline). Forcing entry into a flat is Hausfriedensbruch (§ 123 StGB). Proportionate self-defence during an active attack is protected by § 32 StGB (Notwehr)."
     },
     {
       "id": "under-18",
@@ -1290,8 +1346,8 @@ export const EN_BUNDLE: SiteBundle = {
       "id": "check-unknown-trackers",
       "group": "network",
       "timeEstimate": "1 min",
-      "lead": "Leave unknown-tracker alerts switched on (iOS 17.5+ / Android 6+)",
-      "detail": "If a stalker's AirTag alert ever pops up, talk to 116 016 or police before disabling it so you stay safe."
+      "lead": "Keep hidden Bluetooth tracker alerts on (AirTag, SmartTag, Tile)",
+      "detail": "Someone can slip a coin-sized Bluetooth tag into a bag, coat, or car to follow your location. iPhones (iOS 17.5+) and Android phones (Android 6+) warn you automatically; if an alert appears, call 116 016 or 110 before pulling its battery so you do not tip them off."
     },
     {
       "id": "agree-trusted-contact",
@@ -1304,8 +1360,8 @@ export const EN_BUNDLE: SiteBundle = {
       "id": "note-auskunftssperre",
       "group": "network",
       "timeEstimate": "1 min",
-      "lead": "Know that a free Auskunftssperre (§ 51 BMG) exists",
-      "detail": "If you face credible stalking or partner threats, the local Einwohnermeldeamt blocks address lookups for two years at no cost."
+      "lead": "Know you can block address lookups for free (Auskunftssperre, § 51 BMG)",
+      "detail": "Under credible stalking or partner threats, your local Einwohnermeldeamt blocks anyone from pulling your German address from the population register for two years at no cost."
     }
   ],
   "lawRows": [
@@ -1318,7 +1374,7 @@ export const EN_BUNDLE: SiteBundle = {
       "mainRisk": "Can hurt your own ears at close range."
     },
     {
-      "item": "Tierabwehrspray (OC animal spray)",
+      "item": "Tierabwehrspray (animal pepper spray, OC)",
       "status": "Outside WaffG (animal defence only)",
       "statusTone": "amber",
       "age": "No statutory limit (shops may set 14+ or 18+)",
@@ -1326,12 +1382,12 @@ export const EN_BUNDLE: SiteBundle = {
       "mainRisk": "Using it on a person outside genuine Notwehr (§ 32 StGB) can trigger § 224 StGB charges. Wind can blow spray back into your face."
     },
     {
-      "item": "PTB-tested CS / irritant spray",
+      "item": "PTB-tested tear-gas / irritant spray (CS)",
       "status": "Legal weapon (no Kleiner Waffenschein)",
       "statusTone": "amber",
       "age": "14+ (§ 3 Abs. 2 WaffG)",
-      "carryLimits": "2 m max range. Banned at public events (§ 42 WaffG) and on long-distance trains and stations (§ 42b WaffG).",
-      "mainRisk": "Short range and strict train bans make it awkward for commuters. Same § 224 StGB rules on misuse."
+      "carryLimits": "Limited to 2 m spray range. Banned at public events (§ 42 WaffG) and on long-distance trains and main stations (§ 42b WaffG).",
+      "mainRisk": "Short range and strict train bans make it impractical for commuters. Misuse carries § 224 StGB charges."
     },
     {
       "item": "Contact stun gun (PTB-marked)",
